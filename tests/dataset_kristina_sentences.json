@@ -90,11 +90,6 @@
         },
         {
           "class": "Method",
-          "value": "завязана",
-          "start_pos": 38
-        },
-        {
-          "class": "Method",
           "value": "морфологический анализ",
           "start_pos": 65
         }
@@ -103,8 +98,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "завязана",
-            "start_pos": 38
+            "value": "морфологический анализ",
+            "start_pos": 65
           },
           "predicate": "solves",
           "term2": {
@@ -266,11 +261,6 @@
           "class": "Application",
           "value": "русский морфологический анализатор Алексея Сокирко",
           "start_pos": 24
-        },
-        {
-          "class": "Application",
-          "value": "оперирует",
-          "start_pos": 75
         },
         {
           "class": "InfoResource",
@@ -492,11 +482,6 @@
         },
         {
           "class": "Method",
-          "value": "закодированы",
-          "start_pos": 43
-        },
-        {
-          "class": "Method",
           "value": "правила",
           "start_pos": 70
         },
@@ -516,8 +501,8 @@
           "predicate": "includes",
           "term2": {
             "class": "Method",
-            "value": "закодированы",
-            "start_pos": 43
+            "value": "правила",
+            "start_pos": 70
           }
         },
         {
@@ -529,8 +514,8 @@
           "predicate": "includes",
           "term2": {
             "class": "Method",
-            "value": "закодированы",
-            "start_pos": 43
+            "value": "правила",
+            "start_pos": 70
           }
         },
         {
@@ -578,11 +563,6 @@
           "class": "Model",
           "value": "Генеративная модель",
           "start_pos": 0
-        },
-        {
-          "class": "Model",
-          "value": "являющаяся",
-          "start_pos": 21
         },
         {
           "class": "Application",
@@ -669,7 +649,21 @@
           "start_pos": 187
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "логарифмического негативного маргинализированного правдоподобия",
+            "start_pos": 117
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "матрицу",
+            "start_pos": 187
+          }
+        }
+      ]
     },
     {
       "id": 29,
@@ -679,11 +673,6 @@
           "class": "Activity",
           "value": "Оптимизацию",
           "start_pos": 0
-        },
-        {
-          "class": "Method",
-          "value": "проводили с помощью",
-          "start_pos": 19
         },
         {
           "class": "Method",
@@ -719,11 +708,6 @@
       "id": 31,
       "text": "Таким образом мы получили опорный вектор для класса \"диарея\".",
       "terms": [
-        {
-          "class": "Method",
-          "value": "получили",
-          "start_pos": 17
-        },
         {
           "class": "Object",
           "value": "опорный вектор",
@@ -801,6 +785,19 @@
         }
       ],
       "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "IBM Watson Personality Insights",
+            "start_pos": 98
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "личностных характеристик",
+            "start_pos": 204
+          }
+        },
         {
           "term1": {
             "class": "Application",
@@ -1796,11 +1793,6 @@
         },
         {
           "class": "Application",
-          "value": "запускает",
-          "start_pos": 7
-        },
-        {
-          "class": "Application",
           "value": "Coral ai",
           "start_pos": 17
         },
@@ -1819,8 +1811,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "запускает",
-            "start_pos": 7
+            "value": "Coral ai",
+            "start_pos": 17
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -1964,11 +1956,6 @@
           "class": "Science",
           "value": "AI",
           "start_pos": 5
-        },
-        {
-          "class": "Science",
-          "value": "включающая",
-          "start_pos": 42
         },
         {
           "class": "Science",
@@ -2402,6 +2389,71 @@
             "value": "Алиса",
             "start_pos": 110
           },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "интенты",
+            "start_pos": 144
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Cortana",
+            "start_pos": 88
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "интенты",
+            "start_pos": 144
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Siri",
+            "start_pos": 73
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "интенты",
+            "start_pos": 144
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Assistant",
+            "start_pos": 45
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "интенты",
+            "start_pos": 144
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Alexa",
+            "start_pos": 28
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "интенты",
+            "start_pos": 144
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Алиса",
+            "start_pos": 110
+          },
           "predicate": "hasAuthor",
           "term2": {
             "class": "Organization",
@@ -2757,6 +2809,19 @@
             "value": "дать правильный ответ на вопрос на базе прочитанного абзаца",
             "start_pos": 149
           }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "SuperGLUE",
+            "start_pos": 5
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "многозначное слово",
+            "start_pos": 248
+          }
         }
       ]
     },
@@ -2898,11 +2963,6 @@
           "class": "Model",
           "value": "Turing NLRv4",
           "start_pos": 82
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 96
         },
         {
           "class": "Organization",
@@ -4041,11 +4101,6 @@
       "terms": [
         {
           "class": "Method",
-          "value": "использовании",
-          "start_pos": 23
-        },
-        {
-          "class": "Method",
           "value": "transfer learning",
           "start_pos": 37
         },
@@ -4059,8 +4114,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "использовании",
-            "start_pos": 23
+            "value": "transfer learning",
+            "start_pos": 37
           },
           "predicate": "solves",
           "term2": {
@@ -4245,7 +4300,21 @@
           "start_pos": 28
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "HuggingArtists",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текст песен",
+            "start_pos": 28
+          }
+        }
+      ]
     },
     {
       "id": 112,
@@ -4419,11 +4488,6 @@
         },
         {
           "class": "Method",
-          "value": "применяя",
-          "start_pos": 172
-        },
-        {
-          "class": "Method",
           "value": "методы машинного обучения",
           "start_pos": 181
         }
@@ -4432,8 +4496,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяя",
-            "start_pos": 172
+            "value": "методы машинного обучения",
+            "start_pos": 181
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -4531,7 +4595,21 @@
           "start_pos": 222
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "LightAutoML",
+            "start_pos": 102
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "предобученные готовые векторные представления слов",
+            "start_pos": 171
+          }
+        }
+      ]
     },
     {
       "id": 120,
@@ -4640,11 +4718,6 @@
           "start_pos": 6
         },
         {
-          "class": "Application",
-          "value": "может решать",
-          "start_pos": 16
-        },
-        {
           "class": "Task",
           "value": "регрессионного анализа",
           "start_pos": 36
@@ -4660,47 +4733,7 @@
           "start_pos": 128
         }
       ],
-      "relations": [
-        {
-          "term1": {
-            "class": "Application",
-            "value": "может решать",
-            "start_pos": 16
-          },
-          "predicate": "isUsedForSolving",
-          "term2": {
-            "class": "Task",
-            "value": "определение зависимости между переменными",
-            "start_pos": 84
-          }
-        },
-        {
-          "term1": {
-            "class": "Application",
-            "value": "может решать",
-            "start_pos": 16
-          },
-          "predicate": "isUsedForSolving",
-          "term2": {
-            "class": "Task",
-            "value": "оценкой функции регрессии",
-            "start_pos": 128
-          }
-        },
-        {
-          "term1": {
-            "class": "Application",
-            "value": "может решать",
-            "start_pos": 16
-          },
-          "predicate": "isUsedForSolving",
-          "term2": {
-            "class": "Task",
-            "value": "регрессионного анализа",
-            "start_pos": 36
-          }
-        }
-      ]
+      "relations": []
     },
     {
       "id": 124,
@@ -5275,6 +5308,19 @@
             "value": "Dr Fill",
             "start_pos": 90
           },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "кроссвордами",
+            "start_pos": 121
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Dr Fill",
+            "start_pos": 90
+          },
           "predicate": "hasAuthor",
           "term2": {
             "class": "Person",
@@ -5320,6 +5366,19 @@
         }
       ],
       "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Dr",
+            "start_pos": 10
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "кроссвордов",
+            "start_pos": 193
+          }
+        },
         {
           "term1": {
             "class": "Application",
@@ -5471,7 +5530,21 @@
           "start_pos": 187
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "бинарным анализом тональности русскоязычных текстов",
+            "start_pos": 19
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "векторные представления слов",
+            "start_pos": 120
+          }
+        }
+      ]
     },
     {
       "id": 153,
@@ -5515,7 +5588,21 @@
           "start_pos": 52
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "t-SNE",
+            "start_pos": 52
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "кластеров",
+            "start_pos": 13
+          }
+        }
+      ]
     },
     {
       "id": 155,
@@ -5670,7 +5757,21 @@
           "start_pos": 125
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "PR2",
+            "start_pos": 42
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "инструкции",
+            "start_pos": 106
+          }
+        }
+      ]
     },
     {
       "id": 161,
@@ -5697,7 +5798,21 @@
           "start_pos": 129
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "PR2",
+            "start_pos": 46
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "инструкции",
+            "start_pos": 103
+          }
+        }
+      ]
     },
     {
       "id": 162,
@@ -5844,11 +5959,6 @@
         },
         {
           "class": "Model",
-          "value": "представила",
-          "start_pos": 12
-        },
-        {
-          "class": "Model",
           "value": "M2M-100",
           "start_pos": 57
         }
@@ -5857,8 +5967,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "представила",
-            "start_pos": 12
+            "value": "M2M-100",
+            "start_pos": 57
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -5920,7 +6030,7 @@
           "start_pos": 39
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "FastText",
           "start_pos": 151
         },
@@ -5928,19 +6038,14 @@
           "class": "Organization",
           "value": "Facebook",
           "start_pos": 171
-        },
-        {
-          "class": "Application",
-          "value": "представили",
-          "start_pos": 180
         }
       ],
       "relations": [
         {
           "term1": {
             "class": "Application",
-            "value": "представили",
-            "start_pos": 180
+            "value": "FastText",
+            "start_pos": 151
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -6419,7 +6524,7 @@
           "start_pos": 93
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "вопросно-ответные системы",
           "start_pos": 99
         },
@@ -6454,11 +6559,6 @@
       "id": 187,
       "text": "Используя новый алгоритм упаковки, в Graphcore ускорили обработку естественного языка более чем в 2 раза при обучении BERT-Large.",
       "terms": [
-        {
-          "class": "Method",
-          "value": "Используя",
-          "start_pos": 0
-        },
         {
           "class": "Method",
           "value": "алгоритм упаковки",
@@ -6502,11 +6602,6 @@
           "start_pos": 30
         },
         {
-          "class": "Method",
-          "value": "может применяться",
-          "start_pos": 54
-        },
-        {
           "class": "Science",
           "value": "геномике",
           "start_pos": 74
@@ -6548,11 +6643,6 @@
           "start_pos": 25
         },
         {
-          "class": "Method",
-          "value": "применен",
-          "start_pos": 62
-        },
-        {
           "class": "Science",
           "value": "геномики",
           "start_pos": 91
@@ -6590,11 +6680,6 @@
         },
         {
           "class": "Method",
-          "value": "представили",
-          "start_pos": 25
-        },
-        {
-          "class": "Method",
           "value": "алгоритм гистограммной упаковки с неотрицательными наименьшими квадратами",
           "start_pos": 55
         },
@@ -6613,21 +6698,21 @@
         {
           "term1": {
             "class": "Method",
-            "value": "алгоритм гистограммной упаковки с неотрицательными наименьшими квадратами",
-            "start_pos": 55
+            "value": "NNLSHP",
+            "start_pos": 134
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "представили",
-            "start_pos": 25
+            "value": "алгоритм гистограммной упаковки с неотрицательными наименьшими квадратами",
+            "start_pos": 55
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "представили",
-            "start_pos": 25
+            "value": "алгоритм гистограммной упаковки с неотрицательными наименьшими квадратами",
+            "start_pos": 55
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -6649,11 +6734,6 @@
         },
         {
           "class": "Method",
-          "value": "был представлен",
-          "start_pos": 38
-        },
-        {
-          "class": "Method",
           "value": "алгоритм гистограммной упаковки с использованием неотрицательных наименьших квадратов",
           "start_pos": 66
         },
@@ -6672,21 +6752,21 @@
         {
           "term1": {
             "class": "Method",
-            "value": "алгоритм гистограммной упаковки с использованием неотрицательных наименьших квадратов",
-            "start_pos": 66
+            "value": "NNLSHP",
+            "start_pos": 153
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "был представлен",
-            "start_pos": 38
+            "value": "алгоритм гистограммной упаковки с использованием неотрицательных наименьших квадратов",
+            "start_pos": 66
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "был представлен",
-            "start_pos": 38
+            "value": "алгоритм гистограммной упаковки с использованием неотрицательных наименьших квадратов",
+            "start_pos": 66
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -7177,11 +7257,6 @@
         },
         {
           "class": "Method",
-          "value": "используют",
-          "start_pos": 58
-        },
-        {
-          "class": "Method",
           "value": "рекуррентные слои",
           "start_pos": 69
         }
@@ -7190,8 +7265,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "используют",
-            "start_pos": 58
+            "value": "рекуррентные слои",
+            "start_pos": 69
           },
           "predicate": "solves",
           "term2": {
@@ -7785,6 +7860,19 @@
             "value": "нейронных сетей",
             "start_pos": 71
           },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текстовых беседах",
+            "start_pos": 36
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "нейронных сетей",
+            "start_pos": 71
+          },
           "predicate": "solves",
           "term2": {
             "class": "Task",
@@ -7919,6 +8007,19 @@
             "class": "Task",
             "value": "определения эмоций",
             "start_pos": 67
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "рекуррентной нейросети",
+            "start_pos": 40
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текстовых беседах",
+            "start_pos": 88
           }
         },
         {
@@ -8262,6 +8363,19 @@
       "relations": [
         {
           "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "эмодзи",
+            "start_pos": 86
+          }
+        },
+        {
+          "term1": {
             "class": "Object",
             "value": "эмодзи",
             "start_pos": 86
@@ -8271,6 +8385,19 @@
             "class": "Task",
             "value": "идентифицировать",
             "start_pos": 57
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "эмотиконов",
+            "start_pos": 94
           }
         },
         {
@@ -8288,6 +8415,19 @@
         },
         {
           "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "сложных выражений",
+            "start_pos": 107
+          }
+        },
+        {
+          "term1": {
             "class": "Object",
             "value": "сложных выражений",
             "start_pos": 107
@@ -8297,6 +8437,19 @@
             "class": "Task",
             "value": "идентифицировать",
             "start_pos": 57
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "даты",
+            "start_pos": 134
           }
         },
         {
@@ -8314,6 +8467,19 @@
         },
         {
           "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "время",
+            "start_pos": 140
+          }
+        },
+        {
+          "term1": {
             "class": "Object",
             "value": "время",
             "start_pos": 140
@@ -8327,6 +8493,19 @@
         },
         {
           "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "валюты",
+            "start_pos": 147
+          }
+        },
+        {
+          "term1": {
             "class": "Object",
             "value": "валюты",
             "start_pos": 147
@@ -8336,6 +8515,19 @@
             "class": "Task",
             "value": "идентифицировать",
             "start_pos": 57
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "токенизатор",
+            "start_pos": 30
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "акронимы",
+            "start_pos": 156
           }
         },
         {
@@ -8387,11 +8579,6 @@
         },
         {
           "class": "Object",
-          "value": "разбивается",
-          "start_pos": 99
-        },
-        {
-          "class": "Object",
           "value": "устойчивые группы",
           "start_pos": 114
         },
@@ -8424,8 +8611,8 @@
           "predicate": "includes",
           "term2": {
             "class": "Object",
-            "value": "разбивается",
-            "start_pos": 99
+            "value": "устойчивые группы",
+            "start_pos": 114
           }
         },
         {
@@ -8437,8 +8624,8 @@
           "predicate": "includes",
           "term2": {
             "class": "Object",
-            "value": "устойчивые группы",
-            "start_pos": 114
+            "value": "кластеры",
+            "start_pos": 136
           }
         }
       ]
@@ -8451,11 +8638,6 @@
           "class": "Method",
           "value": "подход обучения без учителя",
           "start_pos": 7
-        },
-        {
-          "class": "Method",
-          "value": "для",
-          "start_pos": 35
         },
         {
           "class": "Object",
@@ -8471,11 +8653,6 @@
           "class": "Method",
           "value": "topic modeling",
           "start_pos": 87
-        },
-        {
-          "class": "Method",
-          "value": "позволяющим",
-          "start_pos": 104
         },
         {
           "class": "Task",
@@ -8503,21 +8680,47 @@
           "predicate": "includes",
           "term2": {
             "class": "Method",
-            "value": "для",
-            "start_pos": 35
+            "value": "тематическим моделированием",
+            "start_pos": 58
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "для",
-            "start_pos": 35
+            "value": "тематическим моделированием",
+            "start_pos": 58
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текстов",
+            "start_pos": 39
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "тематическим моделированием",
+            "start_pos": 58
           },
           "predicate": "solves",
           "term2": {
             "class": "Task",
             "value": "выявить",
             "start_pos": 116
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "тематическим моделированием",
+            "start_pos": 58
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текстов",
+            "start_pos": 39
           }
         }
       ]
@@ -8596,11 +8799,6 @@
       "terms": [
         {
           "class": "Metric",
-          "value": "использовании",
-          "start_pos": 4
-        },
-        {
-          "class": "Metric",
           "value": "TF-IDF",
           "start_pos": 18
         },
@@ -8614,8 +8812,8 @@
         {
           "term1": {
             "class": "Metric",
-            "value": "использовании",
-            "start_pos": 4
+            "value": "TF-IDF",
+            "start_pos": 18
           },
           "predicate": "isAppliedTo",
           "term2": {
@@ -8632,11 +8830,6 @@
       "terms": [
         {
           "class": "Metric",
-          "value": "Используя",
-          "start_pos": 0
-        },
-        {
-          "class": "Metric",
           "value": "TF-IDF",
           "start_pos": 10
         },
@@ -8650,8 +8843,8 @@
         {
           "term1": {
             "class": "Metric",
-            "value": "Используя",
-            "start_pos": 0
+            "value": "TF-IDF",
+            "start_pos": 10
           },
           "predicate": "isAppliedTo",
           "term2": {
@@ -8683,11 +8876,6 @@
       "id": 260,
       "text": "Распределения можно разделить, и для оценки расстояния между распределениями в первую очередь логично обратиться к Дивергенции Кульбака-Лейблера (ДКЛ).",
       "terms": [
-        {
-          "class": "Metric",
-          "value": "для",
-          "start_pos": 33
-        },
         {
           "class": "Activity",
           "value": "оценки расстояния",
@@ -8795,12 +8983,12 @@
       "text": "В конкурсе приняли участие представители ведущих команд рынка компьютерной обработки текстов, в том числе «Антиплагиат», «Наносемантика», DeepPavlov.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Антиплагиат",
           "start_pos": 107
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Наносемантика",
           "start_pos": 122
         },
@@ -9231,11 +9419,6 @@
           "start_pos": 6
         },
         {
-          "class": "Application",
-          "value": "разработан",
-          "start_pos": 49
-        },
-        {
           "class": "Organization",
           "value": "Wikimedia Foundation",
           "start_pos": 60
@@ -9468,7 +9651,34 @@
           "start_pos": 211
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "agglomerative clustering",
+            "start_pos": 179
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "n-grams",
+            "start_pos": 63
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "sentence embedding",
+            "start_pos": 211
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "n-grams",
+            "start_pos": 63
+          }
+        }
+      ]
     },
     {
       "id": 289,
@@ -9985,7 +10195,7 @@
           "start_pos": 117
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Speech-to-Text",
           "start_pos": 172
         },
@@ -10227,7 +10437,7 @@
       "text": "К примеру, одна из наиболее известных систем такого типа Grammarly выступает против использования пассивного залога.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Grammarly",
           "start_pos": 57
         }
@@ -10239,7 +10449,7 @@
       "text": "Например, сервис Textly.AI разрешает использовать свои плагины для Chrome и Firefox без создания аккаунта, а в их веб-приложении есть режим, похожий на секретный чат в браузере – после выхода из него, весь откорректированный алгоритмом контент удаляется.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Textly.AI",
           "start_pos": 17
         },
@@ -10261,7 +10471,7 @@
       "text": "Еще пример: сервис Ginger предлагает инструмент для перефразирования предложений – пользователь может написать совсем простое, а ему дадут чуть более сложный вариант (не совсем то, что нужно, но хоть что-то).",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Ginger",
           "start_pos": 19
         }
@@ -10518,22 +10728,36 @@
           "start_pos": 34
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "корпоративную интеллектуальную информационно-поисковую систему",
           "start_pos": 56
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "КИИПС",
           "start_pos": 120
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "ABBYY Intelligent Search",
           "start_pos": 135
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "КИИПС",
+            "start_pos": 120
+          },
+          "predicate": "isAlternativeNameFor",
+          "term2": {
+            "class": "Application",
+            "value": "корпоративную интеллектуальную информационно-поисковую систему",
+            "start_pos": 56
+          }
+        }
+      ]
     },
     {
       "id": 329,
@@ -10545,17 +10769,31 @@
           "start_pos": 49
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "корпоративной интеллектуальной информационно-поисковой системы",
           "start_pos": 93
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "КИИПС",
           "start_pos": 157
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "КИИПС",
+            "start_pos": 157
+          },
+          "predicate": "isAlternativeNameFor",
+          "term2": {
+            "class": "Application",
+            "value": "корпоративной интеллектуальной информационно-поисковой системы",
+            "start_pos": 93
+          }
+        }
+      ]
     },
     {
       "id": 330,
@@ -10567,7 +10805,7 @@
           "start_pos": 0
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "ABBYY Intelligent Search",
           "start_pos": 80
         }
@@ -10584,7 +10822,7 @@
           "start_pos": 0
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "систему электронного документооборота LanDocs",
           "start_pos": 57
         },
@@ -10594,17 +10832,17 @@
           "start_pos": 124
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "TeamCenter",
           "start_pos": 172
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Галактика ERP",
           "start_pos": 213
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "AMM",
           "start_pos": 229
         }
@@ -10616,7 +10854,7 @@
       "text": "Доступ в Систему корпоративного поиска организован через внутренний портал предприятия на главной странице.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Систему корпоративного поиска",
           "start_pos": 9
         }
@@ -10628,7 +10866,7 @@
       "text": "По данным Google Books Ngram Viewer — поискового онлайн-сервиса Google, который строит графики частоты упоминания языковых единиц на основе огромного количества печатных источников, популярность и интерес к NLP стремительно растет последние 20 лет.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Google Books Ngram Viewer",
           "start_pos": 10
         },
@@ -10643,7 +10881,34 @@
           "start_pos": 207
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Books Ngram Viewer",
+            "start_pos": 10
+          },
+          "predicate": "isUsedIn",
+          "term2": {
+            "class": "Science",
+            "value": "NLP",
+            "start_pos": 207
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Books Ngram Viewer",
+            "start_pos": 10
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 64
+          }
+        }
+      ]
     },
     {
       "id": 334,
@@ -10662,7 +10927,7 @@
       "text": "Так же, как Wordsmith, эта система используется репортерами при подготовке тысяч корпоративных финансовых отчетов, помогая Bloomberg News в нелегкой конкурентной борьбе с агентством Reuters, а также с новыми участниками информационной гонки – продвинутыми хедж-фондами, которые также используют системы на базе ИИ для поставки свежих новостей и аналитики своим клиентам.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Wordsmith",
           "start_pos": 12
         },
@@ -10689,12 +10954,26 @@
           "start_pos": 18
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Bertie",
           "start_pos": 77
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Bertie",
+            "start_pos": 77
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Forbes",
+            "start_pos": 18
+          }
+        }
+      ]
     },
     {
       "id": 337,
@@ -10723,7 +11002,7 @@
           "start_pos": 13
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Rude Message Detector",
           "start_pos": 105
         }
@@ -11029,7 +11308,7 @@
       "text": "Для русского тоже есть хорошие решения, но они в основном закрытые: DaData, Pullenti, Abbyy Infoextractor, Dictum, Eureka, Promt, RCO, AOT, Ahunter.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "DaData",
           "start_pos": 68
         },
@@ -11064,7 +11343,7 @@
           "start_pos": 130
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "AOT",
           "start_pos": 135
         },
@@ -11343,7 +11622,7 @@
           "start_pos": 0
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "notebook",
           "start_pos": 104
         }
@@ -12145,12 +12424,12 @@
       "text": "Разработал систему компьютерной алгебры Mathematica и систему извлечения знаний WolframAlpha.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Mathematica",
           "start_pos": 40
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "WolframAlpha",
           "start_pos": 80
         }
@@ -12162,7 +12441,7 @@
       "text": "В чем проблема Пролога, да и любой системы / языка программирования, назначение которых анализировать факты и искать ответы на вопросы?",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Пролога",
           "start_pos": 15
         }
@@ -12174,7 +12453,7 @@
       "text": "Интерес представляют и системы DeepMind, которые в дополнение к нейросети имеют внешнюю память фактов (или опыта), что позволяет им обучаться без учителя «правилам игры», просто проявляя активность в среде и записывая ее результат.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "DeepMind",
           "start_pos": 31
         }
@@ -12186,7 +12465,7 @@
       "text": "В заглавии упомянута и на картинке представлена ELIZA — диалоговая система-психоаналитик (сейчас, ее назвали бы чат-бот), родом из 60-ых годов.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "ELIZA",
           "start_pos": 48
         }
@@ -12198,12 +12477,12 @@
       "text": "GNMT есть система нейронного машинного перевода (NMT) компании Google, которая использует нейросеть (ANN) для повышения точности и скорости перевода, и в частности для создания лучших, более естественных вариантов перевода текста в Google Translate.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "GNMT",
           "start_pos": 0
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "NMT",
           "start_pos": 49
         },
@@ -12218,19 +12497,59 @@
           "start_pos": 101
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Google Translate",
           "start_pos": 232
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Translate",
+            "start_pos": 232
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 63
+          }
+        },
+        {
+          "term1": {
+            "class": "Model",
+            "value": "ANN",
+            "start_pos": 101
+          },
+          "predicate": "isUsedIn",
+          "term2": {
+            "class": "Application",
+            "value": "GNMT",
+            "start_pos": 0
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "GNMT",
+            "start_pos": 0
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 63
+          }
+        }
+      ]
     },
     {
       "id": 391,
       "text": "Его обучали с помощью большого количества текстов из Интернета и системы Reinforcement Learning from Human Feedback.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Reinforcement Learning from Human Feedback",
           "start_pos": 73
         }
@@ -12242,7 +12561,7 @@
       "text": "Во-вторых, даже перевод между русским и эрзянским ещё расти и расти: у SOTA систем для высокоресурсных языков BLEU обычно где-то между 40 и 80.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "SOTA",
           "start_pos": 71
         },
@@ -12252,14 +12571,28 @@
           "start_pos": 110
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Environment",
+            "value": "BLEU",
+            "start_pos": 110
+          },
+          "predicate": "isUsedIn",
+          "term2": {
+            "class": "Application",
+            "value": "SOTA",
+            "start_pos": 71
+          }
+        }
+      ]
     },
     {
       "id": 393,
       "text": "Insertions – вставки слов, которых нет в исходной аудиозаписи Substitutions – замены слов на некорректные  Deletions – система слово не распознала и сделала пропуск",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Deletions",
           "start_pos": 107
         }
@@ -12271,7 +12604,7 @@
       "text": "“Вам курицу или рыбу?” – Рекомендательная система на “Своем Родном” знает ответ / Habr",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Своем Родном",
           "start_pos": 54
         }
@@ -12283,7 +12616,7 @@
       "text": "Его обучали с помощью большого количества текстов из Интернета и системы Reinforcement Learning from Human Feedback.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Reinforcement Learning from Human Feedback",
           "start_pos": 73
         }
@@ -12295,7 +12628,7 @@
       "text": "Система Kaldi, разработанная британским специалистом по нейросетям Даниэлем Повеем, предоставляет пользователю наиболее широкий выбор алгоритмов для разных задач и удобна в использовании.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Kaldi",
           "start_pos": 8
         },
@@ -12305,7 +12638,21 @@
           "start_pos": 67
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Kaldi",
+            "start_pos": 8
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Person",
+            "value": "Даниэлем Повеем",
+            "start_pos": 67
+          }
+        }
+      ]
     },
     {
       "id": 397,
@@ -12317,19 +12664,33 @@
           "start_pos": 36
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Kaldi",
           "start_pos": 64
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Kaldi",
+            "start_pos": 64
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Person",
+            "value": "Даниэль Пове",
+            "start_pos": 36
+          }
+        }
+      ]
     },
     {
       "id": 398,
       "text": "А AI позволяет извлекать из данных нужную информацию, что делает системы IoT намного более интеллектуальными.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "IoT",
           "start_pos": 73
         }
@@ -12341,7 +12702,7 @@
       "text": "После того, как данные загружены в систему, CLI позволяет осуществить её тонкую настройку, в том числе — воспользоваться специальной опцией для двоичной классификации.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "CLI",
           "start_pos": 44
         }
@@ -12358,19 +12719,33 @@
           "start_pos": 0
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "MusicLM",
           "start_pos": 53
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "MusicLM",
+            "start_pos": 53
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 0
+          }
+        }
+      ]
     },
     {
       "id": 401,
       "text": "Ниже показаны примеры генерации кода с использованием сервиса CodeWhisperer на всех трёх перечисленных выше языках программирования.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "CodeWhisperer",
           "start_pos": 62
         }
@@ -12392,34 +12767,61 @@
           "start_pos": 68
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Copilot",
           "start_pos": 98
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Date",
+            "value": "2021",
+            "start_pos": 68
+          },
+          "predicate": "isDateOf",
+          "term2": {
+            "class": "Application",
+            "value": "Copilot",
+            "start_pos": 98
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Copilot",
+            "start_pos": 98
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Microsoft",
+            "start_pos": 47
+          }
+        }
+      ]
     },
     {
       "id": 403,
       "text": "Система может быть подключена в виде расширения для сред разработки: Visual Studio Code, Visual Studio, Neovim, набора IDE от JetBrains.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Visual Studio Code",
           "start_pos": 69
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Visual Studio",
           "start_pos": 89
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Neovim",
           "start_pos": 104
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "IDE",
           "start_pos": 119
         },
@@ -12429,14 +12831,28 @@
           "start_pos": 126
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Visual Studio Code",
+            "start_pos": 69
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "JetBrains",
+            "start_pos": 126
+          }
+        }
+      ]
     },
     {
       "id": 404,
       "text": "Процент роботов среди трафика относительно низок, при этом самый высокий показатель приходится на трафик поисковых систем (Baidu) и составляет 1,0%.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Baidu",
           "start_pos": 123
         }
@@ -12470,7 +12886,7 @@
       "text": "Ниже показаны примеры генерации кода с использованием сервиса CodeWhisperer на всех трёх перечисленных выше языках программирования.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "CodeWhisperer",
           "start_pos": 62
         }
@@ -12498,11 +12914,6 @@
       "id": 408,
       "text": "Для её обучения был использован гигантский датасет mC4, включающий в себя 6,6 млрд веб-страниц на 101 языке.",
       "terms": [
-        {
-          "class": "Model",
-          "value": "обучения",
-          "start_pos": 7
-        },
         {
           "class": "Dataset",
           "value": "mC4",
@@ -12658,11 +13069,6 @@
       "terms": [
         {
           "class": "Model",
-          "value": "обучив",
-          "start_pos": 33
-        },
-        {
-          "class": "Model",
           "value": "модель",
           "start_pos": 40
         },
@@ -12676,8 +13082,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "обучив",
-            "start_pos": 33
+            "value": "модель",
+            "start_pos": 40
           },
           "predicate": "isTrainedOn",
           "term2": {
@@ -12694,11 +13100,6 @@
       "terms": [
         {
           "class": "Model",
-          "value": "обучив",
-          "start_pos": 38
-        },
-        {
-          "class": "Model",
           "value": "модель",
           "start_pos": 45
         },
@@ -12712,8 +13113,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "обучив",
-            "start_pos": 38
+            "value": "модель",
+            "start_pos": 45
           },
           "predicate": "isTrainedOn",
           "term2": {
@@ -13513,11 +13914,6 @@
           "start_pos": 14
         },
         {
-          "class": "Model",
-          "value": "обученную",
-          "start_pos": 22
-        },
-        {
           "class": "Corpus",
           "value": "Национальном Корпусе Русского Языка",
           "start_pos": 35
@@ -13543,11 +13939,6 @@
           "class": "Model",
           "value": "ruscorpora_upos_cbow_300_20_2019",
           "start_pos": 41
-        },
-        {
-          "class": "Model",
-          "value": "обученная",
-          "start_pos": 75
         },
         {
           "class": "Corpus",
@@ -13631,11 +14022,6 @@
         },
         {
           "class": "Model",
-          "value": "предобучаем",
-          "start_pos": 27
-        },
-        {
-          "class": "Model",
           "value": "BART",
           "start_pos": 143
         },
@@ -13655,11 +14041,6 @@
           "class": "Corpus",
           "value": "моно-корпусов",
           "start_pos": 10
-        },
-        {
-          "class": "Model",
-          "value": "обучение",
-          "start_pos": 53
         },
         {
           "class": "Model",
@@ -14419,7 +14800,7 @@
           "start_pos": 29
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "IDE",
           "start_pos": 55
         }
@@ -15262,7 +15643,7 @@
           "start_pos": 45
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Stable Diffusion",
           "start_pos": 113
         }
@@ -15319,11 +15700,6 @@
         },
         {
           "class": "Application",
-          "value": "создал",
-          "start_pos": 5
-        },
-        {
-          "class": "Application",
           "value": "PyTorch-LifeStream",
           "start_pos": 68
         }
@@ -15332,8 +15708,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "создал",
-            "start_pos": 5
+            "value": "PyTorch-LifeStream",
+            "start_pos": 68
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -15466,11 +15842,6 @@
       "text": "Стоит отметить, что и для них всё было непросто – конкурсная задача матчинга позволила удачно применить разработанный в Лаборатории ИИ метод генерации эмбеддингов транзакционных данных одновременно для двух разных доменов событийных данных (транзакции и кликстрим – атрибуты посещения веб-страниц).",
       "terms": [
         {
-          "class": "Method",
-          "value": "разработанный в",
-          "start_pos": 104
-        },
-        {
           "class": "Organization",
           "value": "Лаборатории ИИ",
           "start_pos": 120
@@ -15479,11 +15850,6 @@
           "class": "Method",
           "value": "метод генерации эмбеддингов транзакционных данных",
           "start_pos": 135
-        },
-        {
-          "class": "Method",
-          "value": "для",
-          "start_pos": 198
         },
         {
           "class": "Object",
@@ -15500,14 +15866,27 @@
         {
           "term1": {
             "class": "Method",
-            "value": "разработанный в",
-            "start_pos": 104
+            "value": "метод генерации эмбеддингов транзакционных данных",
+            "start_pos": 135
           },
           "predicate": "hasAuthor",
           "term2": {
             "class": "Organization",
             "value": "Лаборатории ИИ",
             "start_pos": 120
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "метод генерации эмбеддингов транзакционных данных",
+            "start_pos": 135
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "транзакции",
+            "start_pos": 241
           }
         }
       ]
@@ -15517,11 +15896,6 @@
       "text": "Однако использование разработанного в Лаборатории ИИ метода генерации эмбеддингов транзакционных данных позволило успешно применить его одновременно к двум различным доменам событийных данных – транзакциям и кликстриму (атрибутам посещения веб-страниц).",
       "terms": [
         {
-          "class": "Method",
-          "value": "разработанного в",
-          "start_pos": 21
-        },
-        {
           "class": "Organization",
           "value": "Лаборатории ИИ",
           "start_pos": 38
@@ -15530,11 +15904,6 @@
           "class": "Method",
           "value": "метода генерации эмбеддингов транзакционных данных",
           "start_pos": 53
-        },
-        {
-          "class": "Method",
-          "value": "применить",
-          "start_pos": 122
         },
         {
           "class": "Object",
@@ -15551,14 +15920,40 @@
         {
           "term1": {
             "class": "Method",
-            "value": "разработанного в",
-            "start_pos": 21
+            "value": "метода генерации эмбеддингов транзакционных данных",
+            "start_pos": 53
           },
           "predicate": "hasAuthor",
           "term2": {
             "class": "Organization",
             "value": "Лаборатории ИИ",
             "start_pos": 38
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "метода генерации эмбеддингов транзакционных данных",
+            "start_pos": 53
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "транзакциям",
+            "start_pos": 194
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "метода генерации эмбеддингов транзакционных данных",
+            "start_pos": 53
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "кликстриму",
+            "start_pos": 208
           }
         }
       ]
@@ -15586,16 +15981,25 @@
         },
         {
           "class": "Method",
-          "value": "подавались в",
-          "start_pos": 44
-        },
-        {
-          "class": "Method",
           "value": "бустинга",
           "start_pos": 66
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "бустинга",
+            "start_pos": 66
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "Фичи",
+            "start_pos": 0
+          }
+        }
+      ]
     },
     {
       "id": 529,
@@ -15653,11 +16057,6 @@
           "start_pos": 45
         },
         {
-          "class": "Method",
-          "value": "используемая для",
-          "start_pos": 61
-        },
-        {
           "class": "Object",
           "value": "транзакций",
           "start_pos": 78
@@ -15669,6 +16068,19 @@
         }
       ],
       "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "SequenceEncoder",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "транзакций",
+            "start_pos": 78
+          }
+        },
         {
           "term1": {
             "class": "Method",
@@ -15749,11 +16161,6 @@
         },
         {
           "class": "Model",
-          "value": "продвигает свою нейронную сеть",
-          "start_pos": 59
-        },
-        {
-          "class": "Model",
           "value": "DABUS",
           "start_pos": 99
         },
@@ -15767,8 +16174,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -15780,8 +16187,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -15793,14 +16200,14 @@
         {
           "term1": {
             "class": "Model",
-            "value": "продвигает свою нейронную сеть",
-            "start_pos": 59
+            "value": "DABUS",
+            "start_pos": 99
           },
           "predicate": "IsShortNameFor",
           "term2": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           }
         }
       ]
@@ -15821,11 +16228,6 @@
         },
         {
           "class": "Model",
-          "value": "продвигает свою",
-          "start_pos": 59
-        },
-        {
-          "class": "Model",
           "value": "DABUS",
           "start_pos": 99
         },
@@ -15839,8 +16241,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -15852,8 +16254,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -15865,14 +16267,14 @@
         {
           "term1": {
             "class": "Model",
-            "value": "продвигает свою",
-            "start_pos": 59
+            "value": "DABUS",
+            "start_pos": 99
           },
           "predicate": "IsShortNameFor",
           "term2": {
             "class": "Model",
-            "value": "DABUS",
-            "start_pos": 99
+            "value": "Device for the Autonomous Boot-strapping of Unified Sentience",
+            "start_pos": 106
           }
         }
       ]
@@ -15885,11 +16287,6 @@
           "class": "Science",
           "value": "Data Science",
           "start_pos": 12
-        },
-        {
-          "class": "Method",
-          "value": "применяют",
-          "start_pos": 31
         },
         {
           "class": "Method",
@@ -15906,14 +16303,27 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяют",
-            "start_pos": 31
+            "value": "методы получения",
+            "start_pos": 51
           },
           "predicate": "isUsedIn",
           "term2": {
             "class": "Science",
             "value": "Data Science",
             "start_pos": 12
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "методы получения",
+            "start_pos": 51
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "датасетов",
+            "start_pos": 68
           }
         }
       ]
@@ -15926,11 +16336,6 @@
           "class": "Science",
           "value": "Data Science",
           "start_pos": 24
-        },
-        {
-          "class": "Method",
-          "value": "используют",
-          "start_pos": 43
         },
         {
           "class": "Method",
@@ -15947,14 +16352,27 @@
         {
           "term1": {
             "class": "Method",
-            "value": "используют",
-            "start_pos": 43
+            "value": "подходы к созданию",
+            "start_pos": 64
           },
           "predicate": "isUsedIn",
           "term2": {
             "class": "Science",
             "value": "Data Science",
             "start_pos": 24
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "подходы к созданию",
+            "start_pos": 64
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "наборов данных",
+            "start_pos": 83
           }
         }
       ]
@@ -15975,11 +16393,6 @@
       "id": 539,
       "text": "Я расскажу, как делать это с помощью Jupyter Notebook.",
       "terms": [
-        {
-          "class": "Environment",
-          "value": "с помощью",
-          "start_pos": 27
-        },
         {
           "class": "Environment",
           "value": "Jupyter Notebook",
@@ -16009,11 +16422,6 @@
       "id": 541,
       "text": "Мы собираемся применить Beautiful Soup и библиотеку urllib, чтобы соскрапить названия отелей и цены на них с веб-сайта TripAdvisor.",
       "terms": [
-        {
-          "class": "Application",
-          "value": "собираемся применить",
-          "start_pos": 3
-        },
         {
           "class": "Library",
           "value": "Beautiful Soup",
@@ -16113,19 +16521,9 @@
       "text": "Решать задачу будем с использованием нейронных сетей, но оптимизируемых генетическим алгоритмом (ГА) – такой процесс называют нейроэволюцией.",
       "terms": [
         {
-          "class": "Method",
-          "value": "Решать",
-          "start_pos": 0
-        },
-        {
           "class": "Task",
           "value": "задачу",
           "start_pos": 7
-        },
-        {
-          "class": "Method",
-          "value": "с использованием",
-          "start_pos": 20
         },
         {
           "class": "Method",
@@ -16142,21 +16540,21 @@
         {
           "term1": {
             "class": "Method",
-            "value": "с использованием",
-            "start_pos": 20
+            "value": "ГА",
+            "start_pos": 97
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "Решать",
-            "start_pos": 0
+            "value": "генетическим алгоритмом",
+            "start_pos": 72
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "Решать",
-            "start_pos": 0
+            "value": "генетическим алгоритмом",
+            "start_pos": 72
           },
           "predicate": "solves",
           "term2": {
@@ -16182,11 +16580,6 @@
           "start_pos": 33
         },
         {
-          "class": "Method",
-          "value": "изобретенным",
-          "start_pos": 75
-        },
-        {
           "class": "Person",
           "value": "Кеннетом Стенли",
           "start_pos": 88
@@ -16205,11 +16598,6 @@
           "class": "Application",
           "value": "фреймворк",
           "start_pos": 290
-        },
-        {
-          "class": "Method",
-          "value": "реализующий",
-          "start_pos": 301
         },
         {
           "class": "Method",
@@ -16260,8 +16648,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "изобретенным",
-            "start_pos": 75
+            "value": "NEAT",
+            "start_pos": 313
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -16378,19 +16766,9 @@
       "text": "Для выравнивания воспользуемся библиотекой lingtrain-aligner, над которой я работаю около года и которая родилась из кучи скриптов на python, часть из которых еще ждет своего часа.",
       "terms": [
         {
-          "class": "Application",
-          "value": "Для",
-          "start_pos": 0
-        },
-        {
           "class": "Task",
           "value": "выравнивания",
           "start_pos": 4
-        },
-        {
-          "class": "Application",
-          "value": "воспользуемся",
-          "start_pos": 17
         },
         {
           "class": "Library",
@@ -16403,21 +16781,7 @@
           "start_pos": 134
         }
       ],
-      "relations": [
-        {
-          "term1": {
-            "class": "Application",
-            "value": "Для",
-            "start_pos": 0
-          },
-          "predicate": "isUsedForSolving",
-          "term2": {
-            "class": "Task",
-            "value": "выравнивания",
-            "start_pos": 4
-          }
-        }
-      ]
+      "relations": []
     },
     {
       "id": 551,
@@ -16429,17 +16793,26 @@
           "start_pos": 29
         },
         {
-          "class": "Method",
-          "value": "на",
-          "start_pos": 39
-        },
-        {
           "class": "Object",
           "value": "координаты строк",
           "start_pos": 42
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "регрессия",
+            "start_pos": 29
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "координаты строк",
+            "start_pos": 42
+          }
+        }
+      ]
     },
     {
       "id": 552,
@@ -16451,17 +16824,12 @@
           "start_pos": 0
         },
         {
-          "class": "Application",
-          "value": "представила",
-          "start_pos": 9
-        },
-        {
           "class": "Task",
           "value": "распознавания речи",
           "start_pos": 29
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "wav2vec-U",
           "start_pos": 48
         }
@@ -16470,8 +16838,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "представила",
-            "start_pos": 9
+            "value": "wav2vec-U",
+            "start_pos": 48
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -16483,8 +16851,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "представила",
-            "start_pos": 9
+            "value": "wav2vec-U",
+            "start_pos": 48
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -16505,17 +16873,26 @@
           "start_pos": 0
         },
         {
-          "class": "Application",
-          "value": "разбивает",
-          "start_pos": 8
-        },
-        {
           "class": "Object",
           "value": "речевые единицы",
           "start_pos": 28
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Система",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "речевые единицы",
+            "start_pos": 28
+          }
+        }
+      ]
     },
     {
       "id": 554,
@@ -16576,19 +16953,9 @@
           "start_pos": 0
         },
         {
-          "class": "Method",
-          "value": "берет",
-          "start_pos": 10
-        },
-        {
           "class": "Object",
           "value": "аудиосегмент",
           "start_pos": 23
-        },
-        {
-          "class": "Method",
-          "value": "предсказывает",
-          "start_pos": 38
         },
         {
           "class": "Object",
@@ -16596,7 +16963,34 @@
           "start_pos": 52
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "Генератор",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "аудиосегмент",
+            "start_pos": 23
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "Генератор",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "фонему",
+            "start_pos": 52
+          }
+        }
+      ]
     },
     {
       "id": 556,
@@ -16694,11 +17088,6 @@
           "start_pos": 29
         },
         {
-          "class": "Method",
-          "value": "применим для",
-          "start_pos": 73
-        },
-        {
           "class": "Task",
           "value": "коррекции смещений",
           "start_pos": 86
@@ -16754,16 +17143,25 @@
         },
         {
           "class": "Method",
-          "value": "можно рассчитать по",
-          "start_pos": 63
-        },
-        {
-          "class": "Method",
           "value": "методу Хорвица-Томпсона",
           "start_pos": 83
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "методу Хорвица-Томпсона",
+            "start_pos": 83
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "коэффициенты",
+            "start_pos": 9
+          }
+        }
+      ]
     },
     {
       "id": 560,
@@ -16778,11 +17176,6 @@
           "class": "Method",
           "value": "Weighting",
           "start_pos": 13
-        },
-        {
-          "class": "Method",
-          "value": "предназначен для",
-          "start_pos": 32
         },
         {
           "class": "Task",
@@ -16816,6 +17209,19 @@
         },
         {
           "term1": {
+            "class": "Method",
+            "value": "Взвешивание",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "перекосов выборок",
+            "start_pos": 69
+          }
+        },
+        {
+          "term1": {
             "class": "Object",
             "value": "перекосов выборок",
             "start_pos": 69
@@ -16837,11 +17243,6 @@
           "class": "Activity",
           "value": "Pew Research",
           "start_pos": 34
-        },
-        {
-          "class": "Method",
-          "value": "использовать",
-          "start_pos": 59
         },
         {
           "class": "Task",
@@ -16868,14 +17269,27 @@
         {
           "term1": {
             "class": "Method",
-            "value": "использовать",
-            "start_pos": 59
+            "value": "случайных лесов",
+            "start_pos": 112
           },
           "predicate": "solves",
           "term2": {
             "class": "Task",
             "value": "корректировки",
             "start_pos": 76
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "случайных лесов",
+            "start_pos": 112
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "онлайн-опросов",
+            "start_pos": 90
           }
         }
       ]
@@ -16888,16 +17302,6 @@
           "class": "Method",
           "value": "метод Propensity Score Adjustment",
           "start_pos": 87
-        },
-        {
-          "class": "Method",
-          "value": "стать",
-          "start_pos": 152
-        },
-        {
-          "class": "Method",
-          "value": "способом",
-          "start_pos": 171
         },
         {
           "class": "Task",
@@ -16923,6 +17327,19 @@
             "value": "коррекции",
             "start_pos": 180
           }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "метод Propensity Score Adjustment",
+            "start_pos": 87
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "онлайн-панелей",
+            "start_pos": 190
+          }
         }
       ]
     },
@@ -16944,11 +17361,6 @@
           "class": "Organization",
           "value": "French National Center for Scientific Research",
           "start_pos": 100
-        },
-        {
-          "class": "Model",
-          "value": "объявили о релизе",
-          "start_pos": 148
         },
         {
           "class": "Model",
@@ -16978,8 +17390,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "BLOOM",
-            "start_pos": 210
+            "value": "BigScience Large Open-science Open-access Multilingual Language Model",
+            "start_pos": 238
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -16991,14 +17403,14 @@
         {
           "term1": {
             "class": "Model",
-            "value": "объявили о релизе",
-            "start_pos": 148
+            "value": "BLOOM",
+            "start_pos": 210
           },
           "predicate": "IsShortNameFor",
           "term2": {
             "class": "Model",
-            "value": "BLOOM",
-            "start_pos": 210
+            "value": "BigScience Large Open-science Open-access Multilingual Language Model",
+            "start_pos": 238
           }
         }
       ]
@@ -17112,18 +17524,8 @@
       "terms": [
         {
           "class": "Application",
-          "value": "использовать",
-          "start_pos": 9
-        },
-        {
-          "class": "Application",
           "value": "чат-ботов",
           "start_pos": 33
-        },
-        {
-          "class": "Application",
-          "value": "для",
-          "start_pos": 44
         },
         {
           "class": "Task",
@@ -17175,8 +17577,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "использовать",
-            "start_pos": 9
+            "value": "чат-ботов",
+            "start_pos": 33
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -17207,11 +17609,6 @@
           "start_pos": 74
         },
         {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 80
-        },
-        {
           "class": "Organization",
           "value": "OpenAI",
           "start_pos": 83
@@ -17220,11 +17617,6 @@
           "class": "Model",
           "value": "LaMDA",
           "start_pos": 92
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 98
         },
         {
           "class": "Organization",
@@ -17259,8 +17651,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "от",
-            "start_pos": 80
+            "value": "LaMDA",
+            "start_pos": 92
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -17303,11 +17695,6 @@
           "start_pos": 104
         },
         {
-          "class": "Activity",
-          "value": "который координирует",
-          "start_pos": 116
-        },
-        {
           "class": "Organization",
           "value": "Hugging Face",
           "start_pos": 145
@@ -17342,11 +17729,6 @@
           "class": "Activity",
           "value": "BigScience",
           "start_pos": 99
-        },
-        {
-          "class": "Activity",
-          "value": "который управляется",
-          "start_pos": 111
         },
         {
           "class": "Organization",
@@ -17647,11 +18029,6 @@
           "class": "Model",
           "value": "LLM LaMDA",
           "start_pos": 115
-        },
-        {
-          "class": "Model",
-          "value": "над которой он работал",
-          "start_pos": 126
         }
       ],
       "relations": [
@@ -17720,11 +18097,6 @@
           "start_pos": 13
         },
         {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 22
-        },
-        {
           "class": "Organization",
           "value": "OpenAI",
           "start_pos": 25
@@ -17762,11 +18134,6 @@
         },
         {
           "class": "Method",
-          "value": "предложил",
-          "start_pos": 103
-        },
-        {
-          "class": "Method",
           "value": "тест",
           "start_pos": 129
         }
@@ -17775,8 +18142,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "предложил",
-            "start_pos": 103
+            "value": "тест",
+            "start_pos": 129
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -17809,7 +18176,7 @@
       "text": "В его рамках демонстрировалась система, которая автоматически перевела 60 предложений с русского языка на французский.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "система",
           "start_pos": 31
         },
@@ -18038,6 +18405,19 @@
             "value": "Всемирной паутины",
             "start_pos": 74
           }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Всемирной паутины",
+            "start_pos": 74
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "слабоструктурированного текста",
+            "start_pos": 114
+          }
         }
       ]
     },
@@ -18049,16 +18429,6 @@
           "class": "Method",
           "value": "анализ естественных языков",
           "start_pos": 9
-        },
-        {
-          "class": "Method",
-          "value": "начал применяться",
-          "start_pos": 36
-        },
-        {
-          "class": "Method",
-          "value": "для",
-          "start_pos": 68
         },
         {
           "class": "Task",
@@ -18188,7 +18558,21 @@
           "start_pos": 125
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "семантический анализ",
+            "start_pos": 13
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "автоматической аннотации",
+            "start_pos": 63
+          }
+        }
+      ]
     },
     {
       "id": 593,
@@ -18220,18 +18604,8 @@
       "terms": [
         {
           "class": "Method",
-          "value": "применим",
-          "start_pos": 8
-        },
-        {
-          "class": "Method",
           "value": "воркэраунд",
           "start_pos": 30
-        },
-        {
-          "class": "Method",
-          "value": "для задачи",
-          "start_pos": 41
         },
         {
           "class": "Task",
@@ -18243,8 +18617,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применим",
-            "start_pos": 8
+            "value": "воркэраунд",
+            "start_pos": 30
           },
           "predicate": "solves",
           "term2": {
@@ -18261,11 +18635,6 @@
       "terms": [
         {
           "class": "Method",
-          "value": "требуется",
-          "start_pos": 16
-        },
-        {
-          "class": "Method",
           "value": "метод семантического анализа",
           "start_pos": 26
         }
@@ -18276,11 +18645,6 @@
       "id": 597,
       "text": "Тут поможет анализ эмоциональной окраски.",
       "terms": [
-        {
-          "class": "Method",
-          "value": "поможет",
-          "start_pos": 4
-        },
         {
           "class": "Method",
           "value": "анализ эмоциональной окраски",
@@ -18307,11 +18671,6 @@
           "class": "Library",
           "value": "Ldig",
           "start_pos": 120
-        },
-        {
-          "class": "Application",
-          "value": "работает на",
-          "start_pos": 142
         },
         {
           "class": "Object",
@@ -18394,27 +18753,31 @@
           "start_pos": 19
         },
         {
-          "class": "Method",
-          "value": "пытаемся найти",
-          "start_pos": 32
-        },
-        {
           "class": "Object",
           "value": "основу слова",
           "start_pos": 47
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "стемминг",
+            "start_pos": 19
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "основу слова",
+            "start_pos": 47
+          }
+        }
+      ]
     },
     {
       "id": 604,
       "text": "Здесь используется подход affix stripping.",
       "terms": [
-        {
-          "class": "Method",
-          "value": "используется",
-          "start_pos": 6
-        },
         {
           "class": "Method",
           "value": "affix stripping",
@@ -18444,11 +18807,6 @@
       "id": 606,
       "text": "Самый распространённый, наверное, инструмент — реализация в пакете Apache Lucene.",
       "terms": [
-        {
-          "class": "Library",
-          "value": "в пакете",
-          "start_pos": 58
-        },
         {
           "class": "Library",
           "value": "Apache Lucene",
@@ -18541,11 +18899,6 @@
           "class": "Model",
           "value": "математические модели",
           "start_pos": 68
-        },
-        {
-          "class": "Method",
-          "value": "работают в",
-          "start_pos": 90
         },
         {
           "class": "Object",
@@ -18670,7 +19023,21 @@
           "start_pos": 92
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "анализе эмоциональной окраски",
+            "start_pos": 14
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "слово",
+            "start_pos": 92
+          }
+        }
+      ]
     },
     {
       "id": 617,
@@ -18896,11 +19263,6 @@
       "text": "Мы уже использовали для решения задач коллаборативных рекомендаций хорошо зарекомендовавшие себя техники факторизации матриц.",
       "terms": [
         {
-          "class": "Method",
-          "value": "для решения",
-          "start_pos": 20
-        },
-        {
           "class": "Task",
           "value": "задач коллаборативных рекомендаций",
           "start_pos": 32
@@ -18915,8 +19277,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "для решения",
-            "start_pos": 20
+            "value": "техники факторизации матриц",
+            "start_pos": 97
           },
           "predicate": "solves",
           "term2": {
@@ -18962,16 +19324,16 @@
         },
         {
           "class": "Method",
-          "value": "это техника факторизации матрицы",
-          "start_pos": 75
+          "value": "техника факторизации матрицы",
+          "start_pos": 79
         }
       ],
       "relations": [
         {
           "term1": {
             "class": "Method",
-            "value": "это техника факторизации матрицы",
-            "start_pos": 75
+            "value": "техника факторизации матрицы",
+            "start_pos": 79
           },
           "predicate": "includes",
           "term2": {
@@ -19024,11 +19386,6 @@
       "terms": [
         {
           "class": "Method",
-          "value": "используется",
-          "start_pos": 10
-        },
-        {
-          "class": "Method",
           "value": "перплексия",
           "start_pos": 23
         }
@@ -19058,11 +19415,6 @@
         },
         {
           "class": "Model",
-          "value": "представил",
-          "start_pos": 7
-        },
-        {
-          "class": "Model",
           "value": "mGPT",
           "start_pos": 18
         },
@@ -19081,8 +19433,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "представил",
-            "start_pos": 7
+            "value": "mGPT",
+            "start_pos": 18
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -19109,11 +19461,6 @@
         },
         {
           "class": "Model",
-          "value": "представила",
-          "start_pos": 54
-        },
-        {
-          "class": "Model",
           "value": "GPT-3",
           "start_pos": 96
         },
@@ -19127,8 +19474,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "GPT-3",
-            "start_pos": 96
+            "value": "mGPT",
+            "start_pos": 116
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -19155,11 +19502,6 @@
         },
         {
           "class": "Model",
-          "value": "представили",
-          "start_pos": 32
-        },
-        {
-          "class": "Model",
           "value": "GPT-3",
           "start_pos": 74
         },
@@ -19173,8 +19515,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "GPT-3",
-            "start_pos": 74
+            "value": "mGPT",
+            "start_pos": 94
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -19200,24 +19542,9 @@
           "start_pos": 29
         },
         {
-          "class": "Model",
-          "value": "использоваться",
-          "start_pos": 40
-        },
-        {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 66
-        },
-        {
           "class": "Task",
           "value": "генерации текста",
           "start_pos": 70
-        },
-        {
-          "class": "Task",
-          "value": "в области",
-          "start_pos": 122
         },
         {
           "class": "Science",
@@ -19267,11 +19594,6 @@
           "class": "Model",
           "value": "mGPT",
           "start_pos": 34
-        },
-        {
-          "class": "Model",
-          "value": "на многих задачах",
-          "start_pos": 72
         },
         {
           "class": "Task",
@@ -19354,11 +19676,6 @@
       "text": "Это может использоваться для того, чтобы научить автоматизированную систему отвечать на вопросы, определять эмоциональную окраску текста, извлекать из текста имена, фамилии, названия компаний и тому подобное.",
       "terms": [
         {
-          "class": "Method",
-          "value": "использоваться",
-          "start_pos": 10
-        },
-        {
           "class": "Task",
           "value": "отвечать на вопросы",
           "start_pos": 76
@@ -19404,11 +19721,6 @@
           "class": "Model",
           "value": "mGPT",
           "start_pos": 27
-        },
-        {
-          "class": "Model",
-          "value": "использоваться",
-          "start_pos": 44
         },
         {
           "class": "Science",
@@ -20620,11 +20932,6 @@
           "start_pos": 13
         },
         {
-          "class": "Model",
-          "value": "представил",
-          "start_pos": 19
-        },
-        {
           "class": "Lang",
           "value": "русскоязычную",
           "start_pos": 30
@@ -20633,11 +20940,6 @@
           "class": "Model",
           "value": "версию нейросети GPT-3",
           "start_pos": 44
-        },
-        {
-          "class": "Model",
-          "value": "используется",
-          "start_pos": 79
         },
         {
           "class": "Application",
@@ -20654,8 +20956,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "представил",
-            "start_pos": 19
+            "value": "версию нейросети GPT-3",
+            "start_pos": 44
           },
           "predicate": "Language",
           "term2": {
@@ -20673,15 +20975,15 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Model",
-            "value": "представил",
-            "start_pos": 19
+            "value": "версию нейросети GPT-3",
+            "start_pos": 44
           }
         },
         {
           "term1": {
             "class": "Model",
-            "value": "представил",
-            "start_pos": 19
+            "value": "версию нейросети GPT-3",
+            "start_pos": 44
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -20693,8 +20995,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "представил",
-            "start_pos": 19
+            "value": "версию нейросети GPT-3",
+            "start_pos": 44
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -20720,19 +21022,9 @@
           "start_pos": 14
         },
         {
-          "class": "Model",
-          "value": "разработанная",
-          "start_pos": 28
-        },
-        {
           "class": "Organization",
           "value": "Сбером",
           "start_pos": 43
-        },
-        {
-          "class": "Model",
-          "value": "доступна",
-          "start_pos": 52
         },
         {
           "class": "InfoResource",
@@ -20785,11 +21077,6 @@
         },
         {
           "class": "Model",
-          "value": "обучил",
-          "start_pos": 26
-        },
-        {
-          "class": "Model",
           "value": "ruGPT-3",
           "start_pos": 43
         },
@@ -20816,8 +21103,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "обучил",
-            "start_pos": 26
+            "value": "ruGPT-3",
+            "start_pos": 43
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -20835,8 +21122,8 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Model",
-            "value": "обучил",
-            "start_pos": 26
+            "value": "ruGPT-3",
+            "start_pos": 43
           }
         }
       ]
@@ -20854,11 +21141,6 @@
           "class": "Organization",
           "value": "Сбер",
           "start_pos": 29
-        },
-        {
-          "class": "Model",
-          "value": "провела обучение",
-          "start_pos": 35
         },
         {
           "class": "Model",
@@ -20888,8 +21170,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "провела обучение",
-            "start_pos": 35
+            "value": "ruGPT-3",
+            "start_pos": 62
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -20907,8 +21189,8 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Model",
-            "value": "провела обучение",
-            "start_pos": 35
+            "value": "ruGPT-3",
+            "start_pos": 62
           }
         }
       ]
@@ -20923,11 +21205,6 @@
           "start_pos": 18
         },
         {
-          "class": "Model",
-          "value": "на",
-          "start_pos": 28
-        },
-        {
           "class": "InfoResource",
           "value": "GitHub",
           "start_pos": 31
@@ -20936,11 +21213,6 @@
           "class": "Model",
           "value": "ruDALL-E",
           "start_pos": 39
-        },
-        {
-          "class": "Model",
-          "value": "на",
-          "start_pos": 50
         },
         {
           "class": "InfoResource",
@@ -21197,18 +21469,8 @@
       "terms": [
         {
           "class": "Application",
-          "value": "опубликовал",
-          "start_pos": 3
-        },
-        {
-          "class": "Application",
           "value": "программу",
           "start_pos": 15
-        },
-        {
-          "class": "Application",
-          "value": "которая делает",
-          "start_pos": 51
         },
         {
           "class": "Task",
@@ -21220,8 +21482,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "опубликовал",
-            "start_pos": 3
+            "value": "программу",
+            "start_pos": 15
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -21240,11 +21502,6 @@
           "class": "Model",
           "value": "модель трансформера",
           "start_pos": 38
-        },
-        {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 58
         },
         {
           "class": "Task",
@@ -21338,21 +21595,6 @@
       "text": "Для решения описанной задачи используется модель от DeepPavlov rubert-base-cased-sentence.",
       "terms": [
         {
-          "class": "Model",
-          "value": "Для решения",
-          "start_pos": 0
-        },
-        {
-          "class": "Model",
-          "value": "используется",
-          "start_pos": 29
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 49
-        },
-        {
           "class": "Organization",
           "value": "DeepPavlov",
           "start_pos": 52
@@ -21367,8 +21609,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "Для решения",
-            "start_pos": 0
+            "value": "rubert-base-cased-sentence",
+            "start_pos": 63
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -21414,11 +21656,6 @@
       "id": 662,
       "text": "Обученные модели можно найти на сайтах HuggingFace и DeepPavlov.",
       "terms": [
-        {
-          "class": "Model",
-          "value": "можно найти",
-          "start_pos": 17
-        },
         {
           "class": "InfoResource",
           "value": "HuggingFace",
@@ -21589,11 +21826,6 @@
           "start_pos": 21
         },
         {
-          "class": "Method",
-          "value": "решается",
-          "start_pos": 29
-        },
-        {
           "class": "Task",
           "value": "сбор сводной аналитики по организации",
           "start_pos": 47
@@ -21698,17 +21930,26 @@
           "start_pos": 9
         },
         {
-          "class": "Method",
-          "value": "предполагает работу с",
-          "start_pos": 22
-        },
-        {
           "class": "Object",
           "value": "генеративными текстовыми моделями",
           "start_pos": 53
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "суммаризация",
+            "start_pos": 9
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "генеративными текстовыми моделями",
+            "start_pos": 53
+          }
+        }
+      ]
     },
     {
       "id": 670,
@@ -21769,28 +22010,13 @@
         },
         {
           "class": "Application",
-          "value": "разработали",
-          "start_pos": 60
-        },
-        {
-          "class": "Application",
           "value": "систему искусственного интеллекта",
           "start_pos": 72
-        },
-        {
-          "class": "Application",
-          "value": "способна",
-          "start_pos": 115
         },
         {
           "class": "Task",
           "value": "переписывать устаревшие предложения",
           "start_pos": 124
-        },
-        {
-          "class": "Application",
-          "value": "в",
-          "start_pos": 160
         },
         {
           "class": "Object",
@@ -21807,8 +22033,21 @@
         {
           "term1": {
             "class": "Application",
-            "value": "разработали",
-            "start_pos": 60
+            "value": "систему искусственного интеллекта",
+            "start_pos": 72
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "статьях",
+            "start_pos": 162
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "систему искусственного интеллекта",
+            "start_pos": 72
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -21820,8 +22059,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "разработали",
-            "start_pos": 60
+            "value": "систему искусственного интеллекта",
+            "start_pos": 72
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -21869,11 +22108,6 @@
           "class": "Application",
           "value": "систему",
           "start_pos": 16
-        },
-        {
-          "class": "Application",
-          "value": "использовать для",
-          "start_pos": 36
         },
         {
           "class": "Task",
@@ -21928,11 +22162,6 @@
           "class": "Method",
           "value": "нейронную сеть",
           "start_pos": 36
-        },
-        {
-          "class": "Method",
-          "value": "способна",
-          "start_pos": 60
         },
         {
           "class": "Task",
@@ -22060,11 +22289,6 @@
           "start_pos": 4
         },
         {
-          "class": "Model",
-          "value": "обучена на",
-          "start_pos": 16
-        },
-        {
           "class": "Corpus",
           "value": "корпусе русскоязычного текста",
           "start_pos": 36
@@ -22106,11 +22330,6 @@
           "start_pos": 49
         },
         {
-          "class": "Model",
-          "value": "обучена",
-          "start_pos": 61
-        },
-        {
           "class": "Task",
           "value": "предсказывать замаскированные слова в предложениях",
           "start_pos": 91
@@ -22142,19 +22361,9 @@
           "start_pos": 72
         },
         {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 79
-        },
-        {
           "class": "Task",
           "value": "классификации",
           "start_pos": 83
-        },
-        {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 106
         },
         {
           "class": "Task",
@@ -22473,18 +22682,8 @@
         },
         {
           "class": "Method",
-          "value": "применяли",
-          "start_pos": 52
-        },
-        {
-          "class": "Method",
           "value": "регулярные выражения",
           "start_pos": 62
-        },
-        {
-          "class": "Method",
-          "value": "для",
-          "start_pos": 83
         },
         {
           "class": "Task",
@@ -22496,8 +22695,21 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяли",
-            "start_pos": 52
+            "value": "регулярные выражения",
+            "start_pos": 62
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "MVP",
+            "start_pos": 20
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "регулярные выражения",
+            "start_pos": 62
           },
           "predicate": "solves",
           "term2": {
@@ -22555,11 +22767,6 @@
         },
         {
           "class": "Model",
-          "value": "использовать",
-          "start_pos": 71
-        },
-        {
-          "class": "Model",
           "value": "BERT",
           "start_pos": 84
         }
@@ -22568,8 +22775,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "использовать",
-            "start_pos": 71
+            "value": "BERT",
+            "start_pos": 84
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -22667,11 +22874,6 @@
         },
         {
           "class": "Metric",
-          "value": "демонстрирует",
-          "start_pos": 11
-        },
-        {
-          "class": "Metric",
           "value": "точность",
           "start_pos": 25
         },
@@ -22690,8 +22892,8 @@
         {
           "term1": {
             "class": "Metric",
-            "value": "демонстрирует",
-            "start_pos": 11
+            "value": "точность",
+            "start_pos": 25
           },
           "predicate": "hasValue",
           "term2": {
@@ -22749,11 +22951,6 @@
         },
         {
           "class": "Method",
-          "value": "объединяет",
-          "start_pos": 82
-        },
-        {
-          "class": "Method",
           "value": "методы использования новых данных для поддержания эффективности моделей",
           "start_pos": 103
         }
@@ -22768,8 +22965,8 @@
           "predicate": "includes",
           "term2": {
             "class": "Method",
-            "value": "объединяет",
-            "start_pos": 82
+            "value": "методы использования новых данных для поддержания эффективности моделей",
+            "start_pos": 103
           }
         },
         {
@@ -22815,11 +23012,6 @@
         },
         {
           "class": "Application",
-          "value": "завершают разработку",
-          "start_pos": 70
-        },
-        {
-          "class": "App",
           "value": "системы распознавания",
           "start_pos": 91
         },
@@ -22833,8 +23025,21 @@
         {
           "term1": {
             "class": "Application",
-            "value": "завершают разработку",
-            "start_pos": 70
+            "value": "системы распознавания",
+            "start_pos": 91
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "русского жестового языка",
+            "start_pos": 113
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "системы распознавания",
+            "start_pos": 91
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -22923,11 +23128,6 @@
         },
         {
           "class": "Object",
-          "value": "в",
-          "start_pos": 33
-        },
-        {
-          "class": "Object",
           "value": "видеопотоке",
           "start_pos": 35
         },
@@ -22954,8 +23154,8 @@
         {
           "term1": {
             "class": "Object",
-            "value": "в",
-            "start_pos": 33
+            "value": "видеопотоке",
+            "start_pos": 35
           },
           "predicate": "isUsedInSolving",
           "term2": {
@@ -23085,11 +23285,6 @@
           "start_pos": 0
         },
         {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 7
-        },
-        {
           "class": "Organization",
           "value": "Сбера",
           "start_pos": 10
@@ -23136,16 +23331,6 @@
           "start_pos": 147
         },
         {
-          "class": "Model",
-          "value": "обучена",
-          "start_pos": 171
-        },
-        {
-          "class": "Model",
-          "value": "на",
-          "start_pos": 179
-        },
-        {
           "class": "Lang",
           "value": "русскоязычном",
           "start_pos": 182
@@ -23186,11 +23371,6 @@
         },
         {
           "class": "Method",
-          "value": "объединяет в себе",
-          "start_pos": 34
-        },
-        {
-          "class": "Method",
           "value": "ML-алгоритмов",
           "start_pos": 66
         }
@@ -23199,8 +23379,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "объединяет в себе",
-            "start_pos": 34
+            "value": "ML-алгоритмов",
+            "start_pos": 66
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -23222,11 +23402,6 @@
         },
         {
           "class": "Method",
-          "value": "включает в себя",
-          "start_pos": 36
-        },
-        {
-          "class": "Method",
           "value": "алгоритмы машинного обучения",
           "start_pos": 66
         }
@@ -23235,8 +23410,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "включает в себя",
-            "start_pos": 36
+            "value": "алгоритмы машинного обучения",
+            "start_pos": 66
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -23255,11 +23430,6 @@
           "class": "Organization",
           "value": "Google Meet",
           "start_pos": 0
-        },
-        {
-          "class": "Model",
-          "value": "создания",
-          "start_pos": 30
         },
         {
           "class": "Method",
@@ -23282,21 +23452,7 @@
           "start_pos": 112
         }
       ],
-      "relations": [
-        {
-          "term1": {
-            "class": "Model",
-            "value": "создания",
-            "start_pos": 30
-          },
-          "predicate": "hasAuthor",
-          "term2": {
-            "class": "Organization",
-            "value": "Google Meet",
-            "start_pos": 0
-          }
-        }
-      ]
+      "relations": []
     },
     {
       "id": 712,
@@ -23314,11 +23470,6 @@
         },
         {
           "class": "Environment",
-          "value": "на",
-          "start_pos": 64
-        },
-        {
-          "class": "Environment",
           "value": "iOS",
           "start_pos": 67
         },
@@ -23332,8 +23483,8 @@
         {
           "term1": {
             "class": "Environment",
-            "value": "на",
-            "start_pos": 64
+            "value": "iOS",
+            "start_pos": 67
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -23404,11 +23555,6 @@
         },
         {
           "class": "Model",
-          "value": "представила",
-          "start_pos": 7
-        },
-        {
-          "class": "Model",
           "value": "GPT-3",
           "start_pos": 45
         },
@@ -23428,15 +23574,15 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Model",
-            "value": "представила",
-            "start_pos": 7
+            "value": "GPT-3",
+            "start_pos": 45
           }
         },
         {
           "term1": {
             "class": "Model",
-            "value": "представила",
-            "start_pos": 7
+            "value": "GPT-3",
+            "start_pos": 45
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -23460,11 +23606,6 @@
           "class": "Model",
           "value": "OpenAI",
           "start_pos": 17
-        },
-        {
-          "class": "Model",
-          "value": "представила",
-          "start_pos": 24
         },
         {
           "class": "Model",
@@ -23515,11 +23656,6 @@
           "start_pos": 0
         },
         {
-          "class": "Method",
-          "value": "попытались применить",
-          "start_pos": 11
-        },
-        {
           "class": "Science",
           "value": "медицинской сфере",
           "start_pos": 34
@@ -23540,11 +23676,6 @@
           "class": "Activity",
           "value": "GPT-Neo",
           "start_pos": 28
-        },
-        {
-          "class": "Activity",
-          "value": "от",
-          "start_pos": 36
         },
         {
           "class": "Organization",
@@ -23581,11 +23712,6 @@
           "class": "Activity",
           "value": "GPT-Neo",
           "start_pos": 35
-        },
-        {
-          "class": "Activity",
-          "value": "от",
-          "start_pos": 43
         },
         {
           "class": "Organization",
@@ -23701,11 +23827,6 @@
           "start_pos": 0
         },
         {
-          "class": "Method",
-          "value": "востребованы в",
-          "start_pos": 33
-        },
-        {
           "class": "Application",
           "value": "поисковых системах",
           "start_pos": 114
@@ -23789,11 +23910,6 @@
           "class": "Method",
           "value": "Технологии обработки естественного языка",
           "start_pos": 0
-        },
-        {
-          "class": "Method",
-          "value": "применение в",
-          "start_pos": 133
         },
         {
           "class": "Application",
@@ -23960,11 +24076,6 @@
         },
         {
           "class": "Application",
-          "value": "продемонстрировали",
-          "start_pos": 65
-        },
-        {
-          "class": "Application",
           "value": "программу машинного перевода",
           "start_pos": 84
         },
@@ -23989,15 +24100,15 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Application",
-            "value": "продемонстрировали",
-            "start_pos": 65
+            "value": "программу машинного перевода",
+            "start_pos": 84
           }
         },
         {
           "term1": {
             "class": "Application",
-            "value": "продемонстрировали",
-            "start_pos": 65
+            "value": "программу машинного перевода",
+            "start_pos": 84
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24009,8 +24120,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "продемонстрировали",
-            "start_pos": 65
+            "value": "программу машинного перевода",
+            "start_pos": 84
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24528,11 +24639,6 @@
         },
         {
           "class": "Method",
-          "value": "решалось",
-          "start_pos": 63
-        },
-        {
-          "class": "Method",
           "value": "статистическими методами",
           "start_pos": 86
         },
@@ -24546,8 +24652,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "решалось",
-            "start_pos": 63
+            "value": "статистическими методами",
+            "start_pos": 86
           },
           "predicate": "solves",
           "term2": {
@@ -24729,11 +24835,6 @@
           "start_pos": 86
         },
         {
-          "class": "Application",
-          "value": "от",
-          "start_pos": 100
-        },
-        {
           "class": "Organization",
           "value": "Intel",
           "start_pos": 103
@@ -24742,11 +24843,6 @@
           "class": "Application",
           "value": "PyTorch",
           "start_pos": 113
-        },
-        {
-          "class": "Application",
-          "value": "от исследователей из",
-          "start_pos": 121
         },
         {
           "class": "Organization",
@@ -24776,8 +24872,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "от",
-            "start_pos": 100
+            "value": "PyTorch",
+            "start_pos": 113
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -24802,8 +24898,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "от",
-            "start_pos": 100
+            "value": "PyTorch",
+            "start_pos": 113
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24815,8 +24911,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "от",
-            "start_pos": 100
+            "value": "PyTorch",
+            "start_pos": 113
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24832,11 +24928,6 @@
       "text": "Большие компании также активно участвуют в разработке библиотек для обработки естественного языка, таких как NLP Architect от Intel и PyTorch от исследователей из Facebook и Uber.",
       "terms": [
         {
-          "class": "Application",
-          "value": "для",
-          "start_pos": 64
-        },
-        {
           "class": "Science",
           "value": "обработки естественного языка",
           "start_pos": 68
@@ -24847,11 +24938,6 @@
           "start_pos": 109
         },
         {
-          "class": "Application",
-          "value": "от",
-          "start_pos": 123
-        },
-        {
           "class": "Organization",
           "value": "Intel",
           "start_pos": 126
@@ -24860,11 +24946,6 @@
           "class": "Application",
           "value": "PyTorch",
           "start_pos": 134
-        },
-        {
-          "class": "Application",
-          "value": "от исследователей из",
-          "start_pos": 142
         },
         {
           "class": "Organization",
@@ -24881,19 +24962,6 @@
         {
           "term1": {
             "class": "Application",
-            "value": "для",
-            "start_pos": 64
-          },
-          "predicate": "isUsedIn",
-          "term2": {
-            "class": "Science",
-            "value": "обработки естественного языка",
-            "start_pos": 68
-          }
-        },
-        {
-          "term1": {
-            "class": "Application",
             "value": "NLP Architect",
             "start_pos": 109
           },
@@ -24907,8 +24975,21 @@
         {
           "term1": {
             "class": "Application",
-            "value": "для",
-            "start_pos": 64
+            "value": "PyTorch",
+            "start_pos": 134
+          },
+          "predicate": "isUsedIn",
+          "term2": {
+            "class": "Science",
+            "value": "обработки естественного языка",
+            "start_pos": 68
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "NLP Architect",
+            "start_pos": 109
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24920,8 +25001,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "NLP Architect",
-            "start_pos": 109
+            "value": "PyTorch",
+            "start_pos": 134
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -24933,8 +25014,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "NLP Architect",
-            "start_pos": 109
+            "value": "PyTorch",
+            "start_pos": 134
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -25034,11 +25115,6 @@
           "start_pos": 7
         },
         {
-          "class": "Model",
-          "value": "была разработана",
-          "start_pos": 18
-        },
-        {
           "class": "Organization",
           "value": "Московского физико-технического института",
           "start_pos": 47
@@ -25094,11 +25170,6 @@
         },
         {
           "class": "Model",
-          "value": "представила",
-          "start_pos": 75
-        },
-        {
-          "class": "Model",
           "value": "DeepPavlov",
           "start_pos": 94
         }
@@ -25120,8 +25191,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "представила",
-            "start_pos": 75
+            "value": "DeepPavlov",
+            "start_pos": 94
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -25181,11 +25252,6 @@
           "class": "Model",
           "value": "DeepPavlov",
           "start_pos": 0
-        },
-        {
-          "class": "Model",
-          "value": "решает проблемы",
-          "start_pos": 11
         },
         {
           "class": "Task",
@@ -25289,11 +25355,6 @@
           "class": "Library",
           "value": "Библиотека",
           "start_pos": 0
-        },
-        {
-          "class": "Environment",
-          "value": "поддерживает платформы",
-          "start_pos": 11
         },
         {
           "class": "Environment",
@@ -25444,11 +25505,6 @@
         },
         {
           "class": "Model",
-          "value": "на основе",
-          "start_pos": 71
-        },
-        {
-          "class": "Model",
           "value": "BERT",
           "start_pos": 81
         },
@@ -25577,11 +25633,6 @@
         },
         {
           "class": "Model",
-          "value": "обучила",
-          "start_pos": 19
-        },
-        {
-          "class": "Model",
           "value": "модель NER",
           "start_pos": 27
         },
@@ -25600,8 +25651,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "обучила",
-            "start_pos": 19
+            "value": "модель NER",
+            "start_pos": 27
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -25625,11 +25676,6 @@
           "class": "Organization",
           "value": "DeepPavlov",
           "start_pos": 8
-        },
-        {
-          "class": "Model",
-          "value": "рый име",
-          "start_pos": 77
         },
         {
           "class": "Corpus",
@@ -25730,11 +25776,6 @@
           "start_pos": 51
         },
         {
-          "class": "Method",
-          "value": "решению",
-          "start_pos": 62
-        },
-        {
           "class": "Task",
           "value": "задачи вопросно-ответных систем",
           "start_pos": 70
@@ -25779,11 +25820,6 @@
         },
         {
           "class": "Model",
-          "value": "на основе",
-          "start_pos": 29
-        },
-        {
-          "class": "Model",
           "value": "BERT",
           "start_pos": 39
         },
@@ -25818,11 +25854,6 @@
         },
         {
           "class": "Method",
-          "value": "применяется",
-          "start_pos": 46
-        },
-        {
-          "class": "Method",
           "value": "модульная архитектура",
           "start_pos": 58
         }
@@ -25831,8 +25862,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяется",
-            "start_pos": 46
+            "value": "модульная архитектура",
+            "start_pos": 58
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -25847,11 +25878,6 @@
       "id": 770,
       "text": "Для решения этой задачи в октябре 2019 года вышел первый релиз DeepPavlov Agent 1.0 — платформы для создания многозадачных чат-ботов.",
       "terms": [
-        {
-          "class": "Application",
-          "value": "Для решения",
-          "start_pos": 0
-        },
         {
           "class": "Task",
           "value": "задачи",
@@ -25883,8 +25909,8 @@
           "predicate": "isDateOf",
           "term2": {
             "class": "Application",
-            "value": "Для решения",
-            "start_pos": 0
+            "value": "DeepPavlov Agent 1.0",
+            "start_pos": 63
           }
         }
       ]
@@ -26143,11 +26169,6 @@
           "start_pos": 0
         },
         {
-          "class": "Method",
-          "value": "отвечает за",
-          "start_pos": 4
-        },
-        {
           "class": "Task",
           "value": "перевод высказываний",
           "start_pos": 16
@@ -26185,18 +26206,8 @@
         },
         {
           "class": "Model",
-          "value": "на базе",
-          "start_pos": 167
-        },
-        {
-          "class": "Model",
           "value": "BERT",
           "start_pos": 175
-        },
-        {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 180
         },
         {
           "class": "Task",
@@ -26244,11 +26255,6 @@
         },
         {
           "class": "Model",
-          "value": "использованием",
-          "start_pos": 120
-        },
-        {
-          "class": "Model",
           "value": "BERT",
           "start_pos": 135
         },
@@ -26267,8 +26273,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "BERT",
-            "start_pos": 135
+            "value": "GOLOMB",
+            "start_pos": 151
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -26280,14 +26286,14 @@
         {
           "term1": {
             "class": "Model",
-            "value": "использованием",
-            "start_pos": 120
+            "value": "BERT",
+            "start_pos": 135
           },
           "predicate": "IsShortNameFor",
           "term2": {
             "class": "Model",
-            "value": "BERT",
-            "start_pos": 135
+            "value": "GOLOMB",
+            "start_pos": 151
           }
         }
       ]
@@ -26300,11 +26306,6 @@
           "class": "Model",
           "value": "модель",
           "start_pos": 35
-        },
-        {
-          "class": "Model",
-          "value": "решает",
-          "start_pos": 42
         },
         {
           "class": "Task",
@@ -26541,8 +26542,8 @@
         },
         {
           "class": "Science",
-          "value": "направление искусственного интеллекта",
-          "start_pos": 6
+          "value": "искусственного интеллекта",
+          "start_pos": 18
         },
         {
           "class": "Method",
@@ -26892,11 +26893,6 @@
           "start_pos": 7
         },
         {
-          "class": "Method",
-          "value": "способны",
-          "start_pos": 11
-        },
-        {
           "class": "Task",
           "value": "фиксировать зависимости",
           "start_pos": 20
@@ -26926,11 +26922,6 @@
           "class": "Method",
           "value": "RNN",
           "start_pos": 13
-        },
-        {
-          "class": "Method",
-          "value": "хороши в",
-          "start_pos": 26
         },
         {
           "class": "Task",
@@ -26993,11 +26984,6 @@
           "start_pos": 0
         },
         {
-          "class": "Method",
-          "value": "используются в",
-          "start_pos": 11
-        },
-        {
           "class": "Science",
           "value": "машинном переводе",
           "start_pos": 26
@@ -27053,11 +27039,6 @@
         },
         {
           "class": "Method",
-          "value": "применяют",
-          "start_pos": 76
-        },
-        {
-          "class": "Method",
           "value": "LSTM",
           "start_pos": 86
         }
@@ -27066,8 +27047,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяют",
-            "start_pos": 76
+            "value": "LSTM",
+            "start_pos": 86
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -27079,8 +27060,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяют",
-            "start_pos": 76
+            "value": "LSTM",
+            "start_pos": 86
           },
           "predicate": "solves",
           "term2": {
@@ -27129,11 +27110,6 @@
           "class": "Metric",
           "value": "метрика определения частоты вхождения",
           "start_pos": 286
-        },
-        {
-          "class": "",
-          "value": "слов",
-          "start_pos": 324
         }
       ],
       "relations": []
@@ -27151,11 +27127,6 @@
           "class": "Model",
           "value": "Bidirectional Encoder Representations from Transformers",
           "start_pos": 10
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 101
         },
         {
           "class": "Organization",
@@ -27205,11 +27176,6 @@
           "class": "Model",
           "value": "Bidirectional Encoder Representations from Transformers",
           "start_pos": 20
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 128
         },
         {
           "class": "Organization",
@@ -27372,11 +27338,6 @@
           "class": "Science",
           "value": "NLP",
           "start_pos": 129
-        },
-        {
-          "class": "Method",
-          "value": "пришло",
-          "start_pos": 133
         },
         {
           "class": "Method",
@@ -27595,8 +27556,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "пришло",
-            "start_pos": 133
+            "value": "трансферное обучение",
+            "start_pos": 140
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -27608,8 +27569,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "пришло",
-            "start_pos": 133
+            "value": "трансферное обучение",
+            "start_pos": 140
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -27621,8 +27582,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "пришло",
-            "start_pos": 133
+            "value": "трансферное обучение",
+            "start_pos": 140
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -27713,11 +27674,6 @@
           "start_pos": 31
         },
         {
-          "class": "Model",
-          "value": "занималась",
-          "start_pos": 36
-        },
-        {
           "class": "Organization",
           "value": "Google AI Language",
           "start_pos": 75
@@ -27761,7 +27717,7 @@
       "text": "Smart-Cat на первом этапе проводит их предобработку.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Smart-Cat",
           "start_pos": 0
         }
@@ -27773,7 +27729,7 @@
       "text": "Для удобства работы с категоризатором Smart-Cat мы создали специальный Telegram-бот.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Smart-Cat",
           "start_pos": 38
         },
@@ -27805,11 +27761,6 @@
           "class": "Model",
           "value": "модели",
           "start_pos": 34
-        },
-        {
-          "class": "Model",
-          "value": "могут применяться",
-          "start_pos": 41
         },
         {
           "class": "Task",
@@ -28093,11 +28044,6 @@
         },
         {
           "class": "Method",
-          "value": "использовался",
-          "start_pos": 23
-        },
-        {
-          "class": "Method",
           "value": "logloss",
           "start_pos": 37
         },
@@ -28124,8 +28070,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "использовался",
-            "start_pos": 23
+            "value": "logloss",
+            "start_pos": 37
           },
           "predicate": "solves",
           "term2": {
@@ -28144,11 +28090,6 @@
           "class": "Task",
           "value": "NER",
           "start_pos": 9
-        },
-        {
-          "class": "Metric",
-          "value": "использовался",
-          "start_pos": 13
         },
         {
           "class": "Metric",
@@ -28211,8 +28152,8 @@
         {
           "term1": {
             "class": "Metric",
-            "value": "использовался",
-            "start_pos": 13
+            "value": "span-based F1-score",
+            "start_pos": 27
           },
           "predicate": "isUsedIn",
           "term2": {
@@ -28253,11 +28194,6 @@
       "terms": [
         {
           "class": "Task",
-          "value": "Решение для",
-          "start_pos": 0
-        },
-        {
-          "class": "Task",
           "value": "задачи распознавания симптомов",
           "start_pos": 12
         },
@@ -28271,8 +28207,8 @@
         {
           "term1": {
             "class": "Task",
-            "value": "Решение для",
-            "start_pos": 0
+            "value": "задачи распознавания симптомов",
+            "start_pos": 12
           },
           "predicate": "isSolvedIn",
           "term2": {
@@ -28291,11 +28227,6 @@
           "class": "Method",
           "value": "доразметка спанов тренировочных данных",
           "start_pos": 78
-        },
-        {
-          "class": "Method",
-          "value": "для",
-          "start_pos": 117
         },
         {
           "class": "Task",
@@ -28424,11 +28355,6 @@
           "class": "Model",
           "value": "rut5-base-paraphraser",
           "start_pos": 72
-        },
-        {
-          "class": "Library",
-          "value": "из библиотеки",
-          "start_pos": 95
         },
         {
           "class": "Library",
@@ -28569,11 +28495,6 @@
           "class": "Model",
           "value": "FastText",
           "start_pos": 63
-        },
-        {
-          "class": "Model",
-          "value": "предобученный на",
-          "start_pos": 73
         },
         {
           "class": "Dataset",
@@ -28811,11 +28732,6 @@
         },
         {
           "class": "Method",
-          "value": "при помощи",
-          "start_pos": 15
-        },
-        {
-          "class": "Method",
           "value": "токенизатора",
           "start_pos": 26
         },
@@ -28825,7 +28741,21 @@
           "start_pos": 53
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "токенизатора",
+            "start_pos": 26
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "тексты",
+            "start_pos": 8
+          }
+        }
+      ]
     },
     {
       "id": 846,
@@ -29023,11 +28953,6 @@
         },
         {
           "class": "Method",
-          "value": "применяя",
-          "start_pos": 23
-        },
-        {
-          "class": "Method",
           "value": "математические методы",
           "start_pos": 32
         },
@@ -29041,8 +28966,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяя",
-            "start_pos": 23
+            "value": "математические методы",
+            "start_pos": 32
           },
           "predicate": "solves",
           "term2": {
@@ -29087,11 +29012,6 @@
         },
         {
           "class": "Method",
-          "value": "с использованием",
-          "start_pos": 42
-        },
-        {
-          "class": "Method",
           "value": "математических методов",
           "start_pos": 59
         },
@@ -29105,8 +29025,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "с использованием",
-            "start_pos": 42
+            "value": "математических методов",
+            "start_pos": 59
           },
           "predicate": "solves",
           "term2": {
@@ -29214,11 +29134,6 @@
         },
         {
           "class": "Library",
-          "value": "из",
-          "start_pos": 32
-        },
-        {
-          "class": "Library",
           "value": "SDV",
           "start_pos": 35
         }
@@ -29282,11 +29197,6 @@
           "class": "Metric",
           "value": "LogisticDetection",
           "start_pos": 8
-        },
-        {
-          "class": "Metric",
-          "value": "позволяет оценить",
-          "start_pos": 56
         },
         {
           "class": "Task",
@@ -29704,7 +29614,21 @@
           "start_pos": 100
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "морфологического анализа",
+            "start_pos": 100
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "Токены",
+            "start_pos": 0
+          }
+        }
+      ]
     },
     {
       "id": 886,
@@ -29721,7 +29645,21 @@
           "start_pos": 24
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "Лемматизация",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "токенов",
+            "start_pos": 24
+          }
+        }
+      ]
     },
     {
       "id": 887,
@@ -30010,11 +29948,6 @@
         },
         {
           "class": "Application",
-          "value": "выпустили",
-          "start_pos": 13
-        },
-        {
-          "class": "Application",
           "value": "Whisper",
           "start_pos": 23
         }
@@ -30023,8 +29956,8 @@
         {
           "term1": {
             "class": "Application",
-            "value": "выпустили",
-            "start_pos": 13
+            "value": "Whisper",
+            "start_pos": 23
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -30728,11 +30661,6 @@
         },
         {
           "class": "Task",
-          "value": "заключалась в",
-          "start_pos": 170
-        },
-        {
-          "class": "Task",
           "value": "проверке речевых данных",
           "start_pos": 192
         }
@@ -30933,7 +30861,21 @@
           "start_pos": 74
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "методов матричной факторизации",
+            "start_pos": 74
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "компоненты",
+            "start_pos": 46
+          }
+        }
+      ]
     },
     {
       "id": 927,
@@ -30991,11 +30933,6 @@
           "start_pos": 15
         },
         {
-          "class": "Method",
-          "value": "работает с",
-          "start_pos": 46
-        },
-        {
           "class": "Object",
           "value": "одномодальными графами",
           "start_pos": 57
@@ -31006,7 +30943,21 @@
           "start_pos": 96
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "методов графовой репрезентации",
+            "start_pos": 15
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "одномодальными графами",
+            "start_pos": 57
+          }
+        }
+      ]
     },
     {
       "id": 931,
@@ -31200,44 +31151,12 @@
           "start_pos": 82
         },
         {
-          "class": "Application",
-          "value": "фреймворк от",
-          "start_pos": 114
-        },
-        {
           "class": "Organization",
           "value": "Facebook Research",
           "start_pos": 127
         }
       ],
-      "relations": [
-        {
-          "term1": {
-            "class": "Application",
-            "value": "фреймворк от",
-            "start_pos": 114
-          },
-          "predicate": "hasAuthor",
-          "term2": {
-            "class": "Organization",
-            "value": "Facebook Research",
-            "start_pos": 127
-          }
-        },
-        {
-          "term1": {
-            "class": "Application",
-            "value": "фреймворк от",
-            "start_pos": 114
-          },
-          "predicate": "isUsedForSolving",
-          "term2": {
-            "class": "Task",
-            "value": "репрезентации графов связей между сущностями",
-            "start_pos": 11
-          }
-        }
-      ]
+      "relations": []
     },
     {
       "id": 936,
@@ -31285,31 +31204,12 @@
           "start_pos": 42
         },
         {
-          "class": "Application",
-          "value": "разработанную",
-          "start_pos": 56
-        },
-        {
           "class": "Organization",
           "value": "Huggingface",
           "start_pos": 70
         }
       ],
-      "relations": [
-        {
-          "term1": {
-            "class": "Application",
-            "value": "разработанную",
-            "start_pos": 56
-          },
-          "predicate": "hasAuthor",
-          "term2": {
-            "class": "Organization",
-            "value": "Huggingface",
-            "start_pos": 70
-          }
-        }
-      ]
+      "relations": []
     },
     {
       "id": 938,
@@ -31319,11 +31219,6 @@
           "class": "Model",
           "value": "Модель",
           "start_pos": 0
-        },
-        {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 20
         },
         {
           "class": "Task",
@@ -31341,11 +31236,6 @@
           "start_pos": 98
         },
         {
-          "class": "Model",
-          "value": "для",
-          "start_pos": 111
-        },
-        {
           "class": "Task",
           "value": "генерации языка",
           "start_pos": 115
@@ -31355,8 +31245,8 @@
         {
           "term1": {
             "class": "Model",
-            "value": "для",
-            "start_pos": 20
+            "value": "GPT-2",
+            "start_pos": 53
           },
           "predicate": "isUsedForSolving",
           "term2": {
@@ -31388,11 +31278,6 @@
           "class": "Model",
           "value": "GPT2",
           "start_pos": 11
-        },
-        {
-          "class": "Model",
-          "value": "от",
-          "start_pos": 16
         },
         {
           "class": "Organization",
@@ -31467,7 +31352,21 @@
           "start_pos": 77
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "нейросети",
+            "start_pos": 34
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "эмбеддингами",
+            "start_pos": 77
+          }
+        }
+      ]
     },
     {
       "id": 942,
@@ -34069,7 +33968,7 @@
       "text": "В UDPipe есть еще лемматизатор, который подбирает для слов начальную форму.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "UDPipe",
           "start_pos": 2
         },
@@ -34161,7 +34060,7 @@
           "start_pos": 30
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "UDPipe",
           "start_pos": 99
         }
@@ -34197,7 +34096,21 @@
           "start_pos": 47
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Mystem",
+            "start_pos": 18
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "морфологическую омонимию",
+            "start_pos": 47
+          }
+        }
+      ]
     },
     {
       "id": 1005,
@@ -34245,7 +34158,7 @@
       "text": "Дальше буду сравнивать нас с Syntaxnet и остальными алгоритмами.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Syntaxnet",
           "start_pos": 29
         }
@@ -34262,7 +34175,7 @@
           "start_pos": 46
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Syntaxnet",
           "start_pos": 60
         }
@@ -34274,7 +34187,7 @@
       "text": "В архитектуре стенфордского парсера и Syntaxnet заложена другая концепия: сначала они генерируют полный ориентированный граф, и дальше работа алгоритма состоит в том, чтобы оставить тот скелет (минимальное остовное дерево), который будет наиболее вероятным.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Syntaxnet",
           "start_pos": 38
         },
@@ -34289,7 +34202,34 @@
           "start_pos": 194
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Syntaxnet",
+            "start_pos": 38
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "ориентированный граф",
+            "start_pos": 104
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Syntaxnet",
+            "start_pos": 38
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "минимальное остовное дерево",
+            "start_pos": 194
+          }
+        }
+      ]
     },
     {
       "id": 1011,
@@ -34738,11 +34678,6 @@
         },
         {
           "class": "Method",
-          "value": "используют",
-          "start_pos": 103
-        },
-        {
-          "class": "Method",
           "value": "метод опорных векторов",
           "start_pos": 114
         },
@@ -34791,8 +34726,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "используют",
-            "start_pos": 103
+            "value": "метод опорных векторов",
+            "start_pos": 114
           },
           "predicate": "solves",
           "term2": {
@@ -34804,27 +34739,27 @@
         {
           "term1": {
             "class": "Method",
-            "value": "сентимент анализу",
-            "start_pos": 254
+            "value": "SVM",
+            "start_pos": 319
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "SVM",
-            "start_pos": 138
+            "value": "сентимент анализу",
+            "start_pos": 254
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "метод опорных векторов",
-            "start_pos": 114
+            "value": "SVM",
+            "start_pos": 138
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "используют",
-            "start_pos": 103
+            "value": "метод опорных векторов",
+            "start_pos": 114
           }
         }
       ]
@@ -34837,11 +34772,6 @@
           "class": "Task",
           "value": "определение тональности",
           "start_pos": 23
-        },
-        {
-          "class": "Method",
-          "value": "применяют",
-          "start_pos": 116
         },
         {
           "class": "Method",
@@ -34913,19 +34843,6 @@
         {
           "term1": {
             "class": "Method",
-            "value": "алгоритмы семантической близости",
-            "start_pos": 203
-          },
-          "predicate": "solves",
-          "term2": {
-            "class": "Task",
-            "value": "определение тональности",
-            "start_pos": 23
-          }
-        },
-        {
-          "term1": {
-            "class": "Method",
             "value": "латентно-семантический анализ",
             "start_pos": 247
           },
@@ -34978,8 +34895,21 @@
         {
           "term1": {
             "class": "Method",
-            "value": "LDA",
-            "start_pos": 315
+            "value": "методы",
+            "start_pos": 335
+          },
+          "predicate": "solves",
+          "term2": {
+            "class": "Task",
+            "value": "определение тональности",
+            "start_pos": 23
+          }
+        },
+        {
+          "term1": {
+            "class": "Method",
+            "value": "методы",
+            "start_pos": 335
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -34991,8 +34921,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "LDA",
-            "start_pos": 315
+            "value": "методы",
+            "start_pos": 335
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -35004,40 +34934,53 @@
         {
           "term1": {
             "class": "Method",
-            "value": "латентное размещение Дирихле",
-            "start_pos": 284
+            "value": "LDA",
+            "start_pos": 315
           },
           "predicate": "isAlternativeNameFor",
           "term2": {
             "class": "Method",
-            "value": "LSA",
-            "start_pos": 279
+            "value": "латентное размещение Дирихле",
+            "start_pos": 284
           }
         },
         {
           "term1": {
             "class": "Method",
-            "value": "CRF",
-            "start_pos": 176
+            "value": "алгоритмы семантической близости",
+            "start_pos": 203
           },
           "predicate": "includes",
           "term2": {
             "class": "Method",
-            "value": "LSA",
-            "start_pos": 279
+            "value": "латентное размещение Дирихле",
+            "start_pos": 284
           }
         },
         {
           "term1": {
+            "class": "Method",
+            "value": "LSA",
+            "start_pos": 279
+          },
+          "predicate": "isAlternativeNameFor",
+          "term2": {
             "class": "Method",
             "value": "латентно-семантический анализ",
             "start_pos": 247
-          },
-          "predicate": "isAlternativeNameFor",
-          "term2": {
+          }
+        },
+        {
+          "term1": {
             "class": "Method",
             "value": "алгоритмы семантической близости",
             "start_pos": 203
+          },
+          "predicate": "includes",
+          "term2": {
+            "class": "Method",
+            "value": "латентно-семантический анализ",
+            "start_pos": 247
           }
         },
         {
@@ -35045,19 +34988,6 @@
             "class": "Method",
             "value": "CRF",
             "start_pos": 176
-          },
-          "predicate": "includes",
-          "term2": {
-            "class": "Method",
-            "value": "алгоритмы семантической близости",
-            "start_pos": 203
-          }
-        },
-        {
-          "term1": {
-            "class": "Method",
-            "value": "статистические алгоритмы",
-            "start_pos": 140
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -35069,8 +34999,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "статистические алгоритмы",
-            "start_pos": 140
+            "value": "CRF",
+            "start_pos": 176
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -35082,8 +35012,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "статистические алгоритмы",
-            "start_pos": 140
+            "value": "CRF",
+            "start_pos": 176
           },
           "predicate": "solves",
           "term2": {
@@ -35095,8 +35025,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "применяют",
-            "start_pos": 116
+            "value": "статистические алгоритмы",
+            "start_pos": 140
           },
           "predicate": "solves",
           "term2": {
@@ -35128,6 +35058,19 @@
         }
       ],
       "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "Мешок слов",
+            "start_pos": 76
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "текст",
+            "start_pos": 56
+          }
+        },
         {
           "term1": {
             "class": "Method",
@@ -35168,14 +35111,28 @@
           "start_pos": 190
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "RNN",
+            "start_pos": 143
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "Word Vector",
+            "start_pos": 190
+          }
+        }
+      ]
     },
     {
       "id": 1025,
       "text": "Удалось найти лишь это упоминание про систему Deepgram.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Deepgram",
           "start_pos": 46
         }
@@ -35192,12 +35149,26 @@
           "start_pos": 44
         },
         {
-          "class": "App",
+          "class": "Application",
           "value": "Streams",
           "start_pos": 56
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Streams",
+            "start_pos": 56
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Microsoft",
+            "start_pos": 44
+          }
+        }
+      ]
     },
     {
       "id": 1027,
@@ -35235,7 +35206,7 @@
       "text": "Если получится найти публичный сервис speech-to-text, то его можно использовать, чтобы «оцифровать» речь во всех вебинарах, а сделать потом нечеткий поиск по тексту – более простая задача.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "сервис speech-to-text",
           "start_pos": 31
         },
@@ -35245,14 +35216,28 @@
           "start_pos": 149
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "сервис speech-to-text",
+            "start_pos": 31
+          },
+          "predicate": "isUsedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "поиск по тексту",
+            "start_pos": 149
+          }
+        }
+      ]
     },
     {
       "id": 1029,
       "text": "Поиск сервисов, способных делать speech-to-text показал, что таких систем масса, в том числе и разработанных в России, есть среди них также глобальные облачные провайдеры вроде Google, Amazon, MS Azure.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "speech-to-text",
           "start_pos": 33
         },
@@ -35279,7 +35264,7 @@
       "text": "Custom Vocabularies – позволяет создать «словарь» из тех, слов, которые должна «выучить» нейросеть перед тем, как приступить к распознаванию.",
       "terms": [
         {
-          "class": "App",
+          "class": "Application",
           "value": "Custom Vocabularies",
           "start_pos": 0
         },
@@ -35289,7 +35274,21 @@
           "start_pos": 127
         }
       ],
-      "relations": []
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Custom Vocabularies",
+            "start_pos": 0
+          },
+          "predicate": "isUsedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "распознаванию",
+            "start_pos": 127
+          }
+        }
+      ]
     },
     {
       "id": 1031,
@@ -35997,11 +35996,6 @@
         },
         {
           "class": "Method",
-          "value": "создали",
-          "start_pos": 35
-        },
-        {
-          "class": "Method",
           "value": "алгоритм сурдоперевода",
           "start_pos": 43
         }
@@ -36010,8 +36004,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "создали",
-            "start_pos": 35
+            "value": "алгоритм сурдоперевода",
+            "start_pos": 43
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -36033,11 +36027,6 @@
         },
         {
           "class": "Method",
-          "value": "разработали",
-          "start_pos": 31
-        },
-        {
-          "class": "Method",
           "value": "алгоритм сурдоперевода",
           "start_pos": 52
         }
@@ -36046,8 +36035,8 @@
         {
           "term1": {
             "class": "Method",
-            "value": "разработали",
-            "start_pos": 31
+            "value": "алгоритм сурдоперевода",
+            "start_pos": 52
           },
           "predicate": "hasAuthor",
           "term2": {
@@ -36113,6 +36102,19 @@
         }
       ],
       "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Программа",
+            "start_pos": 0
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Object",
+            "value": "жестовый язык",
+            "start_pos": 114
+          }
+        },
         {
           "term1": {
             "class": "Application",
