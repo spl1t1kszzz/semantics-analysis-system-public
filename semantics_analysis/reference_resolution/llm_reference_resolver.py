@@ -1,3 +1,4 @@
+import re
 from typing import List
 
 from rich.progress import Progress
@@ -118,9 +119,11 @@ class LLMReferenceResolver(ReferenceResolver):
         if term1.class_ != term2.class_:
             return False
 
-        input_text = (f'Текст: {text}\n'
-                      f'Являются ли "{term1.value}" и "{term2.value}" названиями одной и той же сущности в этом тексте?\n'
-                      f'Ответ:')
+        input_text = (
+            f'Текст: {text}\n'
+            f'Являются ли «{term1.value}» и «{term2.value}» названиями одной и той же сущности в этом тексте?\n'
+            f'Ответ:'
+        )
 
         prompt = self.check_synonyms_prompt_template
         prompt = prompt.replace('{input}', input_text)
@@ -133,6 +136,6 @@ class LLMReferenceResolver(ReferenceResolver):
         if self.log_llm_responses:
             log(f'[ SYNONYMS ]: {response}\n')
 
-        response = response.lower()
+        response = response.lower().strip()
 
-        return 'да' in response
+        return re.search(r'(?<![а-яёa-z])да(?![а-яёa-z])', response) is not None
