@@ -1,3 +1,4 @@
+import re
 from typing import Optional
 
 from semantics_analysis.llm_agent import LLMAgent
@@ -7,10 +8,7 @@ from semantics_analysis.term_normalization.term_normalizer import TermNormalizer
 class LLMTermNormalizer(TermNormalizer):
 
     def __init__(self, llm_agent: Optional[LLMAgent] = None):
-        if llm_agent:
-            self.llm_agent = llm_agent
-        else:
-            self.llm_agent = LLMAgent()
+        self.llm_agent = llm_agent or LLMAgent()
 
         with open('prompts/normalization.txt', 'r', encoding='utf-8') as f:
             self.prompt_template = f.read()
@@ -20,31 +18,12 @@ class LLMTermNormalizer(TermNormalizer):
             return term
 
         prompt = self.prompt_template.replace('{input}', term)
-
-        normalized = self.llm_agent(
+        response = self.llm_agent(
             prompt,
             stop_sequences=['\n', '(', '.'],
-            max_new_tokens=256
+            max_new_tokens=256,
         ).replace('(', '').strip()
+        normalized = re.sub(r'^начальная форма\s*:\s*', '', response, flags=re.IGNORECASE)
+        normalized = normalized.rstrip('.').strip()
 
-        while normalized.endswith('.'):
-            normalized = normalized[:-1]
-
-        if len(normalized) == 1:
-            normalized = term
-
-        return normalized.strip()
-
-
-def main():
-    term = "техникой вероятностного латентно-семантического индекса"
-
-    normalizer = LLMTermNormalizer()
-
-    normalized = normalizer(term)
-
-    print(normalized)
-
-
-if __name__ == '__main__':
-    main()
+        return normalized if len(normalized) > 1 else term

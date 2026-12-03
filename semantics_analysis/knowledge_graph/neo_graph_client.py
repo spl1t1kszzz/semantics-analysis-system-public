@@ -4,15 +4,18 @@ HTTP-клиент API neo_graph (ИСИ СО РАН): https://infra.iis.nsk.su/n
 
 from __future__ import annotations
 
-import json
 import os
+import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 import requests
 
-DEFAULT_SERVER_URL = "https://infra.iis.nsk.su/neo_graph_server/api"
+DEFAULT_SERVER_HOST = "infra.iis.nsk.su"
+DEFAULT_SERVER_URL = f"https://{DEFAULT_SERVER_HOST}/neo_graph_server/api"
+VIEWER_URL = f"https://{DEFAULT_SERVER_HOST}/neo_graph/"
 LABEL_URI = "http://www.w3.org/2000/01/rdf-schema#label"
+CLASS_URI = "http://www.w3.org/2002/07/owl#Class"
 
 
 def _bilingual_title(text: str) -> List[str]:
@@ -50,14 +53,21 @@ class NeoGraphClient:
         base = os.environ.get("NEO_GRAPH_SERVER_URL", DEFAULT_SERVER_URL).strip() or DEFAULT_SERVER_URL
         return cls(token=token, server_url=base.rstrip("/"))
 
-    def _post(self, path: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _request(self, method: str, path: str, **kwargs: Any) -> requests.Response:
         url = f"{self.server_url}{path}"
-        response = self.session.post(
-            url,
-            data=json.dumps(payload, ensure_ascii=False),
-            headers=self.headers,
-            timeout=self.timeout,
-        )
+        if self.server_url == DEFAULT_SERVER_URL:
+            kwargs["proxies"] = {"no_proxy": DEFAULT_SERVER_HOST}
+        try:
+            return self.session.request(method, url, headers=self.headers, timeout=self.timeout, **kwargs)
+        except requests.exceptions.ProxyError as exc:
+            # При отказе CONNECT запрос ещё не дошёл до neo_graph.
+            if "Tunnel connection failed: 503" not in str(exc):
+                raise
+        time.sleep(1)
+        return self.session.request(method, url, headers=self.headers, timeout=self.timeout, **kwargs)
+
+    def _post(self, path: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        response = self._request("POST", path, json=payload)
         if response.status_code >= 400:
             detail = response.text[:500]
             raise NeoGraphAPIError(response.status_code, path, detail)
@@ -66,8 +76,7 @@ class NeoGraphClient:
         return response.json()
 
     def _get(self, path: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        url = f"{self.server_url}{path}"
-        response = self.session.get(url, headers=self.headers, params=params or {}, timeout=self.timeout)
+        response = self._request("GET", path, params=params)
         if response.status_code >= 400:
             raise NeoGraphAPIError(response.status_code, path, response.text[:500])
         return response.json()
@@ -139,6 +148,26 @@ class NeoGraphClient:
             {"ontology_uri": ontology_uri, "source": source_uri, "target": target_uri},
         )
 
+    def collect_entity(self, ontology_uri: str, uri: str) -> Dict[str, Any]:
+        return self._get("/collectEntity", {"ontology_uri": ontology_uri, "uri": uri})["data"]
+
+    def update_entity(self, ontology_uri: str, entity: Dict[str, Any]) -> None:
+        self._post(
+            "/updateEntity",
+            {
+                "ontology_uri": ontology_uri,
+                "uri": entity["uri"],
+                "params": entity["params_values"],
+                "obj_params": entity["obj_attributes"],
+            },
+        )
+
+    def create_relation_type(self, ontology_uri: str, label: str, domain: str, range_uri: str) -> None:
+        self._post(
+            "/addClassObjectAttribute",
+            {"ontology_uri": ontology_uri, "uri": domain, "label": label, "range_uri": range_uri},
+        )
+
 
 class NeoGraphAPIError(RuntimeError):
     def __init__(self, status: int, path: str, detail: str):
@@ -176,7 +205,7 @@ def index_class_nodes(graph: Dict[str, Any]) -> Dict[str, str]:
     for node in graph.get("nodes") or []:
         data = node.get("data") or node
         labels_meta = data.get("labels") or node.get("labels") or []
-        if "Class" not in labels_meta:
+        if CLASS_URI not in labels_meta and "Class" not in labels_meta:
             continue
         uri = data.get("uri")
         if not uri:

@@ -7,8 +7,8 @@ multi-probe извлечение отношений, разрешение кон
 
 Результаты в каталоге output (по умолчанию results/kg_<N>sent/):
   - ont_entities.json — объекты и связи онтологии
-  - knowledge_graph.html — интерактивный граф (pyvis)
-  - knowledge_graph.png — статичная картинка (matplotlib)
+  - knowledge_graph.html — интерактивный граф при `--render`
+  - knowledge_graph.png — картинка при `--render` без `--no-png`
 
 Использование (из корня проекта):
   poetry run python scripts/build_kg_from_dataset.py
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from typing import List, Optional
@@ -28,11 +29,10 @@ from typing import List, Optional
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-import os
-
 os.chdir(PROJECT_ROOT)
 
 import matplotlib.pyplot as plt
+import requests
 from rich.progress import Progress
 
 from semantics_analysis.config import load_config
@@ -49,9 +49,19 @@ DEFAULT_MA_CONFIG = PROJECT_ROOT / "config.multiagent.yml"
 FALLBACK_CONFIG = PROJECT_ROOT / "config.yml"
 
 
-def parse_args() -> argparse.Namespace:
+def positive_limit(value: str) -> int:
+    try:
+        limit = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("лимит должен быть целым числом") from exc
+    if limit < 1:
+        raise argparse.ArgumentTypeError("лимит должен быть больше нуля")
+    return limit
+
+
+def parse_args(argv: Optional[List[str]] = None, *, require_limit: bool = False) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Мультиагентный пайплайн + построение графа знаний по датасету.",
+        description="Построение графа знаний по размеченному корпусу.",
     )
     parser.add_argument(
         "sentences",
@@ -61,8 +71,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--limit",
-        type=int,
-        default=None,
+        type=positive_limit,
+        required=require_limit,
         help="Обработать только первые N предложений",
     )
     parser.add_argument(
@@ -78,14 +88,23 @@ def parse_args() -> argparse.Namespace:
         help="YAML-конфиг (по умолчанию config.multiagent.yml)",
     )
     parser.add_argument(
+        "--render",
+        action="store_true",
+        help="Дополнительно сохранить интерактивный граф HTML и PNG",
+    )
+    parser.add_argument(
         "--no-png",
         action="store_true",
-        help="Не сохранять PNG (только HTML и JSON)",
+        help="При --render сохранить только HTML",
     )
     parser.add_argument(
         "--push-neo-graph",
         action="store_true",
         help="После сборки JSON загрузить граф в https://infra.iis.nsk.su/neo_graph/ (нужен NEO_GRAPH_TOKEN)",
+    )
+    parser.add_argument(
+        "--neo-graph-title",
+        help="Название графа для обоих языков интерфейса neo_graph",
     )
     parser.add_argument(
         "--neo-graph-title-ru",
@@ -97,7 +116,7 @@ def parse_args() -> argparse.Namespace:
         default="CL knowledge graph",
         help="Название онтологии в neo_graph (англ.)",
     )
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def resolve_config_path(config_arg: Optional[str]) -> Path:
@@ -167,7 +186,7 @@ def export_kg_png(relations: List[Relation], output_path: Path, figsize=(16, 12)
             key = (term.class_, term.value)
             if key not in node_labels:
                 node_keys.append(key)
-                node_labels[key] = term.value
+                node_labels[key] = term.normalized_value
                 node_colors[key] = get_color(term.class_)
 
     n = len(node_keys)
@@ -220,8 +239,8 @@ def default_output_dir(limit: Optional[int], processed: int) -> Path:
     return PROJECT_ROOT / "results" / f"kg_{n}sent"
 
 
-def main() -> None:
-    args = parse_args()
+def main(argv: Optional[List[str]] = None, *, require_limit: bool = False) -> None:
+    args = parse_args(argv, require_limit=require_limit)
     sentences_path = Path(args.sentences)
     if not sentences_path.is_file():
         print(f"Файл не найден: {sentences_path}")
@@ -273,17 +292,18 @@ def main() -> None:
         json.dump(kg_json, f, ensure_ascii=False, indent=2)
     print(f"Онтология (JSON): {json_path}")
 
-    html_path = out_dir / "knowledge_graph.html"
-    if relations:
+    html_path = None
+    png_path = None
+    if args.render and relations:
+        html_path = out_dir / "knowledge_graph.html"
         display_relation_graph(terms, relations, output_file=str(html_path))
         print(f"Интерактивный граф (HTML): {html_path}")
-    else:
+        if not args.no_png:
+            png_path = out_dir / "knowledge_graph.png"
+            export_kg_png(relations, png_path)
+            print(f"Картинка (PNG): {png_path}")
+    elif args.render:
         print("Отношений нет — HTML-граф не построен.")
-
-    if not args.no_png and relations:
-        png_path = out_dir / "knowledge_graph.png"
-        export_kg_png(relations, png_path)
-        print(f"Картинка (PNG): {png_path}")
 
     summary_path = out_dir / "build_summary.json"
     with open(summary_path, "w", encoding="utf-8") as f:
@@ -295,8 +315,8 @@ def main() -> None:
                 "ont_relations": len(kg_json.get("relations", [])),
                 "output_files": {
                     "json": str(json_path),
-                    "html": str(html_path) if relations else None,
-                    "png": str(out_dir / "knowledge_graph.png") if relations and not args.no_png else None,
+                    "html": str(html_path) if html_path else None,
+                    "png": str(png_path) if png_path else None,
                 },
             },
             f,
@@ -306,20 +326,28 @@ def main() -> None:
     print(f"Сводка: {summary_path}")
 
     if args.push_neo_graph:
+        if not kg_json.get("objects"):
+            print("В графе нет объектов для выгрузки в neo_graph.")
+            return
+
+        from semantics_analysis.knowledge_graph.neo_graph_client import NeoGraphAPIError
         from semantics_analysis.knowledge_graph.neo_graph_populator import populate_kg_file
 
-        upload = populate_kg_file(
-            json_path,
-            title_ru=args.neo_graph_title_ru,
-            title_en=args.neo_graph_title_en,
-            comment=f"Корпус {sentences_path.name}, предложений: {processed}",
-        )
+        try:
+            upload = populate_kg_file(
+                json_path,
+                title_ru=args.neo_graph_title or args.neo_graph_title_ru,
+                title_en=args.neo_graph_title or args.neo_graph_title_en,
+                comment=f"Корпус {sentences_path.name}, предложений: {processed}",
+            )
+        except (NeoGraphAPIError, requests.RequestException, ValueError) as exc:
+            raise SystemExit(f"Ошибка выгрузки в neo_graph. {exc}\nJSON графа сохранён в {json_path}") from None
         upload_path = out_dir / "neo_graph_upload.json"
         with open(upload_path, "w", encoding="utf-8") as f:
             json.dump(upload.to_json(), f, ensure_ascii=False, indent=2)
         print(f"neo_graph: {upload.ontology_uri} (объектов {upload.objects_created}, связей {upload.relations_created})")
         print(f"Отчёт загрузки: {upload_path}")
-        print("Визуализация: https://infra.iis.nsk.su/neo_graph/")
+        print(f"Визуализация: {upload.direct_viewer_url}")
 
 
 if __name__ == "__main__":
