@@ -26,7 +26,7 @@ def detect_relation_conflicts(relations: List[Relation]) -> List[List[Relation]]
     Группирует отношения по паре (term1, term2). Возвращает только группы,
     где больше одного отношения (конфликт: несколько предикатов для одной пары).
     """
-    by_pair: dict[Tuple[str, str, str, str], List[Relation]] = defaultdict(list)
+    by_pair: dict = defaultdict(list)
     for rel in relations:
         key = _term_pair_key(rel)
         by_pair[key].append(rel)
@@ -53,7 +53,7 @@ class RelationConflictResolver:
     ):
         if llm_agent is None:
             from semantics_analysis.llm_agent import LLMAgent
-            llm_agent = LLMAgent(use_all_tokens=True)
+            llm_agent = LLMAgent()
         self.llm_agent = llm_agent
         self.log_prompts = log_prompts
         self.log_responses = log_responses
@@ -104,16 +104,15 @@ class RelationConflictResolver:
         )
         context_slice = text[:3000]
 
-        prompt_fields = dict(
-            context=context_slice,
-            term1_value=t1.value,
-            term1_class=t1.class_,
-            term2_value=t2.value,
-            term2_class=t2.class_,
-            options=options,
-        )
         if self.use_dialogue:
-            reasoning_prompt = self._dialogue_reasoning_prompt().format(**prompt_fields)
+            reasoning_prompt = self._dialogue_reasoning_prompt().format(
+                context=context_slice,
+                term1_value=t1.value,
+                term1_class=t1.class_,
+                term2_value=t2.value,
+                term2_class=t2.class_,
+                options=options,
+            )
             if self.log_prompts:
                 from semantics_analysis.utils import log
                 log(f"[CONFLICT REASONING PROMPT]: {reasoning_prompt}\n")
@@ -125,9 +124,19 @@ class RelationConflictResolver:
             if self.log_responses:
                 from semantics_analysis.utils import log
                 log(f"[CONFLICT REASONING]: {reasoning}\n")
-            prompt = self._dialogue_choice_prompt().format(reasoning=reasoning)
+            choice_prompt = self._dialogue_choice_prompt().format(reasoning=reasoning)
+            prompt = choice_prompt
+            max_tokens = 32
         else:
-            prompt = self.prompt_template.format(**prompt_fields)
+            prompt = self.prompt_template.format(
+                context=context_slice,
+                term1_value=t1.value,
+                term1_class=t1.class_,
+                term2_value=t2.value,
+                term2_class=t2.class_,
+                options=options,
+            )
+            max_tokens = 32
 
         if self.log_prompts and not self.use_dialogue:
             from semantics_analysis.utils import log
@@ -135,7 +144,7 @@ class RelationConflictResolver:
 
         response = self.llm_agent(
             prompt,
-            max_new_tokens=32,
+            max_new_tokens=max_tokens,
             stop_sequences=[".", "\n"],
         ).strip()
         if self.log_responses:
