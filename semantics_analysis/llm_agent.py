@@ -1,45 +1,53 @@
-from typing import List, Optional
+import os
+from typing import List
 
-from huggingface_hub import InferenceClient
+from openai import OpenAI
 
-from semantics_analysis.values import values
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+MAX_RETRIES = 52
+
+
+def _get_openai_client():
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    base_url = os.environ.get("OPENAI_API_BASE", "").strip() or None
+    if not api_key:
+        raise RuntimeError(
+            "Задайте OPENAI_API_KEY в файле .env или переменных окружения. "
+            "Создайте .env по образцу .env.example и укажите ключ OpenAI."
+        )
+    kwargs = {"api_key": api_key}
+    if base_url:
+        kwargs["base_url"] = base_url
+    return OpenAI(**kwargs)
 
 
 class LLMAgent:
     def __init__(
             self,
-            model: str = 'mistralai/Mixtral-8x7B-Instruct-v0.1',
-            timeout: int = 8,
+            model: str = 'gpt-4o-mini',
             use_all_tokens: bool = False,
-            huggingface_hub_token: Optional[str] = None
     ):
         self.model = model
-        self.token_idx = 0
-        if huggingface_hub_token:
-            token = huggingface_hub_token
-        else:
-            token = values[self.token_idx]
-
-        self.llm = InferenceClient(model=model, timeout=timeout, token=token)
+        self.llm = _get_openai_client()
         self.use_all_tokens = use_all_tokens
 
     def __call__(self, prompt: str, stop_sequences: List[str], max_new_tokens: int) -> str:
-        attempt = 0
-
-        while True:
+        messages = [{"role": "user", "content": prompt}]
+        for attempt in range(MAX_RETRIES + 1):
             try:
-                return self.llm.text_generation(
-                    prompt,
-                    do_sample=False,
-                    stop_sequences=stop_sequences,
-                    max_new_tokens=max_new_tokens
-                ).strip()
-            except Exception as e:
-                if attempt >= len(values) or not self.use_all_tokens:
-                    raise e
-
-                attempt += 1
-                self.token_idx += 1
-                self.token_idx = self.token_idx % len(values)
-                self.llm = InferenceClient(model=self.model, timeout=8, token=values[self.token_idx])
-                continue
+                # Некоторые модели поддерживают только temperature по умолчанию.
+                return self.llm.chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    n=1,
+                    max_completion_tokens=max_new_tokens,
+                ).choices[0].message.content.strip()
+            except Exception as error:
+                print(error)
+                if attempt == MAX_RETRIES:
+                    raise
