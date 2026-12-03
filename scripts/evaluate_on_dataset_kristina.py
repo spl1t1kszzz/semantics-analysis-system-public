@@ -24,6 +24,7 @@ from typing import List, Optional
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 os.chdir(PROJECT_ROOT)
 sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from rich.progress import Progress
 
@@ -179,8 +180,8 @@ def main():
     print(f"Сохранять предсказанные тройки для метрик графа: {save_triples}")
 
     with Progress() as progress:
-        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm, use_all_tokens=True)
-        relation_extractor = LLMRelationExtractor(model=config.llm, use_all_tokens=True)
+        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
+        relation_extractor = LLMRelationExtractor(model=config.llm)
         conflict_resolver = None
         if use_multi_agent:
             from semantics_analysis.multi_agent.conflict_resolution import RelationConflictResolver
@@ -232,7 +233,7 @@ def main():
         with open(triples_path, "w", encoding="utf-8") as f:
             json.dump([list(t) for t in predicted_triples], f, ensure_ascii=False, indent=0)
         print(f"Предсказанные тройки для метрик графа: {triples_path}")
-        print("  Далее: python calculate_graph_metrics.py tests/dataset_kristina_sentences.json results/dataset_kristina_predicted_triples.json")
+        print("  Далее: python scripts/calculate_graph_metrics.py tests/dataset_kristina_sentences.json results/dataset_kristina_predicted_triples.json")
 
 
 if __name__ == "__main__":

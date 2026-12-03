@@ -1,4 +1,5 @@
 import os
+import time
 from typing import List
 
 from openai import OpenAI
@@ -9,7 +10,8 @@ try:
 except ImportError:
     pass
 
-MAX_RETRIES = 52
+MAX_RETRIES = 5
+RETRY_DELAY_SECONDS = 2
 
 
 def _get_openai_client():
@@ -30,24 +32,22 @@ class LLMAgent:
     def __init__(
             self,
             model: str = 'gpt-4o-mini',
-            use_all_tokens: bool = False,
     ):
         self.model = model
         self.llm = _get_openai_client()
-        self.use_all_tokens = use_all_tokens
 
     def __call__(self, prompt: str, stop_sequences: List[str], max_new_tokens: int) -> str:
-        messages = [{"role": "user", "content": prompt}]
-        for attempt in range(MAX_RETRIES + 1):
+        for attempt in range(MAX_RETRIES):
             try:
-                # Некоторые модели поддерживают только temperature по умолчанию.
+                messages = [{"role": "user", "content": prompt}]
                 return self.llm.chat.completions.create(
                     model=self.model,
                     messages=messages,
                     n=1,
                     max_completion_tokens=max_new_tokens,
                 ).choices[0].message.content.strip()
-            except Exception as error:
-                print(error)
-                if attempt == MAX_RETRIES:
+            except Exception as e:
+                print(e)
+                if attempt >= MAX_RETRIES - 1:
                     raise
+                time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))

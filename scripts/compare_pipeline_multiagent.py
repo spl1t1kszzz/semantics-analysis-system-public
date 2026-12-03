@@ -29,15 +29,7 @@ from semantics_analysis.entities import read_sentences, Sentence
 from semantics_analysis.reference_resolution.llm_reference_resolver import LLMReferenceResolver
 from semantics_analysis.relation_extraction.llm_relation_extractor import LLMRelationExtractor
 
-# Импорт run_evaluation из того же каталога scripts
-import importlib.util
-_spec = importlib.util.spec_from_file_location(
-    "eval_kristina",
-    PROJECT_ROOT / "scripts" / "evaluate_on_dataset_kristina.py",
-)
-_eval_mod = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_eval_mod)
-run_evaluation = _eval_mod.run_evaluation
+from scripts.evaluate_on_dataset_kristina import run_evaluation
 
 
 def run_both(
@@ -120,7 +112,7 @@ def build_comparison(
         },
     }
     if triples_baseline is not None and triples_multiagent is not None and gold_triples is not None:
-        from calculate_graph_metrics import compute_graph_metrics
+        from scripts.calculate_graph_metrics import compute_graph_metrics
         metrics_b = compute_graph_metrics(gold_triples, triples_baseline)
         metrics_m = compute_graph_metrics(gold_triples, triples_multiagent)
         out["graph_triples"] = {
@@ -167,8 +159,8 @@ def main():
         print(f"Ограничение: первые {limit} предложений")
     print("Сравнение: базовый пайплайн vs с разрешением конфликтов (два прохода по датасету).")
     with Progress() as progress:
-        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm, use_all_tokens=True)
-        relation_extractor = LLMRelationExtractor(model=config.llm, use_all_tokens=True)
+        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
+        relation_extractor = LLMRelationExtractor(model=config.llm)
         result_baseline, result_multiagent, triples_baseline, triples_multiagent = run_both(
             sentences, relation_extractor, ref_resolver, progress, limit=limit
         )

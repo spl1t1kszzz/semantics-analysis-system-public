@@ -7,12 +7,10 @@ from semantics_analysis.term_normalization.term_normalizer import TermNormalizer
 class LLMTermNormalizer(TermNormalizer):
 
     def __init__(self, llm_agent: Optional[LLMAgent] = None):
-        self.cached_results = {}
-
         if llm_agent:
             self.llm_agent = llm_agent
         else:
-            self.llm_agent = LLMAgent(use_all_tokens=True)
+            self.llm_agent = LLMAgent()
 
         with open('prompts/normalization.txt', 'r', encoding='utf-8') as f:
             self.prompt_template = f.read()
@@ -20,11 +18,6 @@ class LLMTermNormalizer(TermNormalizer):
     def __call__(self, term: str) -> str:
         if not term:
             return term
-
-        cached_result = self.cached_results.get(term, None)
-
-        if cached_result is not None:
-            return cached_result
 
         prompt = self.prompt_template.replace('{input}', term)
 
@@ -40,10 +33,7 @@ class LLMTermNormalizer(TermNormalizer):
         if len(normalized) == 1:
             normalized = term
 
-        normalized = normalized.strip()
-
-        self.cached_results[term] = normalized
-        return normalized
+        return normalized.strip()
 
 
 def main():
@@ -54,10 +44,6 @@ def main():
     normalized = normalizer(term)
 
     print(normalized)
-
-    a = [1, 2, 3]
-
-    print(a[5:])
 
 
 if __name__ == '__main__':
