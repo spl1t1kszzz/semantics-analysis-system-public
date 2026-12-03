@@ -1,0 +1,187 @@
+{
+  "sentences": [
+    {
+      "id": 46,
+      "text": "Вычислив MAE отдельно для характеристики личности и отдельно для потребительских предпочтений получили значения 0.11 и 0.148 соответственно, т. е. потребительские предпочтения сильно портят общую картину.",
+      "terms": [
+        {
+          "class": "Metric",
+          "value": "MAE",
+          "start_pos": 9
+        },
+        {
+          "class": "Value",
+          "value": "0.11",
+          "start_pos": 112
+        },
+        {
+          "class": "Value",
+          "value": "0.148",
+          "start_pos": 119
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "MAE",
+            "start_pos": 9
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "0.11",
+            "start_pos": 112
+          }
+        },
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "MAE",
+            "start_pos": 9
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "0.148",
+            "start_pos": 119
+          }
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "text": "Конкретно в нашем случае нам удалось создать модель сентиментного анализа, которая с 89% точностью определяет эмоциональный окрас обращения и слова, которые оказывают на это наибольшее влияние.",
+      "terms": [
+        {
+          "class": "Value",
+          "value": "89%",
+          "start_pos": 85
+        },
+        {
+          "class": "Metric",
+          "value": "точностью",
+          "start_pos": 89
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "точностью",
+            "start_pos": 89
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "89%",
+            "start_pos": 85
+          }
+        }
+      ]
+    },
+    {
+      "id": 291,
+      "text": "Рассчитаем macro f1 score (0.72 + 0.28 + 0.66 + 0.66)/4 ~ 0.6, weighted f1 score (0.720.85+0.280.05+0.660.05+0.660.05) ~ 0.69.",
+      "terms": [
+        {
+          "class": "Metric",
+          "value": "macro f1 score",
+          "start_pos": 11
+        },
+        {
+          "class": "Value",
+          "value": "0.6",
+          "start_pos": 58
+        },
+        {
+          "class": "Metric",
+          "value": "weighted f1 score",
+          "start_pos": 63
+        },
+        {
+          "class": "Value",
+          "value": "0.69",
+          "start_pos": 121
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "macro f1 score",
+            "start_pos": 11
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "0.6",
+            "start_pos": 58
+          }
+        },
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "weighted f1 score",
+            "start_pos": 63
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "0.69",
+            "start_pos": 121
+          }
+        }
+      ]
+    },
+    {
+      "id": 378,
+      "text": "На данный момент подход дает прогноз с accuracy 0,64, что выше случайного предсказания.",
+      "terms": [
+        {
+          "class": "Method",
+          "value": "подход",
+          "start_pos": 17
+        },
+        {
+          "class": "Metric",
+          "value": "accuracy",
+          "start_pos": 39
+        },
+        {
+          "class": "Value",
+          "value": "0,64",
+          "start_pos": 48
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "accuracy",
+            "start_pos": 39
+          },
+          "predicate": "isAppliedTo",
+          "term2": {
+            "class": "Method",
+            "value": "подход",
+            "start_pos": 17
+          }
+        },
+        {
+          "term1": {
+            "class": "Metric",
+            "value": "accuracy",
+            "start_pos": 39
+          },
+          "predicate": "hasValue",
+          "term2": {
+            "class": "Value",
+            "value": "0,64",
+            "start_pos": 48
+          }
+        }
+      ]
+    }
+  ]
+}

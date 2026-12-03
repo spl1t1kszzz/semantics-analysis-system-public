@@ -1,7 +1,6 @@
 """Агент формулировок: локальные шаблоны, без вызова модели.
 
-Отсекает два вида ложных связей, которые модель стабильно подтверждает:
-контейнер вместо метода внутри него и продукт из перечисления «используются в …, чтобы».
+Отсекает ложные связи по формулировкам о контейнерах, продуктах и перечнях IDE.
 """
 
 import re
@@ -45,6 +44,16 @@ def _contained_agent(text: str, head: str, obj: str) -> bool:
     return t.find(o, match.end()) != -1
 
 
+def _generic_ide_in_list(text: str, head: str, org: str) -> bool:
+    """В перечне редакторов фраза «набор IDE от JetBrains» описывает отдельный элемент."""
+    organization = _norm_span(org)
+    if _norm_span(head) != 'ide' or len(organization) < 2:
+        return False
+    sentence = _norm_span(text)
+    pattern = r'набор\w*\s+ide\s+от\s+' + re.escape(organization)
+    return bool(re.search(pattern, sentence) and re.search(r'visual studio|neovim', sentence))
+
+
 def _product_not_solver(text: str, head: str) -> bool:
     """«Модели используются в продуктах, как Bing, чтобы решить задачу».
 
@@ -65,6 +74,10 @@ def _keep_grounded(text: str, rel: Relation) -> bool:
     if rel.predicate == 'isAppliedTo' and _contained_agent(text, rel.term1.value, rel.term2.value):
         return False
     if rel.predicate == 'isUsedForSolving' and _product_not_solver(text, rel.term1.value):
+        return False
+    if rel.predicate == 'hasAuthor' and _generic_ide_in_list(
+        text, rel.term1.value, rel.term2.value
+    ):
         return False
     return True
 
