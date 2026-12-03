@@ -11,12 +11,10 @@ app-config:
   # Relation extraction
   max-term-distance: 300
 
-  # Multi-agent
-  use-multi-agent: true
-  # Двухшаговый диалог при разрешении конфликтов (сначала обоснование, потом выбор)
-  use-conflict-dialogue: true
-  # Повторная верификация выбранного отношения через LLM после разрешения конфликта
-  use-reverify-after-resolve: true
+  # Multi-agent (false = baseline; см. config.multiagent.yml)
+  use-multi-agent: false
+  use-conflict-dialogue: false
+  use-reverify-after-resolve: false
 
   # Display
   display-graph: true
