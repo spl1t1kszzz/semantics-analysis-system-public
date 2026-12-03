@@ -1,8 +1,11 @@
 import os
 import time
+from pathlib import Path
 from typing import List
 
 from openai import OpenAI
+
+from semantics_analysis.config import load_config
 
 try:
     from dotenv import load_dotenv
@@ -12,6 +15,19 @@ except ImportError:
 
 MAX_RETRIES = 5
 RETRY_DELAY_SECONDS = 2
+
+def _default_model_from_config() -> str:
+    for name in ('config.multiagent.yml', 'config.yml'):
+        path = Path(name)
+        if path.is_file():
+            try:
+                return load_config(str(path)).llm
+            except ValueError:
+                continue
+    raise RuntimeError(
+        "Модель LLM не задана. Укажите model= в LLMAgent или 'llm' в config.yml."
+    )
+
 
 def _get_openai_client():
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
@@ -43,10 +59,10 @@ def _get_anthropic_client():
 class LLMAgent:
     def __init__(
             self,
-            model: str = 'gpt-4o-mini',
+            model: str = '',
     ):
-        self.model = model
-        self._use_anthropic = model.startswith('claude-')
+        self.model = model or _default_model_from_config()
+        self._use_anthropic = self.model.startswith('claude-')
         if self._use_anthropic:
             self.llm = _get_anthropic_client()
         else:

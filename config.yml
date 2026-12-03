@@ -6,7 +6,7 @@ app-config:
   class-threshold: 0.5
 
   # LLM
-  llm: 'qwen2.5:7b'
+  llm: 'qwen/qwen-2.5-7b-instruct'
 
   # Relation extraction
   max-term-distance: 300

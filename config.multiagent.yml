@@ -6,7 +6,7 @@ app-config:
   term-threshold: 0.2
   class-threshold: 0.5
 
-  llm: 'qwen2.5:7b'
+  llm: 'qwen/qwen-2.5-7b-instruct'
   max-term-distance: 300
 
   use-multi-agent: true

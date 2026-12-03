@@ -26,7 +26,34 @@ os.chdir(PROJECT_ROOT)
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
-from rich.progress import Progress
+from rich.console import Console
+from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn, TimeElapsedColumn
+
+
+def make_run_progress() -> Progress:
+    """Полоска в окне консоли. Poetry перехватывает stdout, поэтому пишем в CONOUT$."""
+    stream = None
+    if os.name == "nt":
+        try:
+            stream = open("CONOUT$", "w", encoding="utf-8", buffering=1)
+        except OSError:
+            stream = None
+    console = Console(
+        file=stream,
+        force_terminal=True,
+        force_interactive=True,
+        color_system="truecolor",
+    )
+    progress = Progress(
+        TextColumn("[bold cyan]{task.description}"),
+        BarColumn(bar_width=28, complete_style="green", finished_style="green"),
+        MofNCompleteColumn(),
+        TimeElapsedColumn(),
+        console=console,
+        refresh_per_second=8,
+    )
+    progress._console_stream = stream
+    return progress
 
 from semantics_analysis.config import load_config
 from semantics_analysis.entities import read_sentences, Sentence, Relation, Term
@@ -99,24 +126,45 @@ def run_evaluation(
     ignored = set()
     sentences_to_check = sentences[:limit] if limit else sentences
     total = len(sentences_to_check)
-    task = progress.add_task(description="Sentences", total=total) if progress else None
+    task = progress.add_task(description="Предложение 0/0", total=total) if progress else None
     all_predicted_triples = set() if collect_triples else None  # (value1, predicate, value2)
+
+    def set_stage(idx: int, stage: str, done: Optional[int] = None) -> None:
+        done_count = idx if done is None else done
+        width = 24
+        filled = int(width * done_count / total) if total else 0
+        bar = "█" * filled + "░" * (width - filled)
+        print(f"{bar}  {idx + 1:>3}/{total}  {stage}", flush=True)
+        if progress is not None and task is not None:
+            progress.update(
+                task,
+                completed=done_count,
+                description=f"Предложение {idx + 1}/{total}: {stage}",
+            )
 
     for idx, sent in enumerate(sentences_to_check):
         expected_relations = {rel for rel in sent.relations if rel.id in loaded_relation_ids}
         if not expected_relations:
-            if progress:
-                progress.update(task, advance=1)
+            set_stage(idx, "пропуск, нет эталонных связей", done=idx + 1)
             continue
 
         term_mentions = []
         for term in sent.terms:
             term_mentions.extend(term.mentions)
+
+        def on_reference_pair(curr: int, total_pairs: int) -> None:
+            set_stage(idx, f"разрешение референции, пара {curr}/{total_pairs}")
+
+        def on_relation_pair(curr: int, total_pairs: int, stage: str) -> None:
+            set_stage(idx, f"{stage}, пара {curr}/{total_pairs}")
+
+        reference_resolver.status_callback = on_reference_pair
+        relation_extractor.status_callback = on_relation_pair
         try:
+            set_stage(idx, "разрешение референции")
             grouped_terms = reference_resolver(term_mentions, sent.text)
         except Exception as e:
-            if progress:
-                progress.update(task, advance=1)
+            set_stage(idx, "ошибка разрешения референции", done=idx + 1)
             continue
 
         term_variants = {}
@@ -131,6 +179,7 @@ def run_evaluation(
                             predicted_relations.add(Relation(variants[i], "isAlternativeNameFor", variants[j]))
 
         try:
+            set_stage(idx, "извлечение связей")
             relations_iter = relation_extractor(sent.text, grouped_terms)
             for rel in relations_iter.items:
                 if rel is not None:
@@ -141,13 +190,13 @@ def run_evaluation(
                             if r2 in expected_relations:
                                 predicted_relations.add(r2)
         except Exception as e:
-            if progress:
-                progress.update(task, advance=1)
+            set_stage(idx, "ошибка извлечения связей", done=idx + 1)
             continue
 
         if conflict_resolver and len(predicted_relations) > 0:
             if pre_conflict_scores is not None:
                 update_scores(sent, predicted_relations, expected_relations, set(), pre_conflict_scores)
+            set_stage(idx, "разрешение конфликтов")
             resolved, _, _ = conflict_resolver.resolve_all(sent.text, list(predicted_relations))
             predicted_relations = set(resolved)
 
@@ -155,9 +204,9 @@ def run_evaluation(
             for rel in predicted_relations:
                 all_predicted_triples.add((rel.term1.value, rel.predicate, rel.term2.value))
 
+        set_stage(idx, "подсчёт метрик")
         update_scores(sent, predicted_relations, expected_relations, ignored, scores)
-        if progress:
-            progress.update(task, advance=1, description=f"Sentence {idx+1}/{total}")
+        set_stage(idx, "готово", done=idx + 1)
 
     result = _aggregate_scores(scores)
     pre_conflict_result = _aggregate_scores(pre_conflict_scores) if pre_conflict_scores else None
@@ -196,7 +245,7 @@ def main():
     print(f"Мультиагентный режим (разрешение конфликтов): {use_multi_agent}")
     print(f"Сохранять предсказанные тройки для метрик графа: {save_triples}")
 
-    with Progress() as progress:
+    with make_run_progress() as progress:
         ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
         relation_extractor = LLMRelationExtractor(model=config.llm)
         conflict_resolver = None

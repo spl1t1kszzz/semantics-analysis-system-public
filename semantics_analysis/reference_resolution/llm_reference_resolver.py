@@ -52,12 +52,17 @@ class LLMReferenceResolver(ReferenceResolver):
 
             total = sum((k - 1) for k in range(2, len(term_mentions) + 1))
 
-            group_task = self.progress.add_task(description=f'Grouping terms 1/{total}', total=total)
+            group_task = None
+            if self.progress is not None:
+                group_task = self.progress.add_task(description=f'Пары терминов 1/{total}', total=total)
             curr = 0
 
             for i in range(len(term_mentions)):
                 for j in range(i + 1, len(term_mentions)):
                     term1, term2 = term_mentions[i], term_mentions[j]
+                    curr += 1
+                    if getattr(self, "status_callback", None):
+                        self.status_callback(curr, total)
 
                     if term1.value.lower() == term2.value.lower():
                         similar = True
@@ -67,10 +72,10 @@ class LLMReferenceResolver(ReferenceResolver):
                         try:
                             similar = self.are_synonyms(term1, term2, text)
                         except Exception as e:
-                            self.progress.remove_task(group_task)
+                            if group_task is not None:
+                                self.progress.remove_task(group_task)
                             raise e
 
-                    curr += 1
                     if similar:
                         if term1 in group_by_term:
                             group_by_term[term2] = group_by_term[term1]
@@ -81,9 +86,11 @@ class LLMReferenceResolver(ReferenceResolver):
                             group_by_term[term2] = curr_group_id
                             curr_group_id += 1
 
-                    self.progress.update(group_task, description=f'Grouping terms {curr}/{total}', advance=1)
+                    if group_task is not None:
+                        self.progress.update(group_task, description=f'Пары терминов {curr}/{total}', advance=1)
 
-            self.progress.remove_task(group_task)
+            if group_task is not None:
+                self.progress.remove_task(group_task)
 
             # add single terms
             terms.extend([

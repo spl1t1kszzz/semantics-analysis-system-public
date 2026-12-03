@@ -1,0 +1,382 @@
+{
+  "baseline": {
+    "micro": {
+      "tp": 89,
+      "fp": 36,
+      "fn": 19,
+      "precision": 0.712,
+      "recall": 0.8241,
+      "f1": 0.764
+    },
+    "macro": {
+      "precision": 0.7194,
+      "recall": 0.7686,
+      "f1": 0.7432
+    },
+    "by_relation": {
+      "Model_isUsedForSolving_Task": {
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "Science_isAlternativeNameFor_Science": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "Object_isUsedInSolving_Task": {
+        "precision": 1.0,
+        "recall": 0.8333,
+        "f1": 0.9091,
+        "support": 6
+      },
+      "Metric_isAlternativeNameFor_Metric": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "Model_hasAuthor_Organization": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "support": 1
+      },
+      "Application_isAlternativeNameFor_Application": {
+        "precision": 0.3333,
+        "recall": 0.6667,
+        "f1": 0.4444,
+        "support": 3
+      },
+      "Method_isAlternativeNameFor_Method": {
+        "precision": 0.5455,
+        "recall": 1.0,
+        "f1": 0.7059,
+        "support": 6
+      },
+      "Application_isUsedForSolving_Task": {
+        "precision": 0.7368,
+        "recall": 0.9333,
+        "f1": 0.8235,
+        "support": 15
+      },
+      "Method_hasAuthor_Person": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "Application_isUsedIn_Science": {
+        "precision": 0.6667,
+        "recall": 0.5,
+        "f1": 0.5714,
+        "support": 4
+      },
+      "Task_isSolvedIn_Science": {
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455,
+        "support": 3
+      },
+      "Model_isUsedIn_Application": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "support": 9
+      },
+      "Method_solves_Task": {
+        "precision": 0.875,
+        "recall": 0.6364,
+        "f1": 0.7368,
+        "support": 11
+      },
+      "Metric_isUsedFor_Model": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "Task_isAlternativeNameFor_Task": {
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333,
+        "support": 5
+      },
+      "Application_hasAuthor_Person": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "support": 2
+      },
+      "Method_isUsedIn_Application": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "Activity_hasAuthor_Organization": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "Metric_isUsedIn_Task": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "Date_isDateOf_Method": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 6
+      },
+      "Method_isUsedIn_Science": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "Metric_hasValue_Value": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231,
+        "support": 7
+      },
+      "Application_hasAuthor_Organization": {
+        "precision": 0.7333,
+        "recall": 0.9167,
+        "f1": 0.8148,
+        "support": 12
+      }
+    }
+  },
+  "multiagent": {
+    "micro": {
+      "tp": 68,
+      "fp": 28,
+      "fn": 40,
+      "precision": 0.7083,
+      "recall": 0.6296,
+      "f1": 0.6666
+    },
+    "macro": {
+      "precision": 0.7133,
+      "recall": 0.653,
+      "f1": 0.6818
+    },
+    "by_relation": {
+      "Model_hasAuthor_Organization": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 1
+      },
+      "Activity_hasAuthor_Organization": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "Metric_isUsedFor_Model": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "Method_isUsedIn_Application": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "Method_solves_Task": {
+        "precision": 1.0,
+        "recall": 0.1818,
+        "f1": 0.3077,
+        "support": 11
+      },
+      "Task_isSolvedIn_Science": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "support": 3
+      },
+      "Method_isUsedIn_Science": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "Model_isUsedIn_Application": {
+        "precision": 0.8,
+        "recall": 0.8889,
+        "f1": 0.8421,
+        "support": 9
+      },
+      "Task_isAlternativeNameFor_Task": {
+        "precision": 0.6667,
+        "recall": 0.8,
+        "f1": 0.7273,
+        "support": 5
+      },
+      "Method_isAlternativeNameFor_Method": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231,
+        "support": 6
+      },
+      "Date_isDateOf_Method": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 6
+      },
+      "Science_isAlternativeNameFor_Science": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "Metric_hasValue_Value": {
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333,
+        "support": 7
+      },
+      "Object_isUsedInSolving_Task": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "support": 6
+      },
+      "Application_isUsedIn_Science": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      },
+      "Metric_isUsedIn_Task": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 2
+      },
+      "Model_isUsedForSolving_Task": {
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "Application_hasAuthor_Person": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "Method_hasAuthor_Person": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 2
+      },
+      "Application_isAlternativeNameFor_Application": {
+        "precision": 0.3333,
+        "recall": 0.6667,
+        "f1": 0.4444,
+        "support": 3
+      },
+      "Application_hasAuthor_Organization": {
+        "precision": 0.5556,
+        "recall": 0.4167,
+        "f1": 0.4762,
+        "support": 12
+      },
+      "Metric_isAlternativeNameFor_Metric": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "Application_isUsedForSolving_Task": {
+        "precision": 0.6923,
+        "recall": 0.6,
+        "f1": 0.6429,
+        "support": 15
+      }
+    }
+  },
+  "diff": {
+    "micro_precision": -0.0037,
+    "micro_recall": -0.1945,
+    "micro_f1": -0.0974,
+    "macro_precision": -0.0061,
+    "macro_recall": -0.1156,
+    "macro_f1": -0.0614
+  },
+  "graph_triples": {
+    "multiagent_count": 108,
+    "gold_count": 104,
+    "multiagent": {
+      "precision": 0.463,
+      "recall": 0.4808,
+      "f1": 0.4717
+    },
+    "baseline_count": 133,
+    "baseline": {
+      "precision": 0.5113,
+      "recall": 0.6538,
+      "f1": 0.5738
+    },
+    "diff": {
+      "precision": -0.0483,
+      "recall": -0.173,
+      "f1": -0.1021
+    }
+  },
+  "multiagent_pre_conflict": {
+    "micro": {
+      "tp": 68,
+      "fp": 28,
+      "fn": 30,
+      "precision": 0.7083,
+      "recall": 0.6939,
+      "f1": 0.701
+    },
+    "macro": {
+      "precision": 0.7133,
+      "recall": 0.6883,
+      "f1": 0.7006
+    }
+  },
+  "meta": {
+    "model": "qwen/qwen-2.5-7b-instruct",
+    "num_sentences": 100,
+    "class_distribution": {
+      "Application": 60,
+      "Method": 55,
+      "Task": 47,
+      "Model": 25,
+      "Science": 24,
+      "Object": 20,
+      "InfoResource": 17,
+      "Organization": 17,
+      "Metric": 13,
+      "Value": 11,
+      "Person": 8,
+      "Date": 6,
+      "Library": 5,
+      "Activity": 3,
+      "Lang": 2,
+      "Environment": 2,
+      "Dataset": 1,
+      "Corpus": 1
+    },
+    "total_gold_relations": 114,
+    "frozen_baseline": "benchmarks/frozen_baseline_qwen2.5_7b_100sent.json",
+    "run_mode": "multiagent_vs_frozen"
+  }
+}
