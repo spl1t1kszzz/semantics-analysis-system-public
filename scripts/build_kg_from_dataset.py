@@ -82,6 +82,21 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Не сохранять PNG (только HTML и JSON)",
     )
+    parser.add_argument(
+        "--push-neo-graph",
+        action="store_true",
+        help="После сборки JSON загрузить граф в https://infra.iis.nsk.su/neo_graph/ (нужен NEO_GRAPH_TOKEN)",
+    )
+    parser.add_argument(
+        "--neo-graph-title-ru",
+        default="Граф знаний КЛ",
+        help="Название онтологии в neo_graph (рус.)",
+    )
+    parser.add_argument(
+        "--neo-graph-title-en",
+        default="CL knowledge graph",
+        help="Название онтологии в neo_graph (англ.)",
+    )
     return parser.parse_args()
 
 
@@ -289,6 +304,22 @@ def main() -> None:
             indent=2,
         )
     print(f"Сводка: {summary_path}")
+
+    if args.push_neo_graph:
+        from semantics_analysis.knowledge_graph.neo_graph_populator import populate_kg_file
+
+        upload = populate_kg_file(
+            json_path,
+            title_ru=args.neo_graph_title_ru,
+            title_en=args.neo_graph_title_en,
+            comment=f"Корпус {sentences_path.name}, предложений: {processed}",
+        )
+        upload_path = out_dir / "neo_graph_upload.json"
+        with open(upload_path, "w", encoding="utf-8") as f:
+            json.dump(upload.to_json(), f, ensure_ascii=False, indent=2)
+        print(f"neo_graph: {upload.ontology_uri} (объектов {upload.objects_created}, связей {upload.relations_created})")
+        print(f"Отчёт загрузки: {upload_path}")
+        print("Визуализация: https://infra.iis.nsk.su/neo_graph/")
 
 
 if __name__ == "__main__":
