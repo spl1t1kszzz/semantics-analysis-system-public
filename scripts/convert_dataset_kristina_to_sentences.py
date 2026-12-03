@@ -16,28 +16,65 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 os.chdir(PROJECT_ROOT)
 sys.path.insert(0, str(PROJECT_ROOT))
 
-# Маппинг классов датасета на онтологию проекта
+# Маппинг классов датасета на онтологию проекта.
+# Method_ML и App_system — это классы сущностей, а не связи: индексы в
+# # relations считают их вместе с Method и Application.
 CLASS_MAP = {
     "Technology": "Application",
     "App_system": "Application",
     "Subject": "Object",
+    "Method_ML": "Method",
 }
 
-# Нормализация имени предиката (датасет может использовать IsAlternativeNameFor)
-def normalize_predicate(predicate: str) -> str:
-    if predicate == "IsAlternativeNameFor":
-        return "isAlternativeNameFor"
-    return predicate
+# Имена классов в идентификаторе связи. Длинные имена раньше коротких,
+# чтобы Method_ML не разрезался как Method.
+RELATION_CLASSES = tuple(sorted((
+    "InfoResource", "Organization", "Application", "Environment", "Technology",
+    "App_system", "Dataset", "Activity", "Library", "Method_ML", "Science",
+    "Method", "Metric", "Model", "Object", "Person", "Subject", "Corpus",
+    "Task", "Value", "Date", "Lang", "Data",
+), key=len, reverse=True))
+
+PREDICATE_MAP = {
+    "IsAlternativeNameFor": "isAlternativeNameFor",
+    "is_applied_to": "isAppliedTo",
+}
 
 
-def extract_class_from_label(label: str) -> str:
-    """B-Method_solves_Task -> Method, B-Science -> Science."""
-    if not label.startswith("B-") and not label.startswith("I-"):
+def parse_relation_name(name: str) -> tuple[str, str, str] | None:
+    """Class_predicate_Class → (class1, predicate, class2).
+
+    Предикат может содержать '_', например Method_is_applied_to_Object.
+    """
+    class1 = next((c for c in RELATION_CLASSES if name.startswith(c + "_")), None)
+    if not class1:
         return None
-    part = label[2:].strip()
-    if "_" in part:
-        part = part.split("_")[0]
-    return CLASS_MAP.get(part, part)
+    rest = name[len(class1) + 1:]
+    class2 = next((c for c in RELATION_CLASSES if rest.endswith("_" + c)), None)
+    if not class2:
+        return None
+    predicate = rest[: -(len(class2) + 1)]
+    if not predicate:
+        return None
+    return class1, predicate, class2
+
+
+def normalize_predicate(predicate: str) -> str:
+    return PREDICATE_MAP.get(predicate, predicate)
+
+
+def extract_class_from_label(label: str) -> str | None:
+    """Класс сущности или None, если метка — маркер связи на глаголе.
+
+    B-Science и B-App_system — сущности. B-Method_solves_Task на токене
+    «завязана» — не сущность: такие токены не входят в нумерацию # relations.
+    """
+    if not label.startswith(("B-", "I-")):
+        return None
+    body = label[2:].strip()
+    if not body or parse_relation_name(body):
+        return None
+    return CLASS_MAP.get(body, body)
 
 
 def find_token_spans(text: str, tokens: list[str]) -> list[tuple[int, int]]:
@@ -134,11 +171,10 @@ def parse_entity_file(path: Path) -> list[dict]:
                     idx1, idx2 = int(idx1_s), int(idx2_s)
                 except ValueError:
                     continue
-                parts_rel = rel_id.split("_")
-                if len(parts_rel) < 3:
+                parsed = parse_relation_name(rel_id)
+                if not parsed:
                     continue
-                class1, predicate = parts_rel[0], parts_rel[1]
-                class2 = "_".join(parts_rel[2:])
+                class1, predicate, class2 = parsed
                 predicate = normalize_predicate(predicate)
                 class1 = CLASS_MAP.get(class1, class1)
                 class2 = CLASS_MAP.get(class2, class2)
