@@ -32,7 +32,7 @@ from semantics_analysis.entities import read_sentences, Sentence
 from semantics_analysis.reference_resolution.llm_reference_resolver import LLMReferenceResolver
 from semantics_analysis.relation_extraction.llm_relation_extractor import LLMRelationExtractor
 
-from scripts.evaluate_on_dataset_kristina import run_evaluation
+from scripts.evaluate_on_dataset_kristina import make_run_progress, run_evaluation
 
 DEFAULT_SEMESTER2 = (
     PROJECT_ROOT / "benchmarks" / "semester2_multiagent_500sent.json"
@@ -239,13 +239,18 @@ def main():
         for r in s.relations
     )
 
-    ref_resolver = LLMReferenceResolver(progress=None, model=config.llm)
-    multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
-    conflict_resolver = _make_conflict_resolver(config, multiagent_extractor)
-    result_new, triples_new, pre_conflict_result = run_multiagent(
-        sentences, multiagent_extractor, ref_resolver, progress=None, limit=limit,
-        conflict_resolver=conflict_resolver,
-    )
+    with make_run_progress() as progress:
+        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
+        multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
+        conflict_resolver = _make_conflict_resolver(config, multiagent_extractor)
+        result_new, triples_new, pre_conflict_result = run_multiagent(
+            sentences,
+            multiagent_extractor,
+            ref_resolver,
+            progress=progress,
+            limit=limit,
+            conflict_resolver=conflict_resolver,
+        )
 
     new_macro_f1 = _macro_f1(result_new["macro"]["precision"], result_new["macro"]["recall"])
     old_macro = semester2["macro"]
