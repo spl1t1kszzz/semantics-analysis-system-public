@@ -1,0 +1,202 @@
+{
+  "sentences": [
+    {
+      "id": 228,
+      "text": "За более подробной информацией про методы сглаживания N-грамм стоит обратиться к известной книге Кристофера Маннинга “Foundations of Statistical Natural Language Processing”.",
+      "terms": [
+        {
+          "class": "Method",
+          "value": "сглаживания N-грамм",
+          "start_pos": 42
+        },
+        {
+          "class": "Person",
+          "value": "Кристофера Маннинга",
+          "start_pos": 97
+        },
+        {
+          "class": "InfoResource",
+          "value": "Foundations of Statistical Natural Language Processing",
+          "start_pos": 118
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "сглаживания N-грамм",
+            "start_pos": 42
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Person",
+            "value": "Кристофера Маннинга",
+            "start_pos": 97
+          }
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "text": "Хочу заметить, что 5-граммы слов я назвал не просто так: именно их (со сглаживанием, конечно) Google демонстрирует в статье “One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling” — и показывает результаты, весьма сопоставимые с результатами у рекуррентных нейронных сетей — о которых, собственно, и пойдет далее речь.",
+      "terms": [
+        {
+          "class": "Organization",
+          "value": "Google",
+          "start_pos": 94
+        },
+        {
+          "class": "InfoResource",
+          "value": "“One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling”",
+          "start_pos": 124
+        },
+        {
+          "class": "Method",
+          "value": "рекуррентных нейронных сетей",
+          "start_pos": 273
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Method",
+            "value": "рекуррентных нейронных сетей",
+            "start_pos": 273
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 94
+          }
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "text": "Данные предоставлены Microsoft, скачать их можно в официальной группе в LinkedIn.",
+      "terms": [
+        {
+          "class": "Organization",
+          "value": "Microsoft",
+          "start_pos": 21
+        },
+        {
+          "class": "Application",
+          "value": "LinkedIn",
+          "start_pos": 72
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "LinkedIn",
+            "start_pos": 72
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Microsoft",
+            "start_pos": 21
+          }
+        }
+      ]
+    },
+    {
+      "id": 333,
+      "text": "По данным Google Books Ngram Viewer — поискового онлайн-сервиса Google, который строит графики частоты упоминания языковых единиц на основе огромного количества печатных источников, популярность и интерес к NLP стремительно растет последние 20 лет.",
+      "terms": [
+        {
+          "class": "Application",
+          "value": "Google Books Ngram Viewer",
+          "start_pos": 10
+        },
+        {
+          "class": "Organization",
+          "value": "Google",
+          "start_pos": 64
+        },
+        {
+          "class": "Science",
+          "value": "NLP",
+          "start_pos": 207
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Books Ngram Viewer",
+            "start_pos": 10
+          },
+          "predicate": "isUsedIn",
+          "term2": {
+            "class": "Science",
+            "value": "NLP",
+            "start_pos": 207
+          }
+        },
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Google Books Ngram Viewer",
+            "start_pos": 10
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "Google",
+            "start_pos": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": 403,
+      "text": "Система может быть подключена в виде расширения для сред разработки: Visual Studio Code, Visual Studio, Neovim, набора IDE от JetBrains.",
+      "terms": [
+        {
+          "class": "Application",
+          "value": "Visual Studio Code",
+          "start_pos": 69
+        },
+        {
+          "class": "Application",
+          "value": "Visual Studio",
+          "start_pos": 89
+        },
+        {
+          "class": "Application",
+          "value": "Neovim",
+          "start_pos": 104
+        },
+        {
+          "class": "Application",
+          "value": "IDE",
+          "start_pos": 119
+        },
+        {
+          "class": "Organization",
+          "value": "JetBrains",
+          "start_pos": 126
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Application",
+            "value": "Visual Studio Code",
+            "start_pos": 69
+          },
+          "predicate": "hasAuthor",
+          "term2": {
+            "class": "Organization",
+            "value": "JetBrains",
+            "start_pos": 126
+          }
+        }
+      ]
+    }
+  ]
+}

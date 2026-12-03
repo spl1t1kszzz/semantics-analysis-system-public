@@ -193,12 +193,13 @@ def run_evaluation(
             set_stage(idx, "ошибка извлечения связей", done=idx + 1)
             continue
 
-        if conflict_resolver and len(predicted_relations) > 0:
+        if conflict_resolver:
             if pre_conflict_scores is not None:
                 update_scores(sent, predicted_relations, expected_relations, set(), pre_conflict_scores)
-            set_stage(idx, "разрешение конфликтов")
-            resolved, _, _ = conflict_resolver.resolve_all(sent.text, list(predicted_relations))
-            predicted_relations = set(resolved)
+            if predicted_relations:
+                set_stage(idx, "разрешение конфликтов")
+                resolved, _, _ = conflict_resolver.resolve_all(sent.text, list(predicted_relations))
+                predicted_relations = set(resolved)
 
         if collect_triples:
             for rel in predicted_relations:
@@ -247,7 +248,10 @@ def main():
 
     with make_run_progress() as progress:
         ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
-        relation_extractor = LLMRelationExtractor(model=config.llm)
+        relation_extractor = LLMRelationExtractor(
+            model=config.llm,
+            use_multi_probe=use_multi_agent,
+        )
         conflict_resolver = None
         if use_multi_agent:
             from semantics_analysis.multi_agent.conflict_resolution import RelationConflictResolver

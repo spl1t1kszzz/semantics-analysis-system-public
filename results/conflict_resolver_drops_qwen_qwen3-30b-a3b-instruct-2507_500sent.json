@@ -1,0 +1,205 @@
+{
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "num_sentences": 500,
+  "gold_lost_count": 28,
+  "removed_other_count": 0,
+  "sentences_with_gold_loss": 21,
+  "gold_lost": [
+    {
+      "rel_id": "Application_isUsedForSolving_Task",
+      "relation": "(Снокрелем) isUsedForSolving (information extraction)",
+      "reason": "no_predictions",
+      "sentence_idx": 25,
+      "text": "Для наглядности оставляю здесь иллюстрацию с последовательностью работы со Снокрелем для задачи information extraction из оригинальной статьи."
+    },
+    {
+      "rel_id": "Method_solves_Task",
+      "relation": "(Сигмоидная функция активации) solves (регрессии)",
+      "reason": "no_predictions",
+      "sentence_idx": 43,
+      "text": "Сигмоидная функция активации обычно не очень хорошо подходит для задачи регрессии."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(MAE) hasValue (0.11)",
+      "reason": "no_predictions",
+      "sentence_idx": 45,
+      "text": "Вычислив MAE отдельно для характеристики личности и отдельно для потребительских предпочтений получили значения 0.11 и 0.148 соответственно, т. е. потребительские предпочтения сильно портят общую картину."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(MAE) hasValue (0.148)",
+      "reason": "no_predictions",
+      "sentence_idx": 45,
+      "text": "Вычислив MAE отдельно для характеристики личности и отдельно для потребительских предпочтений получили значения 0.11 и 0.148 соответственно, т. е. потребительские предпочтения сильно портят общую картину."
+    },
+    {
+      "rel_id": "Method_solves_Task",
+      "relation": "(NLU-технологий) solves (синтеза и распознавания речи)",
+      "reason": "no_predictions",
+      "sentence_idx": 61,
+      "text": "Именно эти технологии, вместе с заметным продвижением в области технологий синтеза и распознавания речи, а также распространением мессенджеров и вебчатов – обусловили стремительный рост количества внедрений NLU-технологий в 2015-2018-м годах."
+    },
+    {
+      "rel_id": "Date_isDateOf_Method",
+      "relation": "(2015-2018-м) isDateOf (NLU-технологий)",
+      "reason": "no_predictions",
+      "sentence_idx": 61,
+      "text": "Именно эти технологии, вместе с заметным продвижением в области технологий синтеза и распознавания речи, а также распространением мессенджеров и вебчатов – обусловили стремительный рост количества внедрений NLU-технологий в 2015-2018-м годах."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(точностью) hasValue (89%)",
+      "reason": "no_predictions",
+      "sentence_idx": 130,
+      "text": "Конкретно в нашем случае нам удалось создать модель сентиментного анализа, которая с 89% точностью определяет эмоциональный окрас обращения и слова, которые оказывают на это наибольшее влияние."
+    },
+    {
+      "rel_id": "Task_isSolvedIn_Science",
+      "relation": "(сдвига данных) isSolvedIn (ML)",
+      "reason": "no_predictions",
+      "sentence_idx": 131,
+      "text": "Яндекс открывает датасеты Беспилотных автомобилей, Погоды и Переводчика, чтобы помочь решить проблему сдвига данных в ML"
+    },
+    {
+      "rel_id": "Method_isAppliedTo_Object",
+      "relation": "(t-SNE) isAppliedTo (кластеров)",
+      "reason": "no_predictions",
+      "sentence_idx": 153,
+      "text": "Визуализация кластеров похожих слов с использование t-SNE."
+    },
+    {
+      "rel_id": "Metric_isUsedFor_Model",
+      "relation": "(BLEU) isUsedFor (M2M-100)",
+      "reason": "no_predictions",
+      "sentence_idx": 172,
+      "text": "Согласно метрикам BLEU, M2M-100 на 10 баллов опережает предшественника, где английский язык был промежуточным."
+    },
+    {
+      "rel_id": "Method_hasAuthor_Person",
+      "relation": "(сглаживания N-грамм) hasAuthor (Кристофера Маннинга)",
+      "reason": "no_predictions",
+      "sentence_idx": 227,
+      "text": "За более подробной информацией про методы сглаживания N-грамм стоит обратиться к известной книге Кристофера Маннинга “Foundations of Statistical Natural Language Processing”."
+    },
+    {
+      "rel_id": "Method_hasAuthor_Organization",
+      "relation": "(рекуррентных нейронных сетей) hasAuthor (Google)",
+      "reason": "no_predictions",
+      "sentence_idx": 228,
+      "text": "Хочу заметить, что 5-граммы слов я назвал не просто так: именно их (со сглаживанием, конечно) Google демонстрирует в статье “One Billion Word Benchmark for Measuring Progress in Statistical Language Modeling” — и показывает результаты, весьма сопоставимые с результатами у рекуррентных нейронных сетей — о которых, собственно, и пойдет далее речь."
+    },
+    {
+      "rel_id": "Application_hasAuthor_Organization",
+      "relation": "(LinkedIn) hasAuthor (Microsoft)",
+      "reason": "no_predictions",
+      "sentence_idx": 244,
+      "text": "Данные предоставлены Microsoft, скачать их можно в официальной группе в LinkedIn."
+    },
+    {
+      "rel_id": "Method_isAppliedTo_Object",
+      "relation": "(sentence embedding) isAppliedTo (n-grams)",
+      "reason": "no_predictions",
+      "sentence_idx": 287,
+      "text": "Среднее количество слов в запросе — четыре, поэтому мы собрали n-grams (словосочетания из 3-5 слов) и решили кластеризовать их разными методами типа тематического моделирования – agglomerative clustering поверх sentence embedding."
+    },
+    {
+      "rel_id": "Method_isAppliedTo_Object",
+      "relation": "(agglomerative clustering) isAppliedTo (n-grams)",
+      "reason": "no_predictions",
+      "sentence_idx": 287,
+      "text": "Среднее количество слов в запросе — четыре, поэтому мы собрали n-grams (словосочетания из 3-5 слов) и решили кластеризовать их разными методами типа тематического моделирования – agglomerative clustering поверх sentence embedding."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(weighted f1 score) hasValue (0.69)",
+      "reason": "no_predictions",
+      "sentence_idx": 290,
+      "text": "Рассчитаем macro f1 score (0.72 + 0.28 + 0.66 + 0.66)/4 ~ 0.6, weighted f1 score (0.720.85+0.280.05+0.660.05+0.660.05) ~ 0.69."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(macro f1 score) hasValue (0.6)",
+      "reason": "no_predictions",
+      "sentence_idx": 290,
+      "text": "Рассчитаем macro f1 score (0.72 + 0.28 + 0.66 + 0.66)/4 ~ 0.6, weighted f1 score (0.720.85+0.280.05+0.660.05+0.660.05) ~ 0.69."
+    },
+    {
+      "rel_id": "Application_isUsedIn_Science",
+      "relation": "(Google Books Ngram Viewer) isUsedIn (NLP)",
+      "reason": "no_predictions",
+      "sentence_idx": 332,
+      "text": "По данным Google Books Ngram Viewer — поискового онлайн-сервиса Google, который строит графики частоты упоминания языковых единиц на основе огромного количества печатных источников, популярность и интерес к NLP стремительно растет последние 20 лет."
+    },
+    {
+      "rel_id": "Application_hasAuthor_Organization",
+      "relation": "(Google Books Ngram Viewer) hasAuthor (Google)",
+      "reason": "no_predictions",
+      "sentence_idx": 332,
+      "text": "По данным Google Books Ngram Viewer — поискового онлайн-сервиса Google, который строит графики частоты упоминания языковых единиц на основе огромного количества печатных источников, популярность и интерес к NLP стремительно растет последние 20 лет."
+    },
+    {
+      "rel_id": "Metric_hasValue_Value",
+      "relation": "(accuracy) hasValue (0,64)",
+      "reason": "no_predictions",
+      "sentence_idx": 377,
+      "text": "На данный момент подход дает прогноз с accuracy 0,64, что выше случайного предсказания."
+    },
+    {
+      "rel_id": "Metric_isAppliedTo_Method",
+      "relation": "(accuracy) isAppliedTo (подход)",
+      "reason": "no_predictions",
+      "sentence_idx": 377,
+      "text": "На данный момент подход дает прогноз с accuracy 0,64, что выше случайного предсказания."
+    },
+    {
+      "rel_id": "Application_hasAuthor_Organization",
+      "relation": "(Visual Studio Code) hasAuthor (JetBrains)",
+      "reason": "no_predictions",
+      "sentence_idx": 402,
+      "text": "Система может быть подключена в виде расширения для сред разработки: Visual Studio Code, Visual Studio, Neovim, набора IDE от JetBrains."
+    },
+    {
+      "rel_id": "Model_isTrainedOn_Dataset",
+      "relation": "(модель) isTrainedOn (California Housing)",
+      "reason": "no_predictions",
+      "sentence_idx": 416,
+      "text": "Проверим этот метод на практике, обучив модель на табличном датасете California Housing, в котором нужно предсказывать цену недвижимости в разных районах Калифорнии, имея 8 исходных признаков."
+    },
+    {
+      "rel_id": "Model_isTrainedOn_Dataset",
+      "relation": "(модель) isTrainedOn (California Housing)",
+      "reason": "no_predictions",
+      "sentence_idx": 417,
+      "text": "Давайте протестируем данную методику, обучив модель на датасете California Housing."
+    },
+    {
+      "rel_id": "Dataset_isTrainedForSolving_Task",
+      "relation": "(Medical Cost Personal Datasets | Kaggle) isTrainedForSolving (оценить точность регрессора)",
+      "reason": "no_predictions",
+      "sentence_idx": 418,
+      "text": "Чтобы оценить точность регрессора, мы будем использовать наборы данных Medical Cost Personal Datasets | Kaggle."
+    },
+    {
+      "rel_id": "Dataset_isTrainedForSolving_Task",
+      "relation": "(IEMOCAP) isTrainedForSolving (распознавания эмоций)",
+      "reason": "no_predictions",
+      "sentence_idx": 429,
+      "text": "Де-факто, в подавляющем большинстве случаев, бенчмарком для новых моделей распознавания эмоций является англоязычный датасет IEMOCAP с игрой профессиональных актёров."
+    },
+    {
+      "rel_id": "Dataset_isTrainedForSolving_Task",
+      "relation": "(Dusha) isTrainedForSolving (распознавания эмоций)",
+      "reason": "no_predictions",
+      "sentence_idx": 432,
+      "text": "Столкнувшись с описанными выше проблемами, мы решили собрать свой датасет для распознавания эмоций и назвали его Dusha, по аналогии с датасетом для распознавания речи — Golos."
+    },
+    {
+      "rel_id": "Dataset_isTrainedForSolving_Task",
+      "relation": "(Golos) isTrainedForSolving (распознавания речи)",
+      "reason": "no_predictions",
+      "sentence_idx": 432,
+      "text": "Столкнувшись с описанными выше проблемами, мы решили собрать свой датасет для распознавания эмоций и назвали его Dusha, по аналогии с датасетом для распознавания речи — Golos."
+    }
+  ]
+}

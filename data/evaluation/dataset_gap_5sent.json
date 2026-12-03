@@ -1,0 +1,187 @@
+{
+  "sentences": [
+    {
+      "id": 417,
+      "text": "Проверим этот метод на практике, обучив модель на табличном датасете California Housing, в котором нужно предсказывать цену недвижимости в разных районах Калифорнии, имея 8 исходных признаков.",
+      "terms": [
+        {
+          "class": "Model",
+          "value": "модель",
+          "start_pos": 40
+        },
+        {
+          "class": "Dataset",
+          "value": "California Housing",
+          "start_pos": 69
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Model",
+            "value": "модель",
+            "start_pos": 40
+          },
+          "predicate": "isTrainedOn",
+          "term2": {
+            "class": "Dataset",
+            "value": "California Housing",
+            "start_pos": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": 418,
+      "text": "Давайте протестируем данную методику, обучив модель на датасете California Housing.",
+      "terms": [
+        {
+          "class": "Model",
+          "value": "модель",
+          "start_pos": 45
+        },
+        {
+          "class": "Dataset",
+          "value": "California Housing",
+          "start_pos": 64
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Model",
+            "value": "модель",
+            "start_pos": 45
+          },
+          "predicate": "isTrainedOn",
+          "term2": {
+            "class": "Dataset",
+            "value": "California Housing",
+            "start_pos": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": 419,
+      "text": "Чтобы оценить точность регрессора, мы будем использовать наборы данных Medical Cost Personal Datasets | Kaggle.",
+      "terms": [
+        {
+          "class": "Task",
+          "value": "оценить точность регрессора",
+          "start_pos": 6
+        },
+        {
+          "class": "Dataset",
+          "value": "Medical Cost Personal Datasets | Kaggle",
+          "start_pos": 71
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Dataset",
+            "value": "Medical Cost Personal Datasets | Kaggle",
+            "start_pos": 71
+          },
+          "predicate": "isTrainedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "оценить точность регрессора",
+            "start_pos": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": 430,
+      "text": "Де-факто, в подавляющем большинстве случаев, бенчмарком для новых моделей распознавания эмоций является англоязычный датасет IEMOCAP с игрой профессиональных актёров.",
+      "terms": [
+        {
+          "class": "Task",
+          "value": "распознавания эмоций",
+          "start_pos": 74
+        },
+        {
+          "class": "Lang",
+          "value": "англоязычный",
+          "start_pos": 104
+        },
+        {
+          "class": "Dataset",
+          "value": "IEMOCAP",
+          "start_pos": 125
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Dataset",
+            "value": "IEMOCAP",
+            "start_pos": 125
+          },
+          "predicate": "isTrainedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "распознавания эмоций",
+            "start_pos": 74
+          }
+        }
+      ]
+    },
+    {
+      "id": 433,
+      "text": "Столкнувшись с описанными выше проблемами, мы решили собрать свой датасет для распознавания эмоций и назвали его Dusha, по аналогии с датасетом для распознавания речи — Golos.",
+      "terms": [
+        {
+          "class": "Task",
+          "value": "распознавания эмоций",
+          "start_pos": 78
+        },
+        {
+          "class": "Dataset",
+          "value": "Dusha",
+          "start_pos": 113
+        },
+        {
+          "class": "Task",
+          "value": "распознавания речи",
+          "start_pos": 148
+        },
+        {
+          "class": "Dataset",
+          "value": "Golos",
+          "start_pos": 169
+        }
+      ],
+      "relations": [
+        {
+          "term1": {
+            "class": "Dataset",
+            "value": "Dusha",
+            "start_pos": 113
+          },
+          "predicate": "isTrainedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "распознавания эмоций",
+            "start_pos": 78
+          }
+        },
+        {
+          "term1": {
+            "class": "Dataset",
+            "value": "Golos",
+            "start_pos": 169
+          },
+          "predicate": "isTrainedForSolving",
+          "term2": {
+            "class": "Task",
+            "value": "распознавания речи",
+            "start_pos": 148
+          }
+        }
+      ]
+    }
+  ]
+}

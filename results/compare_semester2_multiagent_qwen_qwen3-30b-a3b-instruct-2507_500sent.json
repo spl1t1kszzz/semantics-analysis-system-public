@@ -21,192 +21,42 @@
   },
   "new": {
     "micro": {
-      "tp": 280,
-      "fp": 78,
-      "fn": 70,
-      "precision": 0.7821,
-      "recall": 0.8,
-      "f1": 0.7909
+      "tp": 334,
+      "fp": 97,
+      "fn": 16,
+      "precision": 0.7749,
+      "recall": 0.9543,
+      "f1": 0.8553
     },
     "macro": {
-      "precision": 0.7365,
-      "recall": 0.7413,
-      "f1": 0.7389
+      "precision": 0.7955,
+      "recall": 0.9452,
+      "f1": 0.8639
     },
     "by_relation": {
-      "Method_isAppliedTo_Object": {
-        "precision": 0.8,
-        "recall": 0.75,
-        "f1": 0.7742,
-        "support": 16
-      },
-      "Application_isAppliedTo_Object": {
-        "precision": 0.8,
-        "recall": 1.0,
-        "f1": 0.8889,
-        "support": 12
-      },
-      "Application_hasAuthor_Organization": {
-        "precision": 0.6857,
-        "recall": 0.8889,
-        "f1": 0.7742,
-        "support": 27
-      },
-      "Task_isSolvedIn_Science": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 6
-      },
-      "Metric_hasValue_Value": {
-        "precision": 0.9333,
-        "recall": 0.7778,
-        "f1": 0.8485,
-        "support": 36
-      },
-      "Model_isTrainedOn_Dataset": {
-        "precision": 1.0,
-        "recall": 0.3333,
-        "f1": 0.5,
-        "support": 3
-      },
-      "Model_hasAuthor_Organization": {
-        "precision": 0.7778,
-        "recall": 0.875,
-        "f1": 0.8235,
-        "support": 8
-      },
-      "Method_isUsedIn_Science": {
-        "precision": 0.625,
-        "recall": 0.8333,
-        "f1": 0.7143,
-        "support": 6
-      },
-      "Method_hasAuthor_Organization": {
-        "precision": 0.75,
-        "recall": 0.6667,
-        "f1": 0.7059,
-        "support": 9
-      },
-      "Organization_isAlternativeNameFor_Organization": {
-        "precision": 0.5,
-        "recall": 1.0,
-        "f1": 0.6667,
-        "support": 1
-      },
-      "Model_isUsedForSolving_Task": {
-        "precision": 1.0,
-        "recall": 0.6923,
-        "f1": 0.8182,
-        "support": 13
-      },
-      "Object_isUsedInSolving_Task": {
-        "precision": 0.7826,
-        "recall": 0.8571,
-        "f1": 0.8182,
-        "support": 21
-      },
-      "Method_isUsedIn_Application": {
-        "precision": 0.3333,
-        "recall": 0.6667,
-        "f1": 0.4444,
-        "support": 3
-      },
-      "Application_isAlternativeNameFor_Application": {
-        "precision": 0.5333,
-        "recall": 1.0,
-        "f1": 0.6957,
-        "support": 8
-      },
-      "Date_isDateOf_Model": {
+      "Model_Language_Lang": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 5
+        "support": 1
       },
-      "Date_isDateOf_Application": {
-        "precision": 0.7778,
-        "recall": 1.0,
-        "f1": 0.875,
-        "support": 7
-      },
-      "Application_isUsedIn_Science": {
-        "precision": 1.0,
-        "recall": 0.5714,
-        "f1": 0.7273,
-        "support": 7
-      },
-      "Method_isAlternativeNameFor_Method": {
-        "precision": 0.6538,
-        "recall": 1.0,
-        "f1": 0.7907,
-        "support": 17
-      },
-      "Application_hasAuthor_Person": {
+      "Method_isUsedIn_Science": {
         "precision": 0.6667,
         "recall": 1.0,
         "f1": 0.8,
-        "support": 8
+        "support": 6
       },
-      "Metric_isUsedIn_Task": {
-        "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6667,
-        "support": 4
-      },
-      "Method_solves_Task": {
-        "precision": 0.8696,
-        "recall": 0.7692,
-        "f1": 0.8163,
-        "support": 26
-      },
-      "Metric_isUsedFor_Model": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 10
-      },
-      "Task_isAlternativeNameFor_Task": {
-        "precision": 0.75,
+      "Activity_hasAuthor_Organization": {
+        "precision": 0.7143,
         "recall": 1.0,
-        "f1": 0.8571,
-        "support": 9
+        "f1": 0.8333,
+        "support": 5
       },
       "Date_isDateOf_Method": {
         "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571,
+        "recall": 0.625,
+        "f1": 0.7692,
         "support": 8
-      },
-      "Method_hasAuthor_Person": {
-        "precision": 1.0,
-        "recall": 0.3333,
-        "f1": 0.5,
-        "support": 3
-      },
-      "Metric_isAlternativeNameFor_Metric": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 10
-      },
-      "Model_isUsedIn_Application": {
-        "precision": 0.9091,
-        "recall": 0.9091,
-        "f1": 0.9091,
-        "support": 11
-      },
-      "Science_isAlternativeNameFor_Science": {
-        "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 5
-      },
-      "Dataset_isTrainedForSolving_Task": {
-        "precision": 0.75,
-        "recall": 0.4286,
-        "f1": 0.5455,
-        "support": 7
       },
       "Model_hasAuthor_Person": {
         "precision": 1.0,
@@ -214,36 +64,186 @@
         "f1": 1.0,
         "support": 4
       },
-      "Application_isUsedForSolving_Task": {
-        "precision": 0.7632,
-        "recall": 0.9355,
-        "f1": 0.8406,
-        "support": 31
+      "Task_isAlternativeNameFor_Task": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 9
       },
-      "Model_Language_Lang": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 1
+      "Metric_isUsedIn_Task": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
       },
-      "Metric_isAppliedTo_Method": {
-        "precision": 0.6667,
+      "Object_isUsedInSolving_Task": {
+        "precision": 0.7917,
+        "recall": 0.9048,
+        "f1": 0.8444,
+        "support": 21
+      },
+      "Method_isUsedIn_Application": {
+        "precision": 0.2857,
         "recall": 0.6667,
-        "f1": 0.6667,
+        "f1": 0.4,
         "support": 3
       },
-      "Activity_hasAuthor_Organization": {
-        "precision": 0.7143,
+      "Science_isAlternativeNameFor_Science": {
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.8333,
+        "f1": 1.0,
         "support": 5
+      },
+      "Organization_isAlternativeNameFor_Organization": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 1
+      },
+      "Model_hasAuthor_Organization": {
+        "precision": 0.5333,
+        "recall": 1.0,
+        "f1": 0.6957,
+        "support": 8
+      },
+      "Dataset_isTrainedForSolving_Task": {
+        "precision": 0.7778,
+        "recall": 1.0,
+        "f1": 0.875,
+        "support": 7
+      },
+      "Application_isAppliedTo_Object": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 12
+      },
+      "Date_isDateOf_Model": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "Method_solves_Task": {
+        "precision": 0.8846,
+        "recall": 0.8846,
+        "f1": 0.8846,
+        "support": 26
+      },
+      "Method_isAppliedTo_Object": {
+        "precision": 0.7895,
+        "recall": 0.9375,
+        "f1": 0.8571,
+        "support": 16
+      },
+      "Metric_isAppliedTo_Method": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 3
+      },
+      "Method_isAlternativeNameFor_Method": {
+        "precision": 0.7083,
+        "recall": 1.0,
+        "f1": 0.8293,
+        "support": 17
+      },
+      "Task_isSolvedIn_Science": {
+        "precision": 0.5,
+        "recall": 0.8333,
+        "f1": 0.625,
+        "support": 6
+      },
+      "Application_isUsedForSolving_Task": {
+        "precision": 0.7381,
+        "recall": 1.0,
+        "f1": 0.8493,
+        "support": 31
+      },
+      "Metric_isUsedFor_Model": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 10
+      },
+      "Application_isAlternativeNameFor_Application": {
+        "precision": 0.5333,
+        "recall": 1.0,
+        "f1": 0.6957,
+        "support": 8
+      },
+      "Application_hasAuthor_Person": {
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 8
+      },
+      "Date_isDateOf_Application": {
+        "precision": 0.7778,
+        "recall": 1.0,
+        "f1": 0.875,
+        "support": 7
+      },
+      "Model_isUsedForSolving_Task": {
+        "precision": 0.9286,
+        "recall": 1.0,
+        "f1": 0.963,
+        "support": 13
+      },
+      "Application_isUsedIn_Science": {
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "f1": 0.8571,
+        "support": 7
+      },
+      "Model_isTrainedOn_Dataset": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "Method_hasAuthor_Person": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "support": 3
+      },
+      "Metric_hasValue_Value": {
+        "precision": 0.9722,
+        "recall": 0.9722,
+        "f1": 0.9722,
+        "support": 36
+      },
+      "Model_isUsedIn_Application": {
+        "precision": 0.7333,
+        "recall": 1.0,
+        "f1": 0.8462,
+        "support": 11
+      },
+      "Metric_isAlternativeNameFor_Metric": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 10
+      },
+      "Method_hasAuthor_Organization": {
+        "precision": 0.7273,
+        "recall": 0.8889,
+        "f1": 0.8,
+        "support": 9
+      },
+      "Application_hasAuthor_Organization": {
+        "precision": 0.7105,
+        "recall": 1.0,
+        "f1": 0.8308,
+        "support": 27
       }
     }
   },
   "diff": {
-    "macro_precision": 0.0327,
-    "macro_recall": -0.144,
-    "macro_f1": -0.0453
+    "macro_precision": 0.0917,
+    "macro_recall": 0.0599,
+    "macro_f1": 0.0797
   },
   "graph_triples": {
     "semester2": {
@@ -252,33 +252,33 @@
       "f1": 0.5949
     },
     "new": {
-      "precision": 0.6387,
-      "recall": 0.6314,
-      "f1": 0.6351
+      "precision": 0.6311,
+      "recall": 0.7771,
+      "f1": 0.6965
     },
     "diff": {
-      "precision": 0.1271,
-      "recall": -0.0792,
-      "f1": 0.0402
+      "precision": 0.1195,
+      "recall": 0.0665,
+      "f1": 0.1016
     },
     "semester2_predicted": 432,
     "semester2_gold": 311,
-    "new_predicted": 346,
+    "new_predicted": 431,
     "new_gold": 350
   },
   "pre_conflict": {
     "micro": {
-      "tp": 280,
-      "fp": 78,
-      "fn": 39,
-      "precision": 0.7821,
-      "recall": 0.8777,
-      "f1": 0.8271
+      "tp": 334,
+      "fp": 97,
+      "fn": 16,
+      "precision": 0.7749,
+      "recall": 0.9543,
+      "f1": 0.8553
     },
     "macro": {
-      "precision": 0.7365,
-      "recall": 0.8234,
-      "f1": 0.7775
+      "precision": 0.7955,
+      "recall": 0.9452,
+      "f1": 0.8639
     }
   },
   "meta": {

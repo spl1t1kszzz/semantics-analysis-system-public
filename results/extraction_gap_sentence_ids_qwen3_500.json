@@ -1,0 +1,17 @@
+{
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "source": "conflict_resolver_drops_qwen_qwen3-30b-a3b-instruct-2507_500sent.json",
+  "reason": "no_predictions",
+  "count_sentences": 21,
+  "count_gold_relations_missed": 28,
+  "sentence_indices_0based": [
+    25, 43, 45, 61, 130, 131, 153, 172, 227, 228, 244, 287, 290, 332, 377, 402, 416, 417, 418, 429, 432
+  ],
+  "groups": {
+    "hasValue": [45, 130, 290, 377],
+    "hasAuthor": [227, 228, 244, 332, 402],
+    "dataset_trained": [416, 417, 418, 429, 432],
+    "isAppliedTo": [153, 287],
+    "other": [25, 43, 61, 131, 172]
+  }
+}

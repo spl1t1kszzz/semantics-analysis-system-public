@@ -8,7 +8,11 @@ from semantics_analysis.ontology_utils import relations_metadata_by_class_pair
 ru_by_en_predicate = {
     'isExampleOf': 'является примером',
     'isPartOf': 'является частью',
-    'isModificationOf': 'является модификацией'
+    'isModificationOf': 'является модификацией',
+    'hasValue': 'имеет значение',
+    'hasAuthor': 'создан',
+    'isTrainedOn': 'обучен на',
+    'isTrainedForSolving': 'используется для решения',
 }
 
 
@@ -48,8 +52,12 @@ class VerificationAgent:
 
         response = self.llm_agent(
             prompt,
-            max_new_tokens=8,
-            stop_sequences=['.', '\n']
+            max_new_tokens=48,
+            stop_sequences=[]
         )
-
-        return re.search(r'(?<![а-яёa-z])да(?![а-яёa-z])', response.lower()) is not None
+        response_lower = response.lower()
+        if re.search(r'ответ\s*:\s*нет', response_lower):
+            return False
+        if re.search(r'ответ\s*:\s*да', response_lower):
+            return True
+        return re.search(r'(?<![а-яёa-z])да(?![а-яёa-z])', response_lower) is not None
