@@ -23,25 +23,26 @@ from semantics_analysis.relation_extraction.llm_relation_extractor import LLMRel
 from semantics_analysis.term_extraction.dict_term_mention_extractor import DictTermExtractor
 from semantics_analysis.term_extraction.hybrid_term_mention_extractor import CombinedTermExtractor
 from semantics_analysis.term_extraction.llm_term_verifier import LLMTermVerifier
-from semantics_analysis.term_extraction.term_mention_extractor import TermMentionExtractor
 from semantics_analysis.term_extraction.roberta_classified_term_mention_extractor import RobertaTermExtractor
 from semantics_analysis.term_normalization.llm_term_normalizer import LLMTermNormalizer
 from semantics_analysis.term_post_processing.computer_science_term_post_processor import ResolveLibraries
 from semantics_analysis.term_post_processing.merge_close_term_post_processor import MergeCloseTerms
 
 
-def build_term_extractor(config: Config) -> TermMentionExtractor:
+def build_term_extractor(config: Config):
+    extractors = []
     if config.use_dict:
-        dictionary = DictTermExtractor('metadata/terms_by_class.json')
-
-    roberta = RobertaTermExtractor(
-        config.device,
-        term_threshold=config.term_threshold,
-        class_threshold=config.class_threshold,
+        extractors.append(DictTermExtractor('metadata/terms_by_class.json'))
+    extractors.append(
+        RobertaTermExtractor(
+            config.device,
+            term_threshold=config.term_threshold,
+            class_threshold=config.class_threshold,
+        )
     )
-    if config.use_dict:
-        return CombinedTermExtractor(dictionary, roberta)
-    return roberta
+    if len(extractors) == 1:
+        return extractors[0]
+    return CombinedTermExtractor(*extractors)
 
 
 def build_pipeline(config: Config, progress: Progress) -> SequencePipeline:
@@ -65,6 +66,7 @@ def build_pipeline(config: Config, progress: Progress) -> SequencePipeline:
         log_prompts=config.log_prompts,
         log_llm_responses=config.log_llm_responses,
         max_term_distance=config.max_term_distance,
+        use_multi_probe=config.use_multi_agent,
     )
 
     stages = [

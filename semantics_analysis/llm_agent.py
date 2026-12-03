@@ -13,7 +13,6 @@ except ImportError:
 MAX_RETRIES = 5
 RETRY_DELAY_SECONDS = 2
 
-
 def _get_openai_client():
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     base_url = os.environ.get("OPENAI_API_BASE", "").strip() or None
@@ -28,26 +27,61 @@ def _get_openai_client():
     return OpenAI(**kwargs)
 
 
+def _get_anthropic_client():
+    try:
+        import anthropic
+    except ImportError as error:
+        raise RuntimeError("Для Claude установите пакет anthropic.") from error
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError(
+            "Задайте ANTHROPIC_API_KEY в файле .env или переменных окружения."
+        )
+    return anthropic.Anthropic(api_key=api_key)
+
+
 class LLMAgent:
     def __init__(
             self,
             model: str = 'gpt-4o-mini',
     ):
         self.model = model
-        self.llm = _get_openai_client()
+        self._use_anthropic = model.startswith('claude-')
+        if self._use_anthropic:
+            self.llm = _get_anthropic_client()
+        else:
+            self.llm = _get_openai_client()
 
     def __call__(self, prompt: str, stop_sequences: List[str], max_new_tokens: int) -> str:
         for attempt in range(MAX_RETRIES):
             try:
-                messages = [{"role": "user", "content": prompt}]
-                return self.llm.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    n=1,
-                    max_completion_tokens=max_new_tokens,
-                ).choices[0].message.content.strip()
+                if self._use_anthropic:
+                    return self._call_anthropic(prompt, stop_sequences, max_new_tokens)
+                return self._call_openai(prompt, max_new_tokens)
             except Exception as e:
                 print(e)
                 if attempt >= MAX_RETRIES - 1:
                     raise
                 time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+
+    def _call_openai(self, prompt: str, max_new_tokens: int) -> str:
+        messages = [{"role": "user", "content": prompt}]
+        return self.llm.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            n=1,
+            temperature=0,
+            max_completion_tokens=max_new_tokens,
+        ).choices[0].message.content.strip()
+
+    def _call_anthropic(self, prompt: str, stop_sequences: List[str], max_new_tokens: int) -> str:
+        kwargs = {
+            "model": self.model,
+            "max_tokens": max_new_tokens,
+            "temperature": 0,
+            "messages": [{"role": "user", "content": prompt}],
+        }
+        if stop_sequences:
+            kwargs["stop_sequences"] = stop_sequences
+        result = self.llm.messages.create(**kwargs)
+        return result.content[0].text.strip()
