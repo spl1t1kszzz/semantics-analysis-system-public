@@ -1,0 +1,24 @@
+# Эталонный baseline-пайплайн (см. benchmarks/frozen_baseline_qwen2.5_7b_100sent.md)
+# Стандартное извлечение отношений: detect_predicates + verify_relation, без multi-probe и без conflict resolver.
+
+app-config:
+  use-dict: true
+  device: 'cpu'
+  term-threshold: 0.2
+  class-threshold: 0.5
+
+  llm: 'qwen2.5:7b'
+  max-term-distance: 300
+
+  use-multi-agent: false
+  use-conflict-dialogue: false
+  use-reverify-after-resolve: false
+
+  display-graph: true
+  show-term-predictions: false
+  show-class-predictions: false
+  show-explanation: false
+  split-on-sentences: false
+
+  log-prompts: false
+  log-llm-responses: false

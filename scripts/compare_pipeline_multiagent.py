@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
 """
-Сравнение пайплайна без мультиагентного шага и с ним (с разрешением конфликтов).
+Оценка мультиагентного пайплайна и сравнение с зафиксированным baseline.
 
-Запускает оценку дважды на одном датасете:
-  1) Базовый пайплайн: извлечение отношений без разрешения конфликтов.
-  2) С мультиагентным шагом: после извлечения отношений вызывается агент разрешения конфликтов.
+По умолчанию: один прогон multi-agent, baseline берётся из
+benchmarks/frozen_baseline_qwen2.5_7b_100sent.json (не пересчитывается).
 
 Использование (из корня проекта):
   poetry run python scripts/compare_pipeline_multiagent.py [sentences.json] [--limit N]
 
-Результаты: results/compare_baseline_vs_multiagent.json и results/compare_baseline_vs_multiagent.md
+  --run-both     пересчитать baseline и multi-agent (два прогона, как раньше)
+  --frozen PATH  другой frozen baseline JSON (должен содержать ключ "baseline")
+
+Результаты: results/compare_vs_frozen_baseline_{model}_{N}sent.json|.md
 """
 
 import json
+import os
 import sys
+from collections import Counter
 from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict, Any, Tuple
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
-import os
 os.chdir(PROJECT_ROOT)
 
 from rich.progress import Progress
@@ -31,8 +34,30 @@ from semantics_analysis.relation_extraction.llm_relation_extractor import LLMRel
 
 from scripts.evaluate_on_dataset_kristina import run_evaluation
 
+DEFAULT_FROZEN_BASELINE = (
+    PROJECT_ROOT / "benchmarks" / "frozen_baseline_qwen2.5_7b_100sent.json"
+)
 
-def run_multiagent_only(
+
+def load_frozen_baseline(path: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """Возвращает (result_baseline, frozen_extras) — extras: graph_triples baseline, meta."""
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Frozen baseline не найден: {path}\n"
+            "Ожидается benchmarks/frozen_baseline_qwen2.5_7b_100sent.json"
+        )
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if "baseline" not in data:
+        raise ValueError(f'В {path} нет ключа "baseline"')
+    extras = {
+        "graph_triples": data.get("graph_triples"),
+        "meta": data.get("meta", {}),
+    }
+    return data["baseline"], extras
+
+
+def run_multiagent(
     sentences: List[Sentence],
     relation_extractor,
     reference_resolver,
@@ -40,7 +65,6 @@ def run_multiagent_only(
     limit: Optional[int] = None,
     conflict_resolver=None,
 ):
-    """Запуск мультиагентной оценки (multi-probe + опциональное разрешение конфликтов)."""
     return run_evaluation(
         sentences,
         relation_extractor,
@@ -52,7 +76,7 @@ def run_multiagent_only(
     )
 
 
-def run_both(
+def run_both_live(
     sentences: List[Sentence],
     relation_extractor,
     reference_resolver,
@@ -61,12 +85,6 @@ def run_both(
     multiagent_relation_extractor=None,
     conflict_resolver=None,
 ):
-    """Запуск оценки без и с разрешением конфликтов.
-
-    Возвращает (result_baseline, result_multiagent, triples_baseline, triples_multiagent, pre_conflict_result).
-    pre_conflict_result — метрики мультиагентного пайплайна до разрешения конфликтов.
-    """
-    # 1) Без мультиагента (без разрешения конфликтов)
     result_baseline, triples_baseline, _ = run_evaluation(
         sentences,
         relation_extractor,
@@ -76,9 +94,8 @@ def run_both(
         limit=limit,
         collect_triples=True,
     )
-    # 2) С мультиагентом (multi-probe + разрешение конфликтов)
     ma_extractor = multiagent_relation_extractor or relation_extractor
-    result_multiagent, triples_multiagent, pre_conflict_result = run_multiagent_only(
+    result_multiagent, triples_multiagent, pre_conflict_result = run_multiagent(
         sentences, ma_extractor, reference_resolver, progress, limit=limit,
         conflict_resolver=conflict_resolver,
     )
@@ -97,11 +114,11 @@ def build_comparison(
     gold_triples: Optional[set] = None,
     triples_baseline: Optional[set] = None,
     triples_multiagent: Optional[set] = None,
+    frozen_graph_baseline: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Строит сравнение: micro/macro (в т.ч. macro F1), по типам отношений, опционально P/R/F1 по тройкам графа."""
     b_macro = result_baseline["macro"]
     m_macro = result_multiagent["macro"]
-    b_macro_f1 = _macro_f1(b_macro["precision"], b_macro["recall"])
+    b_macro_f1 = b_macro.get("f1") or _macro_f1(b_macro["precision"], b_macro["recall"])
     m_macro_f1 = _macro_f1(m_macro["precision"], m_macro["recall"])
 
     out = {
@@ -124,38 +141,193 @@ def build_comparison(
             "by_relation": result_multiagent["by_relation"],
         },
         "diff": {
-            "micro_precision": round(result_multiagent["micro"]["precision"] - result_baseline["micro"]["precision"], 4),
-            "micro_recall": round(result_multiagent["micro"]["recall"] - result_baseline["micro"]["recall"], 4),
-            "micro_f1": round(result_multiagent["micro"]["f1"] - result_baseline["micro"]["f1"], 4),
+            "micro_precision": round(
+                result_multiagent["micro"]["precision"] - result_baseline["micro"]["precision"], 4
+            ),
+            "micro_recall": round(
+                result_multiagent["micro"]["recall"] - result_baseline["micro"]["recall"], 4
+            ),
+            "micro_f1": round(
+                result_multiagent["micro"]["f1"] - result_baseline["micro"]["f1"], 4
+            ),
             "macro_precision": round(m_macro["precision"] - b_macro["precision"], 4),
             "macro_recall": round(m_macro["recall"] - b_macro["recall"], 4),
             "macro_f1": round(m_macro_f1 - b_macro_f1, 4),
         },
     }
-    if triples_baseline is not None and triples_multiagent is not None and gold_triples is not None:
+
+    if triples_multiagent is not None and gold_triples is not None:
         from scripts.calculate_graph_metrics import compute_graph_metrics
-        metrics_b = compute_graph_metrics(gold_triples, triples_baseline)
         metrics_m = compute_graph_metrics(gold_triples, triples_multiagent)
-        out["graph_triples"] = {
-            "baseline_count": len(triples_baseline),
+        graph_block = {
             "multiagent_count": len(triples_multiagent),
             "gold_count": len(gold_triples),
-            "baseline": {"precision": metrics_b["precision"], "recall": metrics_b["recall"], "f1": metrics_b["f1"]},
-            "multiagent": {"precision": metrics_m["precision"], "recall": metrics_m["recall"], "f1": metrics_m["f1"]},
-            "diff": {
+            "multiagent": {
+                "precision": metrics_m["precision"],
+                "recall": metrics_m["recall"],
+                "f1": metrics_m["f1"],
+            },
+        }
+        if triples_baseline is not None:
+            metrics_b = compute_graph_metrics(gold_triples, triples_baseline)
+            graph_block["baseline_count"] = len(triples_baseline)
+            graph_block["baseline"] = {
+                "precision": metrics_b["precision"],
+                "recall": metrics_b["recall"],
+                "f1": metrics_b["f1"],
+            }
+            graph_block["diff"] = {
                 "precision": round(metrics_m["precision"] - metrics_b["precision"], 4),
                 "recall": round(metrics_m["recall"] - metrics_b["recall"], 4),
                 "f1": round(metrics_m["f1"] - metrics_b["f1"], 4),
-            },
-        }
+            }
+        elif frozen_graph_baseline:
+            gb = frozen_graph_baseline.get("baseline", {})
+            graph_block["baseline_count"] = frozen_graph_baseline.get("baseline_count")
+            graph_block["baseline"] = gb
+            graph_block["diff"] = {
+                "precision": round(metrics_m["precision"] - gb.get("precision", 0), 4),
+                "recall": round(metrics_m["recall"] - gb.get("recall", 0), 4),
+                "f1": round(metrics_m["f1"] - gb.get("f1", 0), 4),
+            }
+        out["graph_triples"] = graph_block
+
     return out
 
 
-def main():
-    sentences_path = PROJECT_ROOT / "tests" / "dataset_kristina_sentences.json"
+def write_comparison_report(
+    comparison: Dict[str, Any],
+    md_path: Path,
+    config_llm: str,
+    num_sentences: int,
+    baseline_label: str = "Базовый (frozen)",
+):
+    b, m, d = comparison["baseline"], comparison["multiagent"], comparison["diff"]
+    meta = comparison.get("meta", {})
+    total_gold = meta.get("total_gold_relations", "—")
+
+    lines = [
+        "# Сравнение: frozen baseline vs мультиагентный (текущий прогон)",
+        "",
+        f"**Baseline:** {baseline_label}  ",
+        f"**Модель прогона:** `{config_llm}` | **Предложений:** {num_sentences} | "
+        f"**Эталонных отношений:** {total_gold}",
+        "",
+        "## 1. Сводка (micro)",
+        "| Метрика | Baseline | Мультиагентный | Δ |",
+        "|---------|----------|----------------|---|",
+        f"| Precision | {b['micro']['precision']:.4f} | {m['micro']['precision']:.4f} | {d['micro_precision']:+.4f} |",
+        f"| Recall | {b['micro']['recall']:.4f} | {m['micro']['recall']:.4f} | {d['micro_recall']:+.4f} |",
+        f"| F1 | {b['micro']['f1']:.4f} | {m['micro']['f1']:.4f} | {d['micro_f1']:+.4f} |",
+        "",
+        f"TP={b['micro']['tp']}/{m['micro']['tp']}, "
+        f"FP={b['micro']['fp']}/{m['micro']['fp']}, "
+        f"FN={b['micro']['fn']}/{m['micro']['fn']} (baseline/multiagent)",
+        "",
+        "## 2. Macro",
+        "| Метрика | Baseline | Мультиагентный | Δ |",
+        "|---------|----------|----------------|---|",
+        f"| Precision | {b['macro']['precision']:.4f} | {m['macro']['precision']:.4f} | {d['macro_precision']:+.4f} |",
+        f"| Recall | {b['macro']['recall']:.4f} | {m['macro']['recall']:.4f} | {d['macro_recall']:+.4f} |",
+        f"| F1 | {b['macro']['f1']:.4f} | {m['macro']['f1']:.4f} | {d['macro_f1']:+.4f} |",
+        "",
+        "## 3. По типам отношений",
+        "| Relation | Support | Baseline P/R/F1 | Multiagent P/R/F1 | Δ F1 |",
+        "|----------|---------|-----------------|-------------------|------|",
+    ]
+    all_rel = sorted(
+        set(b["by_relation"]) | set(m["by_relation"]),
+        key=lambda r: -(
+            b["by_relation"].get(r, {}).get("support", 0)
+            or m["by_relation"].get(r, {}).get("support", 0)
+        ),
+    )
+    for rel_id in all_rel:
+        br = b["by_relation"].get(rel_id, {})
+        mr = m["by_relation"].get(rel_id, {})
+        bp, br_r, bf = br.get("precision", 0), br.get("recall", 0), br.get("f1", 0)
+        mp, mr_r, mf = mr.get("precision", 0), mr.get("recall", 0), mr.get("f1", 0)
+        support = br.get("support", mr.get("support", 0))
+        lines.append(
+            f"| {rel_id} | {support} | {bp:.2f}/{br_r:.2f}/{bf:.2f} | "
+            f"{mp:.2f}/{mr_r:.2f}/{mf:.2f} | {mf - bf:+.2f} |"
+        )
+
+    if "graph_triples" in comparison:
+        gt = comparison["graph_triples"]
+        gb, gm, gd = gt.get("baseline", {}), gt.get("multiagent", {}), gt.get("diff", {})
+        lines.extend([
+            "",
+            "## 4. Предсказанные тройки (граф)",
+            "| Метрика | Baseline | Мультиагентный | Δ |",
+            "|---------|----------|----------------|---|",
+        ])
+        if gb and gm and gd:
+            lines.append(
+                f"| Precision | {gb.get('precision', 0):.4f} | {gm.get('precision', 0):.4f} | "
+                f"{gd.get('precision', 0):+.4f} |"
+            )
+            lines.append(
+                f"| Recall | {gb.get('recall', 0):.4f} | {gm.get('recall', 0):.4f} | "
+                f"{gd.get('recall', 0):+.4f} |"
+            )
+            lines.append(
+                f"| F1 | {gb.get('f1', 0):.4f} | {gm.get('f1', 0):.4f} | {gd.get('f1', 0):+.4f} |"
+            )
+        lines.extend([
+            "",
+            f"- Baseline (frozen): {gt.get('baseline_count', '—')} троек",
+            f"- Мультиагентный (прогон): {gt.get('multiagent_count', '—')} троек",
+            f"- Эталон: {gt.get('gold_count', '—')} троек",
+        ])
+
+    lines.extend([
+        "",
+        "## 5. Поэтапное сравнение",
+        "",
+        "| Этап | Precision | Recall | F1 | TP | FP | FN |",
+        "|------|-----------|--------|-----|----|----|-----|",
+        f"| Baseline (frozen) | {b['micro']['precision']:.4f} | {b['micro']['recall']:.4f} | "
+        f"{b['micro']['f1']:.4f} | {b['micro']['tp']} | {b['micro']['fp']} | {b['micro']['fn']} |",
+    ])
+    if "multiagent_pre_conflict" in comparison:
+        pc = comparison["multiagent_pre_conflict"]["micro"]
+        lines.append(
+            f"| Multi-agent: до конфликтов | {pc['precision']:.4f} | {pc['recall']:.4f} | "
+            f"{pc['f1']:.4f} | {pc['tp']} | {pc['fp']} | {pc['fn']} |"
+        )
+    lines.append(
+        f"| Multi-agent: после конфликтов | {m['micro']['precision']:.4f} | {m['micro']['recall']:.4f} | "
+        f"{m['micro']['f1']:.4f} | {m['micro']['tp']} | {m['micro']['fp']} | {m['micro']['fn']} |"
+    )
+
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def _make_conflict_resolver(config, multiagent_extractor):
+    from semantics_analysis.multi_agent.conflict_resolution import RelationConflictResolver
+    from semantics_analysis.llm_agent import LLMAgent
+
+    llm_agent = LLMAgent(model=config.llm)
+    cr = RelationConflictResolver(
+        llm_agent=llm_agent,
+        log_prompts=config.log_prompts,
+        log_responses=config.log_llm_responses,
+        use_dialogue=config.use_conflict_dialogue,
+    )
+    if config.use_reverify_after_resolve:
+        cr.reverify_callback = multiagent_extractor.verify_relation
+    return cr
+
+
+def parse_args(argv: List[str]):
+    run_both = "--run-both" in argv
+    frozen_path = DEFAULT_FROZEN_BASELINE
     limit = None
-    multiagent_only = "--multiagent-only" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--multiagent-only"]
+    sentences_path = PROJECT_ROOT / "tests" / "dataset_kristina_sentences.json"
+
+    args = [a for a in argv if a not in ("--run-both", "--multiagent-only")]
     i = 0
     while i < len(args):
         if args[i] == "--limit" and i + 1 < len(args):
@@ -165,66 +337,41 @@ def main():
                 pass
             i += 2
             continue
-        if args[i].endswith(".json"):
+        if args[i] == "--frozen" and i + 1 < len(args):
+            frozen_path = Path(args[i + 1])
+            i += 2
+            continue
+        if args[i].endswith(".json") and "frozen" not in args[i].lower():
             sentences_path = Path(args[i])
         i += 1
 
+    return run_both, frozen_path, limit, sentences_path
+
+
+def main():
+    run_both, frozen_path, limit, sentences_path = parse_args(sys.argv[1:])
+
     if not sentences_path.is_file():
         print(f"Файл не найден: {sentences_path}")
-        print("Укажите JSON с предложениями (например tests/dataset_kristina_sentences.json)")
         sys.exit(1)
 
-    config = load_config(PROJECT_ROOT / "config.yml")
+    multiagent_config_path = PROJECT_ROOT / "config.multiagent.yml"
+    config = load_config(
+        multiagent_config_path if multiagent_config_path.is_file() else PROJECT_ROOT / "config.yml"
+    )
+
+    if not run_both:
+        result_baseline, frozen_extras = load_frozen_baseline(frozen_path)
+        baseline_meta = frozen_extras["meta"]
+        baseline_size = baseline_meta.get("num_sentences")
+        if limit is None and isinstance(baseline_size, int) and baseline_size > 0:
+            limit = baseline_size
+
     sentences = read_sentences(str(sentences_path))
     print(f"Загружено предложений: {len(sentences)}")
     if limit:
         print(f"Ограничение: первые {limit} предложений")
 
-    if multiagent_only:
-        print("Режим: только мультиагент.")
-        with Progress() as progress:
-            ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
-            multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
-
-            from semantics_analysis.multi_agent.conflict_resolution import RelationConflictResolver
-            from semantics_analysis.llm_agent import LLMAgent
-            llm_agent = LLMAgent(model=config.llm)
-            cr = RelationConflictResolver(llm_agent=llm_agent)
-            cr.reverify_callback = multiagent_extractor.verify_relation
-
-            result_multiagent, triples_multiagent, pre_conflict_result = run_multiagent_only(
-                sentences, multiagent_extractor, ref_resolver, progress, limit=limit,
-                conflict_resolver=cr,
-            )
-        m = result_multiagent["micro"]
-        print(f"\nМультиагент micro: P={m['precision']:.4f} R={m['recall']:.4f} F1={m['f1']:.4f} (TP={m['tp']} FP={m['fp']} FN={m['fn']})")
-        if pre_conflict_result:
-            pc = pre_conflict_result["micro"]
-            print(f"До конфликтов:      P={pc['precision']:.4f} R={pc['recall']:.4f} F1={pc['f1']:.4f} (TP={pc['tp']} FP={pc['fp']} FN={pc['fn']})")
-        return
-
-    print("Сравнение: базовый пайплайн vs с разрешением конфликтов (два прохода по датасету).")
-    with Progress() as progress:
-        ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
-        relation_extractor = LLMRelationExtractor(model=config.llm)
-        multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
-
-        # Conflict resolver: re-verify конфликтные группы через verify_relation
-        from semantics_analysis.multi_agent.conflict_resolution import RelationConflictResolver
-        from semantics_analysis.llm_agent import LLMAgent
-        llm_agent = LLMAgent(model=config.llm)
-        conflict_resolver = RelationConflictResolver(
-            llm_agent=llm_agent,
-            log_prompts=config.log_prompts,
-            log_responses=config.log_llm_responses,
-        )
-        conflict_resolver.reverify_callback = multiagent_extractor.verify_relation
-
-        result_baseline, result_multiagent, triples_baseline, triples_multiagent, pre_conflict_result = run_both(
-            sentences, relation_extractor, ref_resolver, progress, limit=limit,
-            multiagent_relation_extractor=multiagent_extractor,
-            conflict_resolver=conflict_resolver,
-        )
     sentences_to_check = sentences[:limit] if limit else sentences
     gold_triples = set(
         (r.term1.value, r.predicate, r.term2.value)
@@ -232,19 +379,45 @@ def main():
         for r in s.relations
     )
 
-    # --- Статистика по классам терминов ---
-    from collections import Counter
-    class_counts = Counter()
-    for s in sentences_to_check:
-        for term in s.terms:
-            class_counts[term.class_] += 1
+    if run_both:
+        print("Режим --run-both: пересчёт baseline и multi-agent (два прогона).")
+        baseline_config = load_config(PROJECT_ROOT / "config.baseline.yml")
+        with Progress() as progress:
+            ref_resolver = LLMReferenceResolver(progress=progress, model=baseline_config.llm)
+            baseline_extractor = LLMRelationExtractor(model=baseline_config.llm, use_multi_probe=False)
+            multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
+            conflict_resolver = _make_conflict_resolver(config, multiagent_extractor)
+            result_baseline, result_multiagent, triples_baseline, triples_multiagent, pre_conflict_result = (
+                run_both_live(
+                    sentences, baseline_extractor, ref_resolver, progress, limit=limit,
+                    multiagent_relation_extractor=multiagent_extractor,
+                    conflict_resolver=conflict_resolver,
+                )
+            )
+        frozen_label = "Базовый (live)"
+        frozen_graph = None
+    else:
+        print(f"Режим: только multi-agent; baseline из {frozen_path}")
+        if baseline_size is not None and baseline_size != len(sentences_to_check):
+            print(
+                f"Число предложений различается: {baseline_size} в сохранённом прогоне, "
+                f"{len(sentences_to_check)} в текущем."
+            )
+        baseline_model = baseline_meta.get("model")
+        if baseline_model and baseline_model != config.llm:
+            print(f"Модели прогонов различаются: {baseline_model} и {config.llm}.")
+        frozen_label = f"frozen: {frozen_path.name}"
+        frozen_graph = frozen_extras.get("graph_triples")
 
-    # --- Статистика по этапам: reference resolution ---
-    ref_stats = {"total_mentions": 0, "total_terms_after": 0}
-    for s in sentences_to_check:
-        for term in s.terms:
-            ref_stats["total_mentions"] += len(term.mentions)
-        ref_stats["total_terms_after"] += len(s.terms)
+        with Progress() as progress:
+            ref_resolver = LLMReferenceResolver(progress=progress, model=config.llm)
+            multiagent_extractor = LLMRelationExtractor(model=config.llm, use_multi_probe=True)
+            conflict_resolver = _make_conflict_resolver(config, multiagent_extractor)
+            result_multiagent, triples_multiagent, pre_conflict_result = run_multiagent(
+                sentences, multiagent_extractor, ref_resolver, progress, limit=limit,
+                conflict_resolver=conflict_resolver,
+            )
+        triples_baseline = None
 
     comparison = build_comparison(
         result_baseline,
@@ -252,147 +425,70 @@ def main():
         gold_triples=gold_triples,
         triples_baseline=triples_baseline,
         triples_multiagent=triples_multiagent,
+        frozen_graph_baseline=frozen_graph,
     )
 
-    # Добавляем промежуточные метрики (до разрешения конфликтов)
     if pre_conflict_result:
         comparison["multiagent_pre_conflict"] = {
             "micro": pre_conflict_result["micro"],
             "macro": {
                 "precision": pre_conflict_result["macro"]["precision"],
                 "recall": pre_conflict_result["macro"]["recall"],
-                "f1": _macro_f1(pre_conflict_result["macro"]["precision"], pre_conflict_result["macro"]["recall"]),
+                "f1": _macro_f1(
+                    pre_conflict_result["macro"]["precision"],
+                    pre_conflict_result["macro"]["recall"],
+                ),
             },
         }
 
-    # Добавляем метаданные
+    class_counts = Counter(
+        term.class_
+        for sentence in sentences_to_check
+        for term in sentence.terms
+    )
+
+    frozen_source = None
+    if not run_both:
+        source_path = frozen_path.resolve()
+        if source_path.is_relative_to(PROJECT_ROOT):
+            frozen_source = source_path.relative_to(PROJECT_ROOT).as_posix()
+        else:
+            frozen_source = source_path.name
+
     comparison["meta"] = {
         "model": config.llm,
         "num_sentences": len(sentences_to_check),
         "class_distribution": dict(class_counts.most_common()),
         "total_gold_relations": sum(len(s.relations) for s in sentences_to_check),
-        "ref_resolution": ref_stats,
+        "frozen_baseline": frozen_source,
+        "run_mode": "run_both" if run_both else "multiagent_vs_frozen",
     }
 
     out_dir = PROJECT_ROOT / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     model_name = config.llm.replace(":", "_").replace("/", "_")
-    n_sent = limit or len(sentences)
+    n_sent = len(sentences_to_check)
     suffix = f"_{model_name}_{n_sent}sent"
-    json_path = out_dir / f"compare_baseline_vs_multiagent{suffix}.json"
-    md_path = out_dir / f"compare_baseline_vs_multiagent{suffix}.md"
+    json_path = out_dir / f"compare_vs_frozen_baseline{suffix}.json"
+    md_path = out_dir / f"compare_vs_frozen_baseline{suffix}.md"
 
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(comparison, f, ensure_ascii=False, indent=2)
     print(f"Сравнение (JSON): {json_path}")
 
-    # Markdown-отчёт
-    b, m, d = comparison["baseline"], comparison["multiagent"], comparison["diff"]
-    lines = [
-        f"# Сравнение: базовый vs мультиагентный",
-        f"",
-        f"**Модель:** `{config.llm}` | **Предложений:** {len(sentences_to_check)} | "
-        f"**Эталонных отношений:** {comparison['meta']['total_gold_relations']}",
-        "",
-        "## 1. Сводка (micro)",
-        "| Метрика | Базовый | Мультиагентный | Разница |",
-        "|---------|---------|----------------|---------|",
-        f"| Precision | {b['micro']['precision']:.4f} | {m['micro']['precision']:.4f} | {d['micro_precision']:+.4f} |",
-        f"| Recall | {b['micro']['recall']:.4f} | {m['micro']['recall']:.4f} | {d['micro_recall']:+.4f} |",
-        f"| F1 | {b['micro']['f1']:.4f} | {m['micro']['f1']:.4f} | {d['micro_f1']:+.4f} |",
-        f"",
-        f"TP={b['micro']['tp']}/{m['micro']['tp']}, "
-        f"FP={b['micro']['fp']}/{m['micro']['fp']}, "
-        f"FN={b['micro']['fn']}/{m['micro']['fn']} (baseline/multiagent)",
-        "",
-        "## 2. Macro",
-        "| Метрика | Базовый | Мультиагентный | Разница |",
-        "|---------|---------|----------------|---------|",
-        f"| Precision | {b['macro']['precision']:.4f} | {m['macro']['precision']:.4f} | {d['macro_precision']:+.4f} |",
-        f"| Recall | {b['macro']['recall']:.4f} | {m['macro']['recall']:.4f} | {d['macro_recall']:+.4f} |",
-        f"| F1 | {b['macro']['f1']:.4f} | {m['macro']['f1']:.4f} | {d['macro_f1']:+.4f} |",
-        "",
-        "## 3. По типам отношений",
-        "| Relation | Support | Baseline P/R/F1 | Multiagent P/R/F1 | Δ F1 |",
-        "|----------|---------|-----------------|-------------------|------|",
-    ]
-    all_rel = sorted(set(b["by_relation"]) | set(m["by_relation"]), key=lambda r: -(b["by_relation"].get(r, {}).get("support", 0) or m["by_relation"].get(r, {}).get("support", 0)))
-    for rel_id in all_rel:
-        br = b["by_relation"].get(rel_id, {})
-        mr = m["by_relation"].get(rel_id, {})
-        bp, br_r, bf = br.get("precision", 0), br.get("recall", 0), br.get("f1", 0)
-        mp, mr_r, mf = mr.get("precision", 0), mr.get("recall", 0), mr.get("f1", 0)
-        support = br.get("support", mr.get("support", 0))
-        delta = mf - bf
-        lines.append(f"| {rel_id} | {support} | {bp:.2f}/{br_r:.2f}/{bf:.2f} | {mp:.2f}/{mr_r:.2f}/{mf:.2f} | {delta:+.2f} |")
-
-    # --- Распределение классов терминов ---
-    lines.extend([
-        "",
-        "## 4. Распределение классов терминов (gold)",
-        "| Класс | Количество |",
-        "|-------|------------|",
-    ])
-    for cls, cnt in class_counts.most_common():
-        lines.append(f"| {cls} | {cnt} |")
-    lines.append(f"| **Всего** | **{sum(class_counts.values())}** |")
-
-    # --- Граф ---
-    if "graph_triples" in comparison:
-        gt = comparison["graph_triples"]
-        gb, gm, gd = gt.get("baseline", {}), gt.get("multiagent", {}), gt.get("diff", {})
-        lines.extend([
-            "",
-            "## 5. Предсказанные тройки (граф)",
-            "| Метрика | Базовый | Мультиагентный | Разница |",
-            "|---------|---------|----------------|---------|",
-        ])
-        if gb and gm and gd:
-            lines.append(f"| Precision | {gb.get('precision', 0):.4f} | {gm.get('precision', 0):.4f} | {gd.get('precision', 0):+.4f} |")
-            lines.append(f"| Recall | {gb.get('recall', 0):.4f} | {gm.get('recall', 0):.4f} | {gd.get('recall', 0):+.4f} |")
-            lines.append(f"| F1 | {gb.get('f1', 0):.4f} | {gm.get('f1', 0):.4f} | {gd.get('f1', 0):+.4f} |")
-        lines.extend([
-            "",
-            f"- Базовый: {gt['baseline_count']} троек",
-            f"- Мультиагентный: {gt['multiagent_count']} троек",
-            f"- Эталон: {gt['gold_count']} троек",
-        ])
-
-    # --- Поэтапное сравнение ---
-    lines.extend([
-        "",
-        "## 6. Поэтапное сравнение (метрики по этапам)",
-        "",
-        "| Этап | Precision | Recall | F1 | TP | FP | FN |",
-        "|------|-----------|--------|-----|----|----|-----|",
-        f"| Базовый: извлечение | {b['micro']['precision']:.4f} | {b['micro']['recall']:.4f} | {b['micro']['f1']:.4f} | {b['micro']['tp']} | {b['micro']['fp']} | {b['micro']['fn']} |",
-    ])
-    if "multiagent_pre_conflict" in comparison:
-        pc = comparison["multiagent_pre_conflict"]["micro"]
-        lines.append(
-            f"| Мультиагент: multi-probe (до конфликтов) | {pc['precision']:.4f} | {pc['recall']:.4f} | {pc['f1']:.4f} | {pc['tp']} | {pc['fp']} | {pc['fn']} |"
-        )
-    lines.append(
-        f"| Мультиагент: после разрешения конфликтов | {m['micro']['precision']:.4f} | {m['micro']['recall']:.4f} | {m['micro']['f1']:.4f} | {m['micro']['tp']} | {m['micro']['fp']} | {m['micro']['fn']} |"
+    write_comparison_report(
+        comparison, md_path, config.llm, len(sentences_to_check), baseline_label=frozen_label
     )
-    if "graph_triples" in comparison:
-        lines.extend([
-            "",
-            f"Троек (граф): базовый {comparison['graph_triples']['baseline_count']}, "
-            f"мультиагентный {comparison['graph_triples']['multiagent_count']}, "
-            f"эталон {comparison['graph_triples']['gold_count']}",
-        ])
-
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
     print(f"Отчёт (Markdown): {md_path}")
+
+    d = comparison["diff"]
+    m = comparison["multiagent"]["micro"]
+    b = comparison["baseline"]["micro"]
     print()
-    print("Разница (multiagent - baseline):")
-    print(f"  Micro F1: {d['micro_f1']:+.4f}")
-    print(f"  Macro Precision: {d['macro_precision']:+.4f}, Recall: {d['macro_recall']:+.4f}, F1: {d['macro_f1']:+.4f}")
+    print(f"Baseline micro F1: {b['f1']:.4f}  →  Multi-agent: {m['f1']:.4f}  (Δ {d['micro_f1']:+.4f})")
     if "graph_triples" in comparison and "diff" in comparison["graph_triples"]:
         gd = comparison["graph_triples"]["diff"]
-        print(f"  Граф (тройки) P/R/F1: {gd['precision']:+.4f} / {gd['recall']:+.4f} / {gd['f1']:+.4f}")
+        print(f"Graph triples F1 Δ: {gd.get('f1', 0):+.4f}")
 
 
 if __name__ == "__main__":
