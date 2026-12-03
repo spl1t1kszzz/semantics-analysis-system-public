@@ -4,8 +4,8 @@
 
 Пример:
   poetry run python scripts/push_kg_to_neo_graph.py results/kg_100sent/ont_entities.json
-  poetry run python scripts/push_kg_to_neo_graph.py results/kg_demo/ont_entities.json \\
-    --title-ru "Связи корпуса" --title-en "Corpus relations" --comment "Корпус Кристины, 100 предложений"
+  poetry run python scripts/push_kg_to_neo_graph.py results/kg_10sent/ont_entities.json \\
+    --title-ru "Граф знаний" --title-en "Knowledge graph"
 """
 
 from __future__ import annotations
@@ -16,10 +16,13 @@ import os
 import sys
 from pathlib import Path
 
+import requests
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 os.chdir(PROJECT_ROOT)
 
+from semantics_analysis.knowledge_graph.neo_graph_client import NeoGraphAPIError
 from semantics_analysis.knowledge_graph.neo_graph_populator import populate_kg_file
 
 
@@ -44,13 +47,16 @@ def main() -> None:
         print(f"Файл не найден: {args.ont_entities}")
         sys.exit(1)
 
-    result = populate_kg_file(
-        args.ont_entities,
-        title_ru=args.title_ru.replace("@ru", ""),
-        title_en=args.title_en.replace("@en", ""),
-        comment=args.comment,
-        pattern_ontology_uri=args.pattern_uri,
-    )
+    try:
+        result = populate_kg_file(
+            args.ont_entities,
+            title_ru=args.title_ru.replace("@ru", ""),
+            title_en=args.title_en.replace("@en", ""),
+            comment=args.comment,
+            pattern_ontology_uri=args.pattern_uri,
+        )
+    except (NeoGraphAPIError, requests.RequestException, ValueError) as exc:
+        raise SystemExit(f"Ошибка выгрузки в neo_graph. {exc}") from None
 
     report_path = args.report or args.ont_entities.parent / "neo_graph_upload.json"
     with open(report_path, "w", encoding="utf-8") as f:
@@ -58,7 +64,7 @@ def main() -> None:
 
     print(f"Онтология: {result.ontology_uri}")
     print(f"Объектов: {result.objects_created}, связей: {result.relations_created}, ошибок связей: {result.relations_failed}")
-    print(f"Смотреть: https://infra.iis.nsk.su/neo_graph/")
+    print(f"Смотреть: {result.direct_viewer_url}")
     print(f"Отчёт: {report_path}")
     if result.errors:
         print("Предупреждения:")

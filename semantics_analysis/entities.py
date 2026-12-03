@@ -20,6 +20,10 @@ class TermMention:
         self.norm_value = norm_value
         self.source = source
 
+    @property
+    def normalized_value(self) -> str:
+        return (self.norm_value or '').strip() or self.value
+
     def to_json(self):
         return {
             'value': self.value,
@@ -62,6 +66,13 @@ class Term:
 
             prev_mentions.add(lower)
             self.mentions.append(mention)
+
+    @property
+    def normalized_value(self) -> str:
+        return next(
+            (mention.normalized_value for mention in self.mentions if mention.value == self.value),
+            self.value,
+        )
 
     def to_json(self):
         return {

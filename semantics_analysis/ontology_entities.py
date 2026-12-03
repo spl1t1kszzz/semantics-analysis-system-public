@@ -251,12 +251,13 @@ def convert_to_ont_entities(
     considered_term_mentions = [term for term in terms if len(term.mentions) >= 2]
 
     for term in considered_term_mentions:
+        value = term.normalized_value
         alt_name_attrs = [
-            Attribute('Alternative Name', t.norm_value, detect_lang(t.value, ad))
+            Attribute('Alternative Name', t.normalized_value, detect_lang(t.normalized_value, ad))
 
             for t in term.mentions[1:]
 
-            if t.norm_value != term.value
+            if t.normalized_value != value
         ]
 
         if term in attrs_by_term:
@@ -277,13 +278,14 @@ def convert_to_ont_entities(
 
     for term in considered_terms:
         attrs = attrs_by_term.get(term, [])
+        value = term.normalized_value
 
         objects.append(
             Object(
                 curr_obj_id,
-                term.value,
+                value,
                 term.class_,
-                detect_lang(term.value, ad),
+                detect_lang(value, ad),
                 attrs
             )
         )

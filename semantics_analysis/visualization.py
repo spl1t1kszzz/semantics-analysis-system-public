@@ -58,13 +58,13 @@ def get_title(term: Union[Term, TermMention]) -> str:
     context = '...' + context + '...'
 
     return (f'Class: {term.class_}\n'
-            f'Value: {term.value}\n'
+            f'Value: {term.normalized_value}\n'
             f'Context: {context}')
 
 
 def get_node(term: Union[Term, TermMention]) -> str:
     if isinstance(term, TermMention):
-        return f'{term.norm_value}, {term.class_}'
+        return f'{term.normalized_value}, {term.class_}'
 
     return f'{term.value}, {term.class_}'
 
@@ -110,7 +110,7 @@ def display_relation_graph(
             title=get_title(rel.term1),
             mass=mass,
             size=size,
-            label=rel.term1.value,
+            label=rel.term1.normalized_value,
             color=color1,
             shape='image',
             image=image_by_class(rel.term1.class_)
@@ -120,7 +120,7 @@ def display_relation_graph(
             title=get_title(rel.term2),
             mass=mass,
             size=size,
-            label=rel.term2.value,
+            label=rel.term2.normalized_value,
             color=color2,
             shape='image',
             image=image_by_class(rel.term2.class_)
@@ -150,30 +150,33 @@ def display_relation_graph(
         if term not in considered_terms:
             continue
 
-        first_mention = term.mentions[0]
-        mentions = [first_mention] + [m for m in term.mentions[1:] if m.norm_value != first_mention.norm_value]
-
-        for mention in mentions:
+        node_ids = [get_node(term)]
+        seen_labels = {term.normalized_value}
+        for mention in term.mentions:
+            label = mention.normalized_value
+            node_id = get_node(mention)
+            if label in seen_labels or node_id in node_ids:
+                continue
+            seen_labels.add(label)
+            node_ids.append(node_id)
             nt.add_node(
-                get_node(mention),
+                node_id,
                 title=get_title(mention),
                 mass=mass,
                 size=size,
-                label=mention.norm_value,
+                label=label,
                 color=get_color(term.class_),
                 shape='image',
                 image=image_by_class(term.class_),
                 group=term_id
             )
 
-        pairs = [p for p in zip(mentions[1:], mentions)]
+        pairs = list(zip(node_ids[1:], node_ids))
+        if len(node_ids) > 2:
+            pairs.append((node_ids[0], node_ids[-1]))
 
-        if len(mentions) > 2:
-            pairs.append((mentions[0], mentions[-1]))
-
-        for term1, term2 in pairs:
-            color = get_color(term1.class_)
-
+        for source_id, target_id in pairs:
+            color = get_color(term.class_)
             if color in ['#ffeb3b', '#ffc107', '#ff9800']:
                 opacity = 'AA'
             else:
@@ -182,8 +185,8 @@ def display_relation_graph(
             edge_color = '#' + color[1:] + opacity
 
             nt.add_edge(
-                get_node(term1),
-                get_node(term2),
+                source_id,
+                target_id,
                 label='isAlternativeNameFor',
                 title='isAlternativeNameFor',
                 color=edge_color,
