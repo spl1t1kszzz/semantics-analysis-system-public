@@ -1,0 +1,11 @@
+{
+  "terms": 71,
+  "relations": 36,
+  "objects": 30,
+  "ont_relations": 30,
+  "output_files": {
+    "json": "results\\kg_demo\\ont_entities.json",
+    "html": "results\\kg_demo\\knowledge_graph.html",
+    "png": "results\\kg_demo\\knowledge_graph.png"
+  }
+}

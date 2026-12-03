@@ -71,13 +71,15 @@ class LLMRelationExtractor(RelationExtractor):
 
     def _predict_relations(self, text: str, terms: List[Term]) -> Iterator[Optional[Relation]]:
         curr = 0
-
+        total_pairs = sum((k - 1) for k in range(2, len(terms) + 1))
         terms_count = len(terms)
 
         for i in range(terms_count):
             for j in range(i + 1, terms_count):
                 term1, term2 = terms[i], terms[j]
                 curr += 1
+                if getattr(self, "status_callback", None):
+                    self.status_callback(curr, total_pairs, "извлечение связей")
 
                 class1, class2 = term1.class_, term2.class_
 
@@ -118,6 +120,8 @@ class LLMRelationExtractor(RelationExtractor):
                 # Multi-agent: если стандартное извлечение не нашло ничего,
                 # пробуем multi-probe как fallback (ловит доп. отношения)
                 if not results and self.use_multi_probe:
+                    if getattr(self, "status_callback", None):
+                        self.status_callback(curr, total_pairs, "multi-probe")
                     results = self.detect_predicates_multi_probe(term1, term2, text)
 
                 if not results:
